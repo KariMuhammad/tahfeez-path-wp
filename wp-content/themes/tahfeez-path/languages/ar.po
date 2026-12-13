@@ -337,8 +337,8 @@ msgstr "اجمع بين الحفظ الجديد ومراجعة درس الأمس
 msgid "Parent · London, UK"
 msgstr "ولي أمر · لندن، بريطانيا"
 
-msgid "Parents & Learners"
-msgstr "آباء وطلاب"
+msgid "Sample testimonials"
+msgstr "أمثلة توضيحية لشهادات الطلاب"
 
 msgid "Path"
 msgstr "المسار"
@@ -478,8 +478,8 @@ msgstr "المسارات"
 msgid "Variant C · Sanctuary Scroll Experience"
 msgstr "مسار التحفيظ · تجربة التصفح"
 
-msgid "Verified Sanctuary Milestones"
-msgstr "ثمرة المسيرة"
+msgid "Milestones · Sample figures"
+msgstr "أرقام توضيحية للمسيرة"
 
 msgid "Voices Along the Path"
 msgstr "شهادات من سالكي الدرب"

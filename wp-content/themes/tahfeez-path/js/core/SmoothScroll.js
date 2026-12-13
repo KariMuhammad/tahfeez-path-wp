@@ -32,10 +32,11 @@ export class SmoothScroll {
     this.onAnchorClick = (event) => {
       const target = /** @type {HTMLElement | null} */ (event.target);
       const anchor = target?.closest('a[href^="#"]');
-      if (!anchor) return;
+      // Native skip navigation transfers keyboard focus to the main landmark.
+      if (!anchor || anchor.classList.contains('skip-link') || event.defaultPrevented) return;
       const href = anchor.getAttribute('href');
       if (!href || href === '#') return;
-      const dest = document.querySelector(href);
+      const dest = document.getElementById(href.slice(1));
       if (!dest) return;
       event.preventDefault();
       this.lenis?.scrollTo(dest, { offset: -72 });

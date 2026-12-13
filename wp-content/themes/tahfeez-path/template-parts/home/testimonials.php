@@ -4,7 +4,7 @@
       <header class="step-header" style="margin-block-end: 0">
         <p class="section-eyebrow">
           <img src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>" alt="" width="16" height="16" />
-          <span data-i18n="stories.eyebrow"><?php esc_html_e( 'Parents & Learners', 'tahfeez-path' ); ?></span>
+          <span data-i18n="stories.eyebrow"><?php esc_html_e( 'Sample testimonials', 'tahfeez-path' ); ?></span>
         </p>
         <h2 id="stories-heading" class="section-title" data-i18n="stories.title">
           <?php esc_html_e( 'Voices Along the Path', 'tahfeez-path' ); ?>

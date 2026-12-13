@@ -10,6 +10,7 @@ export class Counters {
     this.triggers = [];
     /** @type {gsap.core.Tween[]} */
     this.tweens = [];
+    this.labels = new Map();
   }
 
   init() {
@@ -23,6 +24,7 @@ export class Counters {
       const suffix = el.dataset.countSuffix || '';
       const state = { val: 0 };
 
+      this.labels.set(el, el.textContent);
       el.textContent = `${prefix}0${suffix}`;
 
       const tween = gsap.to(state, {
@@ -52,5 +54,7 @@ export class Counters {
     this.triggers = [];
     this.tweens.forEach((tw) => tw.kill());
     this.tweens = [];
+    this.labels.forEach((label, el) => { el.textContent = label; });
+    this.labels.clear();
   }
 }

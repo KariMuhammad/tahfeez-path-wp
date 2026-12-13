@@ -11,7 +11,7 @@
     <header class="step-header" data-reveal>
       <p class="section-eyebrow section-eyebrow--light">
         <img src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>" alt="" width="16" height="16" />
-        <span data-i18n="stats.eyebrow"><?php esc_html_e( 'Verified Sanctuary Milestones', 'tahfeez-path' ); ?></span>
+        <span data-i18n="stats.eyebrow"><?php esc_html_e( 'Milestones · Sample figures', 'tahfeez-path' ); ?></span>
       </p>
       <h2 id="stats-heading" class="section-title section-title--light" data-i18n="stats.title">
         <?php esc_html_e( 'A Global Circle of Recitation', 'tahfeez-path' ); ?>

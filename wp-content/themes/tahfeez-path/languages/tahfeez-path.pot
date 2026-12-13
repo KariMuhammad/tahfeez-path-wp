@@ -337,7 +337,7 @@ msgstr ""
 msgid "Parent · London, UK"
 msgstr ""
 
-msgid "Parents & Learners"
+msgid "Sample testimonials"
 msgstr ""
 
 msgid "Path"
@@ -478,7 +478,7 @@ msgstr ""
 msgid "Variant C · Sanctuary Scroll Experience"
 msgstr ""
 
-msgid "Verified Sanctuary Milestones"
+msgid "Milestones · Sample figures"
 msgstr ""
 
 msgid "Voices Along the Path"

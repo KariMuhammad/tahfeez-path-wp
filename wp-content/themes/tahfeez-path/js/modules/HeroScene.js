@@ -54,9 +54,8 @@ export class HeroScene {
           this.video?.pause();
         };
         this.video.addEventListener('ended', this.onVideoEnded);
-        this.video.play().catch(() => {
-          this.video.classList.add('tp-blocked');
-        });
+        this.video.classList.remove('tp-blocked');
+        this.video.play().catch(() => this.video.classList.add('tp-blocked'));
       }
 
       this.scrollTl = gsap.timeline({

@@ -7,7 +7,7 @@
 </head>
 <body id="top" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a href="<?php echo esc_url( is_front_page() ? '#main-content' : home_url( '/#main-content' ) ); ?>" class="skip-link"><?php esc_html_e( 'Skip to main content', 'tahfeez-path' ); ?></a>
+<a href="#main-content" class="skip-link"><?php esc_html_e( 'Skip to main content', 'tahfeez-path' ); ?></a>
 <?php if ( is_front_page() ) : ?>
 <?php get_template_part( 'template-parts/global/preloader' ); ?>
 <?php endif; ?>

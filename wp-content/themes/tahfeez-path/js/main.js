@@ -15,6 +15,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     app.destroy();
   }).finally(() => clearTimeout(timer));
   return () => {
+    clearTimeout(timer);
     root.classList.remove('tp-animated');
     app.destroy();
   };

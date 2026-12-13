@@ -39,14 +39,20 @@ export class App {
       new GoldDust('#dust'),
     ];
 
-    this.modules.forEach((m) => m.init());
+    // The preloader awaits font readiness, outside the parent matchMedia context.
+    // Track the scene's animations separately so a preference change restores CSS.
+    this.scene = gsap.context(() => {});
+    this.scene.add(() => {
+      this.modules.forEach((m) => m.init());
+    });
     ScrollTrigger.refresh();
   }
 
   destroy() {
     this.destroyed = true;
+    this.scene?.revert();
     this.modules.forEach((m) => m.destroy?.());
     this.modules = [];
-
+    this.scene = null;
   }
 }
