@@ -1,0 +1,279 @@
+@layer layout {
+  .container {
+    inline-size: min(100% - (var(--gutter) * 2), var(--container-max));
+    margin-inline: auto;
+  }
+
+  /* Header & Utility Shell */
+  .nav-shell {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--z-header);
+    pointer-events: none;
+  }
+
+  .nav-shell > * {
+    pointer-events: auto;
+  }
+
+  .utility-bar {
+    background-color: rgba(4, 16, 12, 0.84);
+    border-block-end: 1px solid rgba(201, 162, 74, 0.16);
+    color: var(--ink-light-muted);
+    font-size: var(--text-xs);
+    padding-block: 0.45rem;
+  }
+
+  .utility-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .utility-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .utility-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav {
+    padding-block: 0.85rem;
+    color: var(--ink-light);
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, backdrop-filter 0.35s ease;
+    border-block-end: 1px solid transparent;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-block-size: 100dvh;
+    display: grid;
+    place-items: center;
+    padding-block-start: clamp(6.5rem, 12vh, 8.5rem);
+    padding-block-end: clamp(3rem, 7vh, 5rem);
+    background-color: var(--emerald-950);
+    color: var(--ink-light);
+    overflow: clip;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-bg);
+    overflow: clip;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: var(--z-content);
+    display: grid;
+    justify-items: start;
+    gap: clamp(1rem, 2.2vh, 1.65rem);
+    max-inline-size: 46rem;
+    margin-inline-end: auto;
+  }
+
+  /* Journey Spine Wrapper */
+  .journey {
+    position: relative;
+    background-color: var(--cream);
+    color: var(--ink-dark);
+    padding-block-start: clamp(3rem, 6vi, 5rem);
+    overflow-x: clip;
+  }
+
+  .journey-spine {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: min(100%, 74rem);
+    block-size: 100%;
+    pointer-events: none;
+    z-index: var(--z-path);
+  }
+
+  .step {
+    position: relative;
+    z-index: var(--z-content);
+    padding-block: var(--section-space);
+  }
+
+  .step-header {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-end: clamp(2rem, 4vi, 3.25rem);
+  }
+
+  .step-header--centered {
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* Section 1: 8-card Quick-Access Grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vi, 1.35rem);
+  }
+
+  /* Alternating Left / Right Layout around the Golden Path */
+  .split-around-path {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 6vi, 5.5rem);
+  }
+
+  .split-around-path--reversed .split-copy {
+    order: -1;
+  }
+
+  /* Section 3: Horizontal Pinned Memorize Track */
+  .step-memorize {
+    overflow: clip;
+    padding-block: clamp(3.5rem, 6vh, 5.5rem);
+  }
+
+  .memorize-viewport {
+    overflow: clip;
+  }
+
+  .memorize-track {
+    display: flex;
+    gap: clamp(1.25rem, 2.5vi, 2rem);
+    inline-size: max-content;
+    padding-inline-end: clamp(2rem, 6vi, 6rem);
+  }
+
+  /* Section 4: Grow Widget Row */
+  .widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vi, 1.5rem);
+    align-items: stretch;
+  }
+
+  /* Section 5: Stats Band */
+  .stats-band {
+    background-color: var(--emerald-900);
+    color: var(--ink-light);
+    padding-block: clamp(3.5rem, 7vi, 5.75rem);
+    position: relative;
+    overflow: clip;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vi, 2.5rem);
+  }
+
+  /* Section 7: Final CTA */
+  .final-cta {
+    position: relative;
+    min-block-size: clamp(34rem, 78dvh, 48rem);
+    display: grid;
+    place-items: center;
+    padding-block: clamp(4rem, 8vi, 7rem);
+    background-color: var(--emerald-950);
+    color: var(--ink-light);
+    overflow: clip;
+    text-align: center;
+  }
+
+  /* Section 8: Footer */
+  .site-footer {
+    background-color: var(--emerald-950);
+    color: var(--ink-light-muted);
+    padding-block-start: clamp(3rem, 6vi, 4.5rem);
+    padding-block-end: 2.25rem;
+    position: relative;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vi, 3rem);
+    padding-block: clamp(2rem, 4vi, 3rem);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1080px) {
+    .quick-grid,
+    .widgets-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .split-around-path {
+      grid-template-columns: 1fr;
+    }
+
+    .split-around-path--reversed .split-copy {
+      order: 0;
+    }
+
+    .journey-spine {
+      opacity: 0.35;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .quick-grid,
+    .widgets-grid,
+    .stats-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .memorize-track {
+      display: grid;
+      grid-template-columns: 1fr;
+      inline-size: 100%;
+      padding-inline-end: 0;
+    }
+  }
+}

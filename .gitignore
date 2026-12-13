@@ -1,0 +1,14 @@
+_reference/
+.env
+.env.*
+!.env.example
+.local/
+HANDOFF.md
+node_modules/
+vendor/
+!wp-content/themes/tahfeez-path/js/vendor/
+dist/
+test-results/
+*.log
+*.sql
+wp-content/uploads/

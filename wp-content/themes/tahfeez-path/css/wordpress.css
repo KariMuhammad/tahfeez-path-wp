@@ -1,0 +1,49 @@
+/* Integration overrides come after the five reference stylesheets. */
+.admin-bar .nav-shell { inset-block-start: var(--wp-admin--admin-bar--height, 32px); }
+.tp-page { padding-block: 13rem 8rem; min-block-size: 75svh; }
+.tp-page article { margin-block: 2rem; }
+.tp-page h1 { margin-block-end: 1.5rem; }
+.tp-preview { font-size: var(--text-xs); color: var(--ink-muted); text-align: center; margin-block: -1rem 1rem; }
+html:has(.tp-dialog[open]) { overflow: hidden; }
+html:not(.tp-animated) .preloader { display: none; }
+html:not(.tp-animated) .memorize-track { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); inline-size: 100%; padding: 0; }
+html:not(.tp-animated) .memorize-card { inline-size: auto; min-inline-size: 0; }
+html:not(.tp-animated) .marquee-viewport { mask: none; overflow: visible; }
+html:not(.tp-animated) .marquee-track { animation: none; inline-size: 100%; }
+html:not(.tp-animated) .marquee-group { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); inline-size: 100%; }
+html:not(.tp-animated) .marquee-group[aria-hidden], html:not(.tp-animated) #marquee-pause-btn { display: none; }
+html:not(.tp-animated) .testimonial-card { inline-size: auto; }
+html:not(.tp-animated) .hero__video, .hero__video.tp-blocked { display: none; }
+html:not(.tp-animated) .hero__poster, .tp-blocked + .hero__poster, .tp-blocked + picture img { display: block; }
+html:not(.tp-enhanced) .nav-shell { background: var(--emerald-950); }
+:root[dir=rtl] :is(.utility-links,.tnum) { direction: ltr; }
+:root[dir=rtl] :is(.brand__tag,.section-eyebrow,.preloader__label) { letter-spacing: normal; }
+:root[dir=rtl] .hero__title { line-height: 1.35; }
+@media (max-width: 600px) {
+  .utility-inner { gap: .25rem; justify-content: center; }
+  .utility-links { gap: .35rem .7rem; justify-content: center; font-size: .71rem; }
+  .nav-inner, .nav-actions { gap: .35rem; }
+  .nav .brand__text { display: none; }
+  .menu-button span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav .menu-button, .nav .lang-toggle { min-inline-size: 2.45rem; padding-inline: .5rem; }
+  .nav .btn--sm { padding-inline: .7rem; font-size: .8rem; }
+  .hero { padding-block: 8.25rem 5rem; }
+  .hero__content { min-inline-size: 0; }
+}
+@media (min-width: 601px) and (max-width: 767px) {
+  .nav .brand__tag { display: none; }
+  .nav .brand__name { font-size: 1rem; }
+  .nav-inner { gap: .5rem; }
+  .hero { padding-block: 9rem 5rem; }
+}
+@media (max-width: 360px) {
+  .utility-actions { font-size: .7rem; }
+  .nav .btn--sm { font-size: .75rem; }
+}
+.nav-shell + main :is(.step, .stats-band) { scroll-margin-block-start: 4.5rem; }
+.tp-animated .nav-shell + main :is(.step, .stats-band) { scroll-margin-block-start: 0; }
+.tp-dialog .field select { inline-size: 100%; min-inline-size: 0; }
+.tp-dialog :is(.dialog-panel, .trial-form, .field) { min-inline-size: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
+}

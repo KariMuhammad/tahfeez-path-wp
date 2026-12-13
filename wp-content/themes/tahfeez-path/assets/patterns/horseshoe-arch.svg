@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="archGold" x1="300" y1="24" x2="300" y2="736" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8CC84" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#C9A24A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C9A24A" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer frame -->
+  <rect x="24" y="24" width="552" height="712" rx="12" stroke="url(#archGold)" stroke-width="1.2"/>
+  <rect x="40" y="40" width="520" height="680" rx="8" stroke="url(#archGold)" stroke-width="0.75" stroke-dasharray="4 6"/>
+  <!-- Moroccan pointed horseshoe arch -->
+  <path d="M132 718V410c0-108 72-218 168-286 96 68 168 178 168 286v308" stroke="url(#archGold)" stroke-width="1.5"/>
+  <path d="M156 718V412c0-96 62-194 144-254 82 60 144 158 144 254v306" stroke="url(#archGold)" stroke-width="0.9"/>
+  <!-- Corner 8-point geometric rosettes -->
+  <g transform="translate(88 88)" stroke="url(#archGold)" stroke-width="1">
+    <rect x="-14" y="-14" width="28" height="28"/>
+    <rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/>
+  </g>
+  <g transform="translate(512 88)" stroke="url(#archGold)" stroke-width="1">
+    <rect x="-14" y="-14" width="28" height="28"/>
+    <rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/>
+  </g>
+</svg>

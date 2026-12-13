@@ -1,0 +1,533 @@
+msgid ""
+msgstr ""
+
+msgid "01 / PLAN"
+msgstr ""
+
+msgid "01 · Learn"
+msgstr ""
+
+msgid "02 / RECITE"
+msgstr ""
+
+msgid "02 · Memorize"
+msgstr ""
+
+msgid "03 / REVISE"
+msgstr ""
+
+msgid "03 · Grow"
+msgstr ""
+
+msgid "04 / TEST"
+msgstr ""
+
+msgid "1-to-1 Worldwide · All Time Zones"
+msgstr ""
+
+msgid "21d"
+msgstr ""
+
+msgid "3-pillar Muraja'ah cycles guarding every memorized page."
+msgstr ""
+
+msgid "4-Beat Hifz Cycle"
+msgstr ""
+
+msgid "5 out of 5 stars"
+msgstr ""
+
+msgid "94% Solid"
+msgstr ""
+
+msgid "A Global Circle of Recitation"
+msgstr ""
+
+msgid "A calm portal keeping your verses, revision streaks, live halaqahs, and instant Tajweed guidance in harmony."
+msgstr ""
+
+msgid "AR"
+msgstr ""
+
+msgid "Adult Revert · Toronto, Canada"
+msgstr ""
+
+msgid "Andalusian horseshoe arch courtyard study alcove lit by a warm brass lantern"
+msgstr ""
+
+msgid "Arabic reading & Naskh handwriting workbooks paired with a verified Uthmani Mushaf."
+msgstr ""
+
+msgid "Ask AI Tutor"
+msgstr ""
+
+msgid "Ask AI Tutor astrolabe"
+msgstr ""
+
+msgid "Begin Your Path"
+msgstr ""
+
+msgid "Beginner"
+msgstr ""
+
+msgid "Beginner (Arabic Reading & Qaida)"
+msgstr ""
+
+msgid "Book Free Session"
+msgstr ""
+
+msgid "Book Free Trial"
+msgstr ""
+
+msgid "Book Your Slot"
+msgstr ""
+
+msgid "Book a Free Session"
+msgstr ""
+
+msgid "Book a card-free 30-minute placement session with a male or female scholar matched to your time zone."
+msgstr ""
+
+msgid "Burnished gold and emerald verification shield"
+msgstr ""
+
+msgid "Camera-off comfort respected with structured written progress notes after every lesson."
+msgstr ""
+
+msgid "Card-Free 30-Min Placement"
+msgstr ""
+
+msgid "Choose your entry point — from first Arabic letters to Ijazah-certified memorization."
+msgstr ""
+
+msgid "Choose your starting level"
+msgstr ""
+
+msgid "Close booking modal"
+msgstr ""
+
+msgid "Complete Hafs ‘an ‘Asim verification with unbroken sanad."
+msgstr ""
+
+msgid "Complete checkpoint Juz recitations and mutashabihat cross-checks before advancing to your next milestone."
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Contact admissions on WhatsApp to arrange your placement session."
+msgstr ""
+
+msgid "Countries Across Five Continents"
+msgstr ""
+
+msgid "DM"
+msgstr ""
+
+msgid "Daily Portal"
+msgstr ""
+
+msgid "Daniel M."
+msgstr ""
+
+msgid "Dedicated male & female scholars matched to adults, sisters, and children (5–15)."
+msgstr ""
+
+msgid "Eight Gateways"
+msgstr ""
+
+msgid "Eight Paths Through the Sanctuary"
+msgstr ""
+
+msgid "Elder Quran teacher seated calmly with a wooden pointer"
+msgstr ""
+
+msgid "Email Address"
+msgstr ""
+
+msgid "Every sound, vowel mark, and pen stroke is taught live in plain English by Al-Azhar and Ijazah-certified teachers — never rushed, never crowded."
+msgstr ""
+
+msgid "Exact makharij, madd counts & serene live pronunciation."
+msgstr ""
+
+msgid "Explore Learn Track"
+msgstr ""
+
+msgid "F"
+msgstr ""
+
+msgid "Female Instructor Only"
+msgstr ""
+
+msgid "Find your starting point"
+msgstr ""
+
+msgid "Flexible Time-Zone Scheduling"
+msgstr ""
+
+msgid "Focused 1-to-1 sessions & calm guided circles worldwide."
+msgstr ""
+
+msgid "Foundational Arabic letters, short vowels & reading fluency."
+msgstr ""
+
+msgid "Four Steady Beats of Lasting Hifz"
+msgstr ""
+
+msgid "Full Hifz"
+msgstr ""
+
+msgid "Full Hifz & Muraja'ah Plan"
+msgstr ""
+
+msgid "Golden dust hourglass framed by filigree"
+msgstr ""
+
+msgid "Grow"
+msgstr ""
+
+msgid "Guided preview"
+msgstr ""
+
+msgid "Happy Students Enrolled"
+msgstr ""
+
+msgid "Hifz & Tajweed · Melbourne, AU"
+msgstr ""
+
+msgid "Hifz Plan"
+msgstr ""
+
+msgid "Hifz Plan compass and scroll"
+msgstr ""
+
+msgid "Hifz split"
+msgstr ""
+
+msgid "Hold Connected Madd for 4 to 5 vowel counts when a Hamza follows Madd in the same word."
+msgstr ""
+
+msgid "How long do I hold Madd Muttasil?"
+msgstr ""
+
+msgid "Hrs"
+msgstr ""
+
+msgid "Ijazah"
+msgstr ""
+
+msgid "Ijazah Candidate · Chicago, USA"
+msgstr ""
+
+msgid "Ijazah Preparation"
+msgstr ""
+
+msgid "Ijazah sealed scroll"
+msgstr ""
+
+msgid "Ijazah-Certified Male & Female Scholars"
+msgstr ""
+
+msgid "Ikhfa before ق"
+msgstr ""
+
+msgid "Illuminated Quran manuscript on wooden rahl"
+msgstr ""
+
+msgid "Impact"
+msgstr ""
+
+msgid "Individual live sessions with your teacher, wherever you are."
+msgstr ""
+
+msgid "Instant between-class Tajweed & ayah-connection reminders."
+msgstr ""
+
+msgid "Introduction"
+msgstr ""
+
+msgid "Juz Amma"
+msgstr ""
+
+msgid "Juz Amma & Full Hifz"
+msgstr ""
+
+msgid "Juz Amma & Short Surahs"
+msgstr ""
+
+msgid "Learn"
+msgstr ""
+
+msgid "Learn Face-to-Face"
+msgstr ""
+
+msgid "Learn · Memorize · Grow"
+msgstr ""
+
+msgid "Live 1-to-1 Hifz, Tajweed & Arabic literacy with vetted male and female scholars — guided gently at your pace across every time zone."
+msgstr ""
+
+msgid "Live Halaqah"
+msgstr ""
+
+msgid "Live Halaqah lantern"
+msgstr ""
+
+msgid "M"
+msgstr ""
+
+msgid "Madd rule"
+msgstr ""
+
+msgid "Male Instructor Only"
+msgstr ""
+
+msgid "Map realistic daily line targets (3 to 15 lines) balanced against work, school, and your local time zone."
+msgstr ""
+
+msgid "Memorize"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Min"
+msgstr ""
+
+msgid "Muraja'ah"
+msgstr ""
+
+msgid "NA"
+msgstr ""
+
+msgid "Nadia A."
+msgstr ""
+
+msgid "Next Reflection"
+msgstr ""
+
+msgid "No Preference"
+msgstr ""
+
+msgid "Noorani Qaida"
+msgstr ""
+
+msgid "Noorani Qaida & Writing"
+msgstr ""
+
+msgid "Noorani Qaida primer tablet"
+msgstr ""
+
+msgid "OT"
+msgstr ""
+
+msgid "Omar T."
+msgstr ""
+
+msgid "Open architect folio and golden compass"
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "Pair new Sabaq with yesterday's Sabaq Para and rotating older Manzil portions so nothing fades."
+msgstr ""
+
+msgid "Parent · London, UK"
+msgstr ""
+
+msgid "Parents & Learners"
+msgstr ""
+
+msgid "Path"
+msgstr ""
+
+msgid "Pause Stories"
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Post-class notes, Surah mastery & parent recap reports."
+msgstr ""
+
+msgid "Practical Tajweed"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
+
+msgid "Progress stepped podium"
+msgstr ""
+
+msgid "Read new verses aloud live with your teacher first so Tajweed, stops, and vowel lengths lock in cleanly."
+msgstr ""
+
+msgid "Recite"
+msgstr ""
+
+msgid "Return home"
+msgstr ""
+
+msgid "Revise"
+msgstr ""
+
+msgid "Revision"
+msgstr ""
+
+msgid "Revision Streak"
+msgstr ""
+
+msgid "Revision orbital book"
+msgstr ""
+
+msgid "Rooted in Clarity, Guided Face-to-Face"
+msgstr ""
+
+msgid "S"
+msgstr ""
+
+msgid "SH"
+msgstr ""
+
+msgid "Sarah H."
+msgstr ""
+
+msgid "Scroll through the rhythmic cycle that transforms daily verses into lifelong retention."
+msgstr ""
+
+msgid "Scroll to enter"
+msgstr ""
+
+msgid "Sec"
+msgstr ""
+
+msgid "Skip to main content"
+msgstr ""
+
+msgid "Starting Point"
+msgstr ""
+
+msgid "Step Through the Door"
+msgstr ""
+
+msgid "Stories"
+msgstr ""
+
+msgid "Student or Parent Name"
+msgstr ""
+
+msgid "Student reading an illuminated Quran manuscript on a carved wooden rahl"
+msgstr ""
+
+msgid "Surah Al-Mulk · Ayat 1–10"
+msgstr ""
+
+msgid "Surah Al-Muzzammil · 73:4"
+msgstr ""
+
+msgid "Switch to Arabic (RTL)"
+msgstr ""
+
+msgid "T"
+msgstr ""
+
+msgid "Tahfeez Path"
+msgstr ""
+
+msgid "Tahfeez Path Logo"
+msgstr ""
+
+msgid "Tahfeez Path — Learn, Memorize, Grow"
+msgstr ""
+
+msgid "Tailored weekly Sabaq milestones built around your schedule."
+msgstr ""
+
+msgid "Tajweed"
+msgstr ""
+
+msgid "Tajweed & Fluent Recitation"
+msgstr ""
+
+msgid "Tajweed Helper"
+msgstr ""
+
+msgid "Tajweed acoustic manuscript"
+msgstr ""
+
+msgid "Teacher Preference"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "The Path"
+msgstr ""
+
+msgid "Today's Ayah"
+msgstr ""
+
+msgid "Tracks"
+msgstr ""
+
+msgid "Variant C · Sanctuary Scroll Experience"
+msgstr ""
+
+msgid "Verified Sanctuary Milestones"
+msgstr ""
+
+msgid "Voices Along the Path"
+msgstr ""
+
+msgid "W"
+msgstr ""
+
+msgid "Walk the Path of the Qur'an — one verse at a time."
+msgstr ""
+
+msgid "Weekly consistency"
+msgstr ""
+
+msgid "WhatsApp Admissions"
+msgstr ""
+
+msgid "With Ustadha Maryam Al-Masri · Local Time"
+msgstr ""
+
+msgid "Your Academy Gateway"
+msgstr ""
+
+msgid "Your Daily Sanctuary Companion"
+msgstr ""
+
+msgid "Your First Verse Awaits in Quiet Light."
+msgstr ""
+
+msgid "Zoom · 1-to-1"
+msgstr ""
+
+msgid "e.g. Amina Rahman"
+msgstr ""
+
+msgid "© 2026 Tahfeez Path Academy. All rights reserved."
+msgstr ""
+
+msgid "“Being matched directly with Ustadha Maryam made all the difference. My Hifz revision ring keeps me steady even on busy weeks.”"
+msgstr ""
+
+msgid "“My son now traces his Naskh workbook neatly and reads straight from the Mushaf — and the post-class notes keep me informed effortlessly.”"
+msgstr ""
+
+msgid "“Starting 1-to-1 in clear English with camera-off comfort removed every ounce of anxiety. I went from zero letters to Juz Amma.”"
+msgstr ""
+
+msgid "“The 3-pillar plan fixed years of forgetting old surahs. Every session ends with calm, actionable feedback.”"
+msgstr ""
+
+msgid "“The best of you are those who learn the Qur'an and teach it.” — Sahih al-Bukhari"
+msgstr ""

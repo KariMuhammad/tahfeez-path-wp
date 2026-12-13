@@ -1,0 +1,35 @@
+# Tahfeez Path
+
+Classic server-rendered WordPress theme and planned academy plugin. See [milestones and acceptance criteria](docs/ROADMAP.md) and [M1 checks](docs/M1-CHECKS.md).
+
+## Local setup
+
+Run Docker Desktop with Linux containers and use PowerShell in this directory. The compiled frontend is checked into the local source tree. Run the first command for a fresh database or to re-activate the theme.
+
+```powershell
+powershell -NoProfile -File tools/setup.ps1
+docker compose ps
+```
+
+- [Local homepage](http://localhost:8080/) and [Arabic preview](http://localhost:8080/?tp_lang=ar)
+- [Administration](http://localhost:8080/wp-admin/) uses tpadmin with ADMIN_PASSWORD in the generated, ignored .env file.
+- [Mailpit](http://localhost:8025/) catches WordPress mail through a local-only must-use plugin. Keep it out of production.
+
+Use `docker compose stop` to pause services and `docker compose up -d --wait` to resume them. Preserve the named volumes and .env. The initialization settings in .env do not reset an existing database. The setup script runs WP-CLI in the Compose tools profile.
+
+## Frontend
+
+Edit the JS modules in wp-content/themes/tahfeez-path/js. Rebuild both browser bundles after JavaScript changes. Node is used during development only.
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+npx.cmd playwright install chromium
+npm.cmd test
+```
+
+The comparison test needs the private, unchanged _reference directory. It intercepts reference imports locally and writes screenshots to ignored test-results/. Set TP_URL without a trailing slash if the local origin changes. The WordPress theme uses its own static files at runtime.
+
+## Boundaries
+
+This is a local preview. Do not deploy the development stack, publish private material or enable real mail. The trial dialog offers WhatsApp contact pending the plugin's shared form in M2. Classroom, report, payment and content workflows are tracked separately. Sample testimonials, figures, teaching examples and Arabic draft translations need editorial review.

@@ -1,0 +1,119 @@
+@layer motion {
+  /* Native popover smooth entry/exit */
+  .site-menu,
+  .tp-dialog {
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.25s ease-out,
+      display 0.25s ease-out,
+      overlay 0.25s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .site-menu:is(:popover-open, .\:popover-open),
+    .tp-dialog[open] {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.98);
+    }
+  }
+
+  /* Compositor-only motion scoped strictly to no-preference */
+  @media (prefers-reduced-motion: no-preference) {
+    .memorize-card__bar {
+      animation: wavePulse 1.5s ease-in-out infinite alternate;
+      animation-delay: calc(var(--bar-index, 0) * 0.14s);
+    }
+
+    .marquee-track {
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    :root[dir="rtl"] .marquee-track {
+      animation-name: marqueeScrollRtl;
+    }
+
+    .marquee-viewport:hover .marquee-track,
+    .marquee-viewport:focus-within .marquee-track,
+    .marquee-viewport[data-paused="true"] .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .hero__scroll-hint {
+      animation: gentleBob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes wavePulse {
+      from {
+        transform: scaleY(0.32);
+        opacity: 0.65;
+      }
+      to {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes marqueeScroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeScrollRtl {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(50%);
+      }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% {
+        transform: translate(-50%, 0);
+      }
+      50% {
+        transform: translate(-50%, 0.45rem);
+      }
+    }
+  }
+
+  /* Mobile / Reduced Motion Fallback: static visible hero poster, no hidden elements */
+  @media (prefers-reduced-motion: reduce), (max-width: 767px) {
+    .hero__video {
+      display: none;
+    }
+
+    .hero__poster {
+      display: block;
+    }
+
+    .hero__glow {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    .hero__flood {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader {
+      display: none;
+    }
+
+    .marquee-track {
+      flex-wrap: wrap;
+      inline-size: 100%;
+    }
+
+    .marquee-group[aria-hidden="true"] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,533 @@
+msgid ""
+msgstr "Project-Id-Version: Tahfeez Path 0.1\nLanguage: ar\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "01 / PLAN"
+msgstr "٠١ / التخطيط"
+
+msgid "01 · Learn"
+msgstr "٠١ · تعلّم"
+
+msgid "02 / RECITE"
+msgstr "٠٢ / التلاوة"
+
+msgid "02 · Memorize"
+msgstr "٠٢ · احفظ"
+
+msgid "03 / REVISE"
+msgstr "٠٣ / المراجعة"
+
+msgid "03 · Grow"
+msgstr "٠٣ · ارتقِ"
+
+msgid "04 / TEST"
+msgstr "٠٤ / الاختبار"
+
+msgid "1-to-1 Worldwide · All Time Zones"
+msgstr "حلقات فردية مباشرة · لجميع المناطق الزمنية"
+
+msgid "21d"
+msgstr "٢١ يومًا"
+
+msgid "3-pillar Muraja'ah cycles guarding every memorized page."
+msgstr "ثلاث مراحل للمراجعة تحفظ كل صفحة من النسيان."
+
+msgid "4-Beat Hifz Cycle"
+msgstr "دورة الحفظ الرباعية"
+
+msgid "5 out of 5 stars"
+msgstr "٥ من ٥ نجوم"
+
+msgid "94% Solid"
+msgstr "ثبات ٩٤٪"
+
+msgid "A Global Circle of Recitation"
+msgstr "حلقة عالمية للتلاوة"
+
+msgid "A calm portal keeping your verses, revision streaks, live halaqahs, and instant Tajweed guidance in harmony."
+msgstr "بوابة هادئة تجمع آية اليوم وسلسلة المراجعة وموعد الحلقة ومساعد التجويد."
+
+msgid "AR"
+msgstr "EN"
+
+msgid "Adult Revert · Toronto, Canada"
+msgstr "مسلم جديد · تورنتو، كندا"
+
+msgid "Andalusian horseshoe arch courtyard study alcove lit by a warm brass lantern"
+msgstr "رواق أندلسي مضاء بفانوس نحاسي"
+
+msgid "Arabic reading & Naskh handwriting workbooks paired with a verified Uthmani Mushaf."
+msgstr "كرّاسات القراءة العربية وخط النسخ مع مصحف موثوق بالرسم العثماني."
+
+msgid "Ask AI Tutor"
+msgstr "اسأل المساعد الذكي"
+
+msgid "Ask AI Tutor astrolabe"
+msgstr "أسطرلاب المساعد"
+
+msgid "Begin Your Path"
+msgstr "ابدأ مسارك"
+
+msgid "Beginner"
+msgstr "مبتدئ"
+
+msgid "Beginner (Arabic Reading & Qaida)"
+msgstr "مبتدئ (القراءة العربية والقاعدة)"
+
+msgid "Book Free Session"
+msgstr "احجز جلسة مجانية"
+
+msgid "Book Free Trial"
+msgstr "احجز جلسة مجانية"
+
+msgid "Book Your Slot"
+msgstr "احجز موعدك"
+
+msgid "Book a Free Session"
+msgstr "احجز جلسة مجانية"
+
+msgid "Book a card-free 30-minute placement session with a male or female scholar matched to your time zone."
+msgstr "احجز جلسة تحديد مستوى مجانية لمدة ٣٠ دقيقة دون بطاقة بنكية مع معلم أو معلمة في منطقتك الزمنية."
+
+msgid "Burnished gold and emerald verification shield"
+msgstr "درع ذهبي وأخضر"
+
+msgid "Camera-off comfort respected with structured written progress notes after every lesson."
+msgstr "يمكنك إغلاق الكاميرا وتتلقى تقريرًا مكتوبًا بعد كل درس."
+
+msgid "Card-Free 30-Min Placement"
+msgstr "تحديد مستوى مجاني لمدة ٣٠ دقيقة"
+
+msgid "Choose your entry point — from first Arabic letters to Ijazah-certified memorization."
+msgstr "اختر مسارك المناسب — من الحروف العربية الأولى إلى إتقان الحفظ والإجازة بالسند."
+
+msgid "Choose your starting level"
+msgstr "اختر مستواك"
+
+msgid "Close booking modal"
+msgstr "إغلاق نافذة الحجز"
+
+msgid "Complete Hafs ‘an ‘Asim verification with unbroken sanad."
+msgstr "إتقان رواية حفص عن عاصم بسند متصل."
+
+msgid "Complete checkpoint Juz recitations and mutashabihat cross-checks before advancing to your next milestone."
+msgstr "سمّع الجزء وراجع المتشابهات قبل الانتقال إلى الهدف التالي."
+
+msgid "Connect"
+msgstr "تواصل معنا"
+
+msgid "Contact admissions on WhatsApp to arrange your placement session."
+msgstr "تواصل مع القبول عبر واتساب لتحديد موعد جلسة تقييم المستوى."
+
+msgid "Countries Across Five Continents"
+msgstr "دولة عبر خمس قارات"
+
+msgid "DM"
+msgstr "د م"
+
+msgid "Daily Portal"
+msgstr "بوابتك اليومية"
+
+msgid "Daniel M."
+msgstr "دانيال م."
+
+msgid "Dedicated male & female scholars matched to adults, sisters, and children (5–15)."
+msgstr "معلّمون ومعلّمات للكبار والأخوات والأطفال من سن ٥ إلى ١٥ سنة."
+
+msgid "Eight Gateways"
+msgstr "ثماني بوابات"
+
+msgid "Eight Paths Through the Sanctuary"
+msgstr "ثماني بوابات في رحاب القرآن"
+
+msgid "Elder Quran teacher seated calmly with a wooden pointer"
+msgstr "معلم قرآن يحمل مؤشرا خشبيا"
+
+msgid "Email Address"
+msgstr "البريد الإلكتروني"
+
+msgid "Every sound, vowel mark, and pen stroke is taught live in plain English by Al-Azhar and Ijazah-certified teachers — never rushed, never crowded."
+msgstr "نُعلّمك المخارج والمدود والكتابة يداً بيد بلغة إنجليزية واضحة على يد معلمين ومعلمات من الأزهر وأهل الإجازة."
+
+msgid "Exact makharij, madd counts & serene live pronunciation."
+msgstr "مخارج دقيقة ومدود وتدريب مباشر على النطق."
+
+msgid "Explore Learn Track"
+msgstr "اكتشف مسار التعلم"
+
+msgid "F"
+msgstr "ج"
+
+msgid "Female Instructor Only"
+msgstr "معلمة فقط"
+
+msgid "Find your starting point"
+msgstr "اختر نقطة البداية"
+
+msgid "Flexible Time-Zone Scheduling"
+msgstr "مواعيد مرنة لمختلف المناطق الزمنية"
+
+msgid "Focused 1-to-1 sessions & calm guided circles worldwide."
+msgstr "جلسات فردية مع معلّمك من أي مكان."
+
+msgid "Foundational Arabic letters, short vowels & reading fluency."
+msgstr "الحروف العربية والحركات القصيرة والطلاقة في القراءة."
+
+msgid "Four Steady Beats of Lasting Hifz"
+msgstr "أربع خطوات راسخة لحفظٍ لا ينفلت"
+
+msgid "Full Hifz"
+msgstr "الحفظ الكامل"
+
+msgid "Full Hifz & Muraja'ah Plan"
+msgstr "خطة الحفظ الكامل والمراجعة"
+
+msgid "Golden dust hourglass framed by filigree"
+msgstr "ساعة رملية ذهبية"
+
+msgid "Grow"
+msgstr "ارتقِ"
+
+msgid "Guided preview"
+msgstr "عرض توضيحي"
+
+msgid "Happy Students Enrolled"
+msgstr "طالب وطالبة"
+
+msgid "Hifz & Tajweed · Melbourne, AU"
+msgstr "حفظ وتجويد · ملبورن، أستراليا"
+
+msgid "Hifz Plan"
+msgstr "خطة الحفظ"
+
+msgid "Hifz Plan compass and scroll"
+msgstr "بوصلة ولفافة لخطة الحفظ"
+
+msgid "Hifz split"
+msgstr "تقسيم الحفظ"
+
+msgid "Hold Connected Madd for 4 to 5 vowel counts when a Hamza follows Madd in the same word."
+msgstr "يمدّ المد المتصل أربع أو خمس حركات عندما تأتي الهمزة بعد حرف المد في الكلمة نفسها."
+
+msgid "How long do I hold Madd Muttasil?"
+msgstr "كم أمدّ المد المتصل؟"
+
+msgid "Hrs"
+msgstr "ساعة"
+
+msgid "Ijazah"
+msgstr "الإجازة"
+
+msgid "Ijazah Candidate · Chicago, USA"
+msgstr "طالب إجازة · شيكاغو، أمريكا"
+
+msgid "Ijazah Preparation"
+msgstr "الإعداد للإجازة"
+
+msgid "Ijazah sealed scroll"
+msgstr "وثيقة الإجازة"
+
+msgid "Ijazah-Certified Male & Female Scholars"
+msgstr "معلم ومعلمة من أهل الإجازة"
+
+msgid "Ikhfa before ق"
+msgstr "الإخفاء قبل ق"
+
+msgid "Illuminated Quran manuscript on wooden rahl"
+msgstr "مصحف على رحل خشبي"
+
+msgid "Impact"
+msgstr "الأثر"
+
+msgid "Individual live sessions with your teacher, wherever you are."
+msgstr "جلسات فردية مع معلّمك من أي مكان."
+
+msgid "Instant between-class Tajweed & ayah-connection reminders."
+msgstr "تذكيرات بأحكام التجويد وروابط الآيات بين الحصص."
+
+msgid "Introduction"
+msgstr "مقدمة"
+
+msgid "Juz Amma"
+msgstr "جزء عمّ"
+
+msgid "Juz Amma & Full Hifz"
+msgstr "جزء عمّ والحفظ الكامل"
+
+msgid "Juz Amma & Short Surahs"
+msgstr "جزء عمّ وقصار السور"
+
+msgid "Learn"
+msgstr "تعلّم"
+
+msgid "Learn Face-to-Face"
+msgstr "تعلّم مباشرة"
+
+msgid "Learn · Memorize · Grow"
+msgstr "تعلّم · احفظ · ارتقِ"
+
+msgid "Live 1-to-1 Hifz, Tajweed & Arabic literacy with vetted male and female scholars — guided gently at your pace across every time zone."
+msgstr "تعليم مباشر ١-إلى-١ للحفظ والتجويد والقراءة العربية مع معلمين ومعلمات مجازين — بخطى هادئة تناسب وقتك في كل أنحاء العالم."
+
+msgid "Live Halaqah"
+msgstr "حلقة مباشرة"
+
+msgid "Live Halaqah lantern"
+msgstr "فانوس الحلقة"
+
+msgid "M"
+msgstr "ن"
+
+msgid "Madd rule"
+msgstr "حكم المد"
+
+msgid "Male Instructor Only"
+msgstr "معلم فقط"
+
+msgid "Map realistic daily line targets (3 to 15 lines) balanced against work, school, and your local time zone."
+msgstr "اختر هدفًا يوميًا واقعيًا من ٣ إلى ١٥ سطرًا يناسب وقتك ودراستك وعملك."
+
+msgid "Memorize"
+msgstr "احفظ"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Min"
+msgstr "دقيقة"
+
+msgid "Muraja'ah"
+msgstr "مراجعة"
+
+msgid "NA"
+msgstr "ن أ"
+
+msgid "Nadia A."
+msgstr "نادية أ."
+
+msgid "Next Reflection"
+msgstr "التأمل التالي"
+
+msgid "No Preference"
+msgstr "لا تفضيل"
+
+msgid "Noorani Qaida"
+msgstr "القاعدة النورانية"
+
+msgid "Noorani Qaida & Writing"
+msgstr "القاعدة النورانية والكتابة"
+
+msgid "Noorani Qaida primer tablet"
+msgstr "لوح القاعدة النورانية"
+
+msgid "OT"
+msgstr "ع ت"
+
+msgid "Omar T."
+msgstr "عمر ت."
+
+msgid "Open architect folio and golden compass"
+msgstr "ملف مفتوح وبوصلة ذهبية"
+
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+msgid "Pair new Sabaq with yesterday's Sabaq Para and rotating older Manzil portions so nothing fades."
+msgstr "اجمع بين الحفظ الجديد ومراجعة درس الأمس وورد من المحفوظ السابق."
+
+msgid "Parent · London, UK"
+msgstr "ولي أمر · لندن، بريطانيا"
+
+msgid "Parents & Learners"
+msgstr "آباء وطلاب"
+
+msgid "Path"
+msgstr "المسار"
+
+msgid "Pause Stories"
+msgstr "أوقف الشهادات"
+
+msgid "Plan"
+msgstr "خطّط"
+
+msgid "Post-class notes, Surah mastery & parent recap reports."
+msgstr "ملاحظات بعد الحصة وإتقان السور وتقارير لولي الأمر."
+
+msgid "Practical Tajweed"
+msgstr "التجويد التطبيقي"
+
+msgid "Primary"
+msgstr "التنقل الرئيسي"
+
+msgid "Progress"
+msgstr "التقدم"
+
+msgid "Progress stepped podium"
+msgstr "منصة التقدم"
+
+msgid "Read new verses aloud live with your teacher first so Tajweed, stops, and vowel lengths lock in cleanly."
+msgstr "اقرأ الآيات الجديدة جهرًا مع معلمك لضبط التجويد والوقف والمدود."
+
+msgid "Recite"
+msgstr "اتلُ"
+
+msgid "Return home"
+msgstr "العودة للرئيسية"
+
+msgid "Revise"
+msgstr "راجِع"
+
+msgid "Revision"
+msgstr "المراجعة"
+
+msgid "Revision Streak"
+msgstr "أيام المراجعة المتتالية"
+
+msgid "Revision orbital book"
+msgstr "كتاب المراجعة"
+
+msgid "Rooted in Clarity, Guided Face-to-Face"
+msgstr "تعلّم بوضوح، وتلقَّ المشافهة مباشرة"
+
+msgid "S"
+msgstr "س"
+
+msgid "SH"
+msgstr "س هـ"
+
+msgid "Sarah H."
+msgstr "سارة هـ."
+
+msgid "Scroll through the rhythmic cycle that transforms daily verses into lifelong retention."
+msgstr "تصفّح دورة الحفظ المتوازنة التي تجمع بين الخطة والتلاوة والمراجعة والتثبيت."
+
+msgid "Scroll to enter"
+msgstr "مرّر للدخول"
+
+msgid "Sec"
+msgstr "ثانية"
+
+msgid "Skip to main content"
+msgstr "تخطَّ إلى المحتوى الرئيسي"
+
+msgid "Starting Point"
+msgstr "نقطة البداية"
+
+msgid "Step Through the Door"
+msgstr "اعبر البوابة"
+
+msgid "Stories"
+msgstr "التجارب"
+
+msgid "Student or Parent Name"
+msgstr "اسم الطالب أو ولي الأمر"
+
+msgid "Student reading an illuminated Quran manuscript on a carved wooden rahl"
+msgstr "طالب يقرأ في مصحف على رحل خشبي"
+
+msgid "Surah Al-Mulk · Ayat 1–10"
+msgstr "سورة الملك · الآيات ١–١٠"
+
+msgid "Surah Al-Muzzammil · 73:4"
+msgstr "سورة المزمل · ٧٣:٤"
+
+msgid "Switch to Arabic (RTL)"
+msgstr "Switch to English"
+
+msgid "T"
+msgstr "ث"
+
+msgid "Tahfeez Path"
+msgstr "مسار التحفيظ"
+
+msgid "Tahfeez Path Logo"
+msgstr "شعار مسار التحفيظ"
+
+msgid "Tahfeez Path — Learn, Memorize, Grow"
+msgstr "مسار التحفيظ — تعلّم، احفظ، ارتقِ"
+
+msgid "Tailored weekly Sabaq milestones built around your schedule."
+msgstr "أهداف أسبوعية للحفظ تناسب جدولك."
+
+msgid "Tajweed"
+msgstr "التجويد"
+
+msgid "Tajweed & Fluent Recitation"
+msgstr "التجويد والطلاقة في التلاوة"
+
+msgid "Tajweed Helper"
+msgstr "مساعد التجويد"
+
+msgid "Tajweed acoustic manuscript"
+msgstr "مخطوطة التجويد"
+
+msgid "Teacher Preference"
+msgstr "تفضيل المعلّم"
+
+msgid "Test"
+msgstr "اختبر"
+
+msgid "The Path"
+msgstr "المسار"
+
+msgid "Today's Ayah"
+msgstr "آية اليوم"
+
+msgid "Tracks"
+msgstr "المسارات"
+
+msgid "Variant C · Sanctuary Scroll Experience"
+msgstr "مسار التحفيظ · تجربة التصفح"
+
+msgid "Verified Sanctuary Milestones"
+msgstr "ثمرة المسيرة"
+
+msgid "Voices Along the Path"
+msgstr "شهادات من سالكي الدرب"
+
+msgid "W"
+msgstr "ر"
+
+msgid "Walk the Path of the Qur'an — one verse at a time."
+msgstr "اسلك طريق القرآن — آيةً بعد آية."
+
+msgid "Weekly consistency"
+msgstr "الانتظام الأسبوعي"
+
+msgid "WhatsApp Admissions"
+msgstr "القبول عبر واتساب"
+
+msgid "With Ustadha Maryam Al-Masri · Local Time"
+msgstr "مع الأستاذة مريم المصري · بالتوقيت المحلي"
+
+msgid "Your Academy Gateway"
+msgstr "بوابة الأكاديمية"
+
+msgid "Your Daily Sanctuary Companion"
+msgstr "رفيقك اليومي على درب المراجعة"
+
+msgid "Your First Verse Awaits in Quiet Light."
+msgstr "آيتك الأولى تنتظرك في نورٍ وهدوء."
+
+msgid "Zoom · 1-to-1"
+msgstr "زووم · فردي"
+
+msgid "e.g. Amina Rahman"
+msgstr "مثال أمينة أحمد"
+
+msgid "© 2026 Tahfeez Path Academy. All rights reserved."
+msgstr "© ٢٠٢٦ أكاديمية مسار التحفيظ. جميع الحقوق محفوظة."
+
+msgid "“Being matched directly with Ustadha Maryam made all the difference. My Hifz revision ring keeps me steady even on busy weeks.”"
+msgstr "«أحدث التعلم مع الأستاذة مريم فارقًا كبيرًا. تساعدني دائرة المراجعة على الثبات في الأسابيع المزدحمة.»"
+
+msgid "“My son now traces his Naskh workbook neatly and reads straight from the Mushaf — and the post-class notes keep me informed effortlessly.”"
+msgstr "«صار ابني يكتب بخط النسخ ويقرأ من المصحف مباشرة، وتساعدني ملاحظات ما بعد الدرس على متابعة تقدمه.»"
+
+msgid "“Starting 1-to-1 in clear English with camera-off comfort removed every ounce of anxiety. I went from zero letters to Juz Amma.”"
+msgstr "«طمأنني التعلم الفردي بإنجليزية واضحة مع حرية إغلاق الكاميرا. بدأت من الحروف ووصلت إلى جزء عمّ.»"
+
+msgid "“The 3-pillar plan fixed years of forgetting old surahs. Every session ends with calm, actionable feedback.”"
+msgstr "«ساعدتني خطة المراجعة على تثبيت السور القديمة بعد سنوات من النسيان. وأخرج من كل درس بتوجيهات عملية.»"
+
+msgid "“The best of you are those who learn the Qur'an and teach it.” — Sahih al-Bukhari"
+msgstr "رواه البخاري"
