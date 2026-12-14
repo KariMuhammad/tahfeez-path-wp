@@ -1,0 +1,210 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+	"version": 2,
+	"settings": {
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"duotone": [],
+			"gradients": [],
+			"link": false,
+			"palette": [
+				{
+					"slug": "emerald-950",
+					"color": "#04100C",
+					"name": "Emerald 950"
+				},
+				{
+					"slug": "emerald-900",
+					"color": "#071611",
+					"name": "Emerald 900"
+				},
+				{
+					"slug": "gold-500",
+					"color": "#C9A24A",
+					"name": "Gold 500"
+				},
+				{
+					"slug": "gold-300",
+					"color": "#E8CC84",
+					"name": "Gold 300"
+				},
+				{
+					"slug": "cream",
+					"color": "#F6F0DE",
+					"name": "Cream"
+				},
+				{
+					"slug": "cream-surface",
+					"color": "#FCF9EF",
+					"name": "Cream Surface"
+				}
+			]
+		},
+		"spacing": {
+			"blockGap": false,
+			"margin": true,
+			"padding": true,
+			"units": [
+				"px",
+				"em",
+				"rem",
+				"%",
+				"vh",
+				"vw"
+			],
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"size": "0.5rem",
+					"name": "2X Small"
+				},
+				{
+					"slug": "30",
+					"size": "0.75rem",
+					"name": "X Small"
+				},
+				{
+					"slug": "40",
+					"size": "1rem",
+					"name": "Small"
+				},
+				{
+					"slug": "50",
+					"size": "clamp(1rem, 3vi, 2.5rem)",
+					"name": "Gutter"
+				},
+				{
+					"slug": "60",
+					"size": "clamp(2rem, 5vi, 4rem)",
+					"name": "Large"
+				},
+				{
+					"slug": "70",
+					"size": "clamp(3rem, 6vi, 5rem)",
+					"name": "X Large"
+				},
+				{
+					"slug": "80",
+					"size": "clamp(4.5rem, 8vi, 8.5rem)",
+					"name": "Section"
+				}
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"dropCap": false,
+			"fluid": false,
+			"fontStyle": true,
+			"fontWeight": true,
+			"letterSpacing": true,
+			"lineHeight": true,
+			"textDecoration": true,
+			"textTransform": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Fraunces",
+					"fontFamily": "'Fraunces', Georgia, 'Times New Roman', serif",
+					"fontFace": [
+						{
+							"fontFamily": "Fraunces",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+							"src": [
+								"file:./assets/fonts/fraunces-500-latin.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Manrope",
+					"fontFamily": "'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Manrope",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+							"src": [
+								"file:./assets/fonts/manrope-400-latin.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "arabic",
+					"name": "Amiri",
+					"fontFamily": "'Amiri', 'Noto Naskh Arabic', serif",
+					"fontFace": [
+						{
+							"fontFamily": "Amiri",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+							"src": [
+								"file:./assets/fonts/amiri-400-arabic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Amiri",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+							"src": [
+								"file:./assets/fonts/amiri-700-arabic.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "xs",
+					"name": "Extra Small",
+					"size": "clamp(0.78rem, 0.74rem + 0.18vi, 0.88rem)"
+				},
+				{
+					"slug": "sm",
+					"name": "Small",
+					"size": "clamp(0.88rem, 0.84rem + 0.22vi, 0.98rem)"
+				},
+				{
+					"slug": "base",
+					"name": "Base",
+					"size": "clamp(1rem, 0.96rem + 0.25vi, 1.125rem)"
+				},
+				{
+					"slug": "lg",
+					"name": "Large",
+					"size": "clamp(1.125rem, 1.05rem + 0.45vi, 1.35rem)"
+				},
+				{
+					"slug": "xl",
+					"name": "Extra Large",
+					"size": "clamp(1.35rem, 1.15rem + 0.9vi, 1.85rem)"
+				},
+				{
+					"slug": "2-xl",
+					"name": "2X Large",
+					"size": "clamp(1.75rem, 1.35rem + 1.8vi, 2.75rem)"
+				},
+				{
+					"slug": "3-xl",
+					"name": "3X Large",
+					"size": "clamp(2.15rem, 1.55rem + 2.8vw, 4.15rem)"
+				}
+			]
+		}
+	}
+}

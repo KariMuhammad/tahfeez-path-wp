@@ -7,10 +7,17 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		$prev = array();
+		$campaign = is_page_template( 'page-templates/campaign.php' ) && ! homepage() && ! apply_filters( 'tp_managed_page', false );
 		foreach ( array( 'tokens', 'base', 'layout', 'components', 'motion', 'wordpress', 'academy' ) as $file ) {
 			$path = "css/$file.css";
 			wp_enqueue_style( "tp-$file", get_theme_file_uri( $path ), $prev, filemtime( get_theme_file_path( $path ) ) );
 			$prev = array( "tp-$file" );
+		}
+		if ( $campaign || ( is_singular() && preg_match( '/<!-- wp:(tp\/|block |group)/', get_post_field( 'post_content', get_queried_object_id() ) ) ) ) {
+			section_styles();
+		}
+		if ( $campaign ) {
+			return;
 		}
 		$entry = \TahfeezPath\Theme\homepage() ? 'home' : 'site';
 		$path  = "js/vendor/$entry.js";
@@ -35,3 +42,21 @@ add_action(
 	},
 	2
 );
+
+function section_styles() {
+	wp_enqueue_style( 'tp-sections', get_theme_file_uri( 'css/sections.css' ), array(), filemtime( get_theme_file_path( 'css/sections.css' ) ) );
+}
+
+add_action( 'enqueue_block_assets', static function () {
+	if ( ! is_admin() ) return;
+	foreach ( array( 'tokens', 'academy' ) as $file ) {
+		wp_enqueue_style( "tp-$file", get_theme_file_uri( "css/$file.css" ), array(), filemtime( get_theme_file_path( "css/$file.css" ) ) );
+	}
+	$css = '';
+	foreach ( palette() as $key => $default ) {
+		$color = sanitize_hex_color( get_theme_mod( 'tp_color_' . $key, $default ) ) ?: $default;
+		$css .= "--$key:$color;";
+	}
+	wp_add_inline_style( 'tp-tokens', ':root{' . $css . '}' );
+	section_styles();
+} );
