@@ -84,6 +84,106 @@ Use wp_mail for acknowledgement and appointment confirmation. Test local deliver
 
 Populate pages, menus, six or more mixed-gender profiles, programs, sample books, FAQs and stories. Reruns preserve edits. Mark sample content, suppress mail and support selective cleanup.
 
+## [M2.5 — Visual editing and reusable components](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/6)
+
+Give editors a native WordPress block library for bilingual pages and lightweight campaign landing pages. Preserve the Variant C homepage choreography and PHP rendering. Planned after M2 and before M3. Estimated effort is 4–7 working days.
+
+### [M2.5-01 · Integrate the native WordPress block editor](https://github.com/KariMuhammad/tahfeez-path-wp/issues/42)
+
+**Priority** · Critical
+
+Use Gutenberg for ordinary pages and campaign pages in the existing classic theme. Keep public output server-rendered in PHP. Let editors insert, move, duplicate and remove sections without code. Preserve existing page content, Customizer settings and the cinematic homepage sequence.
+
+**Verification** · Edit a copy of an existing page and a new page, save and reopen both, and check their public HTML and homepage regression tests.
+
+### [M2.5-02 · Build the Tahfeez Path block library](https://github.com/KariMuhammad/tahfeez-path-wp/issues/43)
+
+**Priority** · Critical
+
+Add a searchable Tahfeez Path inserter category with previews and bilingual editing controls. Include simple and cinematic hero options, quick-access cards, text with image, learning steps, pricing, statistics, testimonials, FAQ, WhatsApp and booking calls to action, guarantee banner and golden divider. Reuse existing content and styles. Keep the homepage scroll sequence isolated. Library and Mushaf blocks depend on M3.
+
+**Verification** · Insert each section on a test page, edit content and media, save, reload and compare the editor preview with the public page.
+
+### [M2.5-03 · Define global styles in theme.json](https://github.com/KariMuhammad/tahfeez-path-wp/issues/44)
+
+**Priority** · Critical
+
+Expose the Variant C palette, self-hosted fonts, spacing, typography and approved style variants in the editor through theme.json. Keep existing Customizer choices effective and align the editor with frontend CSS. Support emerald, cream and gold treatments, RTL and accessible contrast.
+
+**Verification** · Compare representative blocks in the editor and public page in both languages, including a customized palette.
+
+### [M2.5-04 · Create reusable patterns and page layouts](https://github.com/KariMuhammad/tahfeez-path-wp/issues/45)
+
+**Priority** · Critical
+
+Provide reusable WordPress patterns for common section combinations and full page starting layouts. Support synced content for shared messages and independent copies for campaign-specific edits. Keep prices and guarantees connected to academy settings.
+
+**Verification** · Use a pattern on two pages. Verify that a synced change reaches both pages and that an independent edit remains local.
+
+### [M2.5-05 · Enable drag-and-drop page composition](https://github.com/KariMuhammad/tahfeez-path-wp/issues/46)
+
+**Priority** · Critical
+
+Provide a flexible PHP template for ordinary pages. Allow editors to combine, reorder, duplicate and remove branded sections using drag-and-drop or keyboard controls. Keep the site header, footer and animation-dependent homepage structure protected. Prevent duplicate IDs and broken anchors on repeated sections.
+
+**Verification** · Build two different layouts without code, reorder repeated sections with the keyboard, and verify links, headings and saved order.
+
+### [M2.5-06 · Add a lightweight campaign landing page template](https://github.com/KariMuhammad/tahfeez-path-wp/issues/47)
+
+**Priority** · Critical
+
+Create a selectable template with a compact header, focused calls to action, space for the trial form and essential policy links. Omit the preloader, background video and heavy scroll effects by default. Support English and Arabic campaign variants with editable copy and media.
+
+**Verification** · Create a sample campaign page in both languages, check mobile navigation and booking, and verify unused cinematic assets are absent from the network trace.
+
+### [M2.5-07 · Render program and teacher blocks from academy records](https://github.com/KariMuhammad/tahfeez-path-wp/issues/48)
+
+**Priority** · High
+
+Register PHP-rendered blocks in the core plugin for program grids and teacher directories. Allow editors to select records, order and display options. Use public, published records, localized details and existing program-aware booking links. Provide empty states and protect private account fields.
+
+**Verification** · Update a record once and verify every placement reflects it. Unpublish a record and check that it disappears. Follow a program link through to the preselected trial form.
+
+### [M2.5-08 · Make the existing trial form a reusable block](https://github.com/KariMuhammad/tahfeez-path-wp/issues/49)
+
+**Priority** · High
+
+Render the M2 trial form through the existing plugin handler on any supported page. Allow an optional default program. Preserve localized validation, time-zone detection, consent, nonce checks, duplicate protection and WhatsApp fallback. Ensure unique field IDs alongside the modal and prevent live submission from editor previews.
+
+**Verification** · Test a page with both the block and modal, submit in English and Arabic with and without JavaScript, and verify one saved request and the expected local mail per valid submission.
+
+### [M2.5-09 · Add per-section motion controls](https://github.com/KariMuhammad/tahfeez-path-wp/issues/50)
+
+**Priority** · High
+
+Offer default, reduced and disabled motion settings where relevant. Respect device reduced-motion preferences, load effects only when used and keep content readable without JavaScript. Run repeated sections independently without disturbing the homepage timeline.
+
+**Verification** · Test mixed motion settings on one page, repeated blocks, reduced motion, keyboard use and a no-JavaScript visit. Recheck the homepage in both directions.
+
+### [M2.5-10 · Prepare landing pages for SEO and ad measurement](https://github.com/KariMuhammad/tahfeez-path-wp/issues/51)
+
+**Priority** · High
+
+Support meaningful headings, editable metadata, canonical URLs, EN/AR alternates, sitemap visibility and indexing controls for campaign variants. Define consent-aware measurement hooks for campaign attribution, WhatsApp clicks, saved trial requests and later staff-confirmed conversions. Exclude personal data from events. Keep live tags, pixels, vendor accounts and advertising integrations out of this milestone.
+
+**Verification** · Inspect rendered metadata and sitemap entries. With local test events, verify a failed or duplicate submission cannot count as a new saved lead, and that tracking respects consent.
+
+### [M2.5-11 · Provide responsive editor previews and RTL support](https://github.com/KariMuhammad/tahfeez-path-wp/issues/52)
+
+**Priority** · High
+
+Match the block editor with public output at desktop, tablet and mobile widths. Cover English and Arabic text, long headings, responsive images, card wrapping, forms, keyboard navigation and focus indicators. Document how staff preview both languages before publishing.
+
+**Verification** · Compare editor and frontend screenshots at 360, 768 and 1440 pixels in both languages. Check overflow, focus order and readable text.
+
+### [M2.5-12 · Benchmark page performance and homepage parity](https://github.com/KariMuhammad/tahfeez-path-wp/issues/53)
+
+**Priority** · High
+
+Record a baseline and compare the homepage, an ordinary content page and a campaign landing page. Measure mobile loading, layout shifts, script and media weight, and interaction responsiveness. Target LCP at or below 2.5 seconds, INP at or below 200 ms and CLS at or below 0.1. Separate lab results from field measurements and defer production field verification to release.
+
+**Verification** · Record repeatable test conditions, network traces, results and gaps. Verify landing pages omit unused effects, and rerun Variant C visual, RTL and motion checks.
+
 ## [M3 · B — Educational library and Digital Mushaf](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/3)
 
 Deliver permission-controlled materials and a verified, synchronized Uthmani reader. Estimated effort is 5–7 days.
