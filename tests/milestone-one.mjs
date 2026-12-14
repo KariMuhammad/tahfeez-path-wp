@@ -75,13 +75,18 @@ try {
   await skip(general);
   await keyboardDialog(general);
   await general.close();
-  console.log('Plugin-free page, keyboard skip and trial dialog passed');
+  console.log('Standard page, keyboard skip and trial dialog passed');
 
   const fallback = await open('/', { javaScriptEnabled: false });
   assert(await fallback.locator('.hero__poster img').isVisible());
   assert.equal(await fallback.locator('.memorize-card:visible').count(),4);
   assert.equal(await fallback.locator('.testimonial-card:visible').count(),4);
-  assert.match(await fallback.locator('.nav-actions [data-open-trial]').getAttribute('href'), /^https:\/\/wa\.me\//);
+  const target = await fallback.locator('.nav-actions [data-open-trial]').getAttribute('href');
+  if (await fallback.locator('form[data-tp-trial-form]').count()) {
+    assert.equal(target, new URL('/book-free-trial/',fallback.url()).href);
+  } else {
+    assert.match(target, /^https:\/\/wa\.me\//);
+  }
   await fallback.close();
 
   for (const rtl of [false, true]) {

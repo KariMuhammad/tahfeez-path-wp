@@ -3,13 +3,13 @@
     <header class="step-header step-header--centered" data-reveal>
       <p class="section-eyebrow">
         <img src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>" alt="" width="16" height="16" />
-        <span data-i18n="grow.eyebrow"><?php esc_html_e( '03 · Grow', 'tahfeez-path' ); ?></span>
+        <span data-i18n="grow.eyebrow"><?php echo esc_html( \TahfeezPath\Theme\copy_text( 'grow_eyebrow' ) ); ?></span>
       </p>
       <h2 id="grow-heading" class="section-title" data-i18n="grow.title">
-        <?php esc_html_e( 'Your Daily Sanctuary Companion', 'tahfeez-path' ); ?>
+        <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'grow_heading' ) ); ?>
       </h2>
       <p class="section-lead" data-i18n="grow.sub">
-        <?php esc_html_e( 'A calm portal keeping your verses, revision streaks, live halaqahs, and instant Tajweed guidance in harmony.', 'tahfeez-path' ); ?>
+        <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'grow_description' ) ); ?>
       </p>
     </header>
 
@@ -92,7 +92,7 @@
             <span class="countdown-lbl"><?php esc_html_e( 'Sec', 'tahfeez-path' ); ?></span>
           </div>
         </div>
-        <a href="<?php echo esc_url( \TahfeezPath\Theme\contact_url() ); ?>" class="btn btn--emerald btn--sm" data-open-trial>
+        <a href="<?php echo esc_url( \TahfeezPath\Theme\booking_url() ); ?>" class="btn btn--emerald btn--sm" data-open-trial>
           <?php esc_html_e( 'Book Your Slot', 'tahfeez-path' ); ?>
         </a>
       </article>

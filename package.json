@@ -2,7 +2,8 @@
   "private": true,
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node tests/home.mjs && node tests/milestone-one.mjs"
+    "test": "node tests/home.mjs && node tests/milestone-one.mjs",
+    "test:academy": "node tests/academy.mjs && node tests/editor.mjs && node tests/customizer.mjs && node tests/trials.mjs"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "0.6.1",

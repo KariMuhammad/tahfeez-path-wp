@@ -26,4 +26,6 @@ if ($LASTEXITCODE) {
     Invoke-TpWp rewrite structure '/%postname%/' --hard
 }
 Invoke-TpWp theme activate tahfeez-path
+Invoke-TpWp plugin activate tahfeez-path-core
+Write-Host "Use Tahfeez Path > Setup and examples to create bilingual pages and menus."
 Write-Host "Open http://localhost:$($config.WP_PORT) and sign in as tpadmin with ADMIN_PASSWORD from .env."

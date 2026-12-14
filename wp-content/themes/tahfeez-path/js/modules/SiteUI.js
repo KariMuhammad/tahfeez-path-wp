@@ -131,6 +131,7 @@ export class SiteUI {
           this.selectedTrack = btn.getAttribute('data-track') || 'Beginner';
           if (select) {
             select.value = this.selectedTrack;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
           }
         },
         { signal }
@@ -143,7 +144,7 @@ export class SiteUI {
     const utility = document.querySelector('.utility-bar');
     const journey = document.querySelector('.journey');
     const stats = document.querySelector('#impact');
-    if (!journey || !stats) {
+    if (!journey) {
       nav.classList.add('is-scrolled');
       return;
     }
@@ -152,9 +153,9 @@ export class SiteUI {
       frame = null;
       const offset = nav.parentElement.getBoundingClientRect().top + 90;
       const path = journey.getBoundingClientRect();
-      const band = stats.getBoundingClientRect();
+      const band = stats?.getBoundingClientRect();
       const atTop = path.top > offset;
-      const dark = path.bottom <= offset || (band.top <= offset && band.bottom > offset);
+      const dark = path.bottom <= offset || Boolean(band && band.top <= offset && band.bottom > offset);
       nav.classList.toggle('is-scrolled', dark);
       nav.classList.toggle('is-cream-scrolled', !dark && !atTop);
       utility.hidden = !atTop;
@@ -264,7 +265,7 @@ export class SiteUI {
     const select = dialog.querySelector('#trial-track');
     const teacher = dialog.querySelector('#trial-teacher');
     const contact = dialog.querySelector('#tp-trial-contact');
-    const url = contact && new URL(contact.href);
+    const url = contact && !dialog.querySelector('form.trial-form') ? new URL(contact.href) : null;
     const message = url?.searchParams.get('text') || '';
     const update = () => {
       if (!url || !select || !teacher) return;
@@ -275,7 +276,6 @@ export class SiteUI {
     document.querySelectorAll('[data-open-trial]').forEach((trigger) => {
       trigger.addEventListener('click', (event) => {
         event.preventDefault();
-        if (select) select.value = this.selectedTrack;
         update();
         dialog.showModal();
       }, { signal });

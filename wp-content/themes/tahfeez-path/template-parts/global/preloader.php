@@ -23,6 +23,6 @@
         stroke-linecap="round"
       />
     </svg>
-    <p class="preloader__label"><?php esc_html_e( 'Tahfeez Path', 'tahfeez-path' ); ?></p>
+    <p class="preloader__label"><?php echo esc_html( \TahfeezPath\Theme\copy_text( 'brand_name' ) ); ?></p>
   </div>
 </div>

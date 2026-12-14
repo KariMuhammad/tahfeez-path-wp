@@ -36,7 +36,7 @@
 
   <img
     id="traveler"
-    src="<?php echo esc_url( get_theme_file_uri( 'assets/characters/traveler.webp' ) ); ?>"
+    src="<?php echo esc_url( \TahfeezPath\Theme\media_url( 'traveler', 'assets/characters/traveler.webp' ) ); ?>"
     alt=""
     width="144"
     height="144"

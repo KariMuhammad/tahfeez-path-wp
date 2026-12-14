@@ -1,17 +1,18 @@
 # Tahfeez Path
 
-Classic server-rendered WordPress theme and planned academy plugin. See [milestones and acceptance criteria](docs/ROADMAP.md) and [M1 checks](docs/M1-CHECKS.md).
+Classic server-rendered WordPress theme and academy plugin. Start with the [WordPress editing guide](docs/EDITING.md). See [milestones and acceptance criteria](docs/ROADMAP.md), [M1 checks](docs/M1-CHECKS.md) and [M2 checks](docs/M2-CHECKS.md).
 
 ## Local setup
 
-Run Docker Desktop with Linux containers and use PowerShell in this directory. The compiled frontend is checked into the local source tree. Run the first command for a fresh database or to re-activate the theme.
+Run Docker Desktop with Linux containers and use PowerShell in this directory. The compiled frontend is checked into the local source tree. Run the first command for a fresh database or to re-activate the theme and core plugin.
 
 ```powershell
 powershell -NoProfile -File tools/setup.ps1
 docker compose ps
 ```
 
-- [Local homepage](http://localhost:8080/) and [Arabic preview](http://localhost:8080/?tp_lang=ar)
+- In [Setup and examples](http://localhost:8080/wp-admin/admin.php?page=tp-demo), choose pages only or the optional local demonstration. Check page assignments and replace the legal drafts before any public use.
+- [Local homepage](http://localhost:8080/), [Arabic homepage](http://localhost:8080/ar/) and [trial page](http://localhost:8080/book-free-trial/)
 - [Administration](http://localhost:8080/wp-admin/) uses tpadmin with ADMIN_PASSWORD in the generated, ignored .env file.
 - [Mailpit](http://localhost:8025/) catches WordPress mail through a local-only must-use plugin. Keep it out of production.
 
@@ -32,4 +33,4 @@ The comparison test needs the private, unchanged _reference directory. It interc
 
 ## Boundaries
 
-This is a local preview. Do not deploy the development stack, publish private material or enable real mail. The trial dialog offers WhatsApp contact pending the plugin's shared form in M2. Classroom, report, payment and content workflows are tracked separately. Sample testimonials, figures, teaching examples and Arabic draft translations need editorial review.
+This is a local preview. Do not deploy the development stack, publish private material or enable real mail. The trial form uses the local WordPress database. Local mail goes only to Mailpit. Real SMTP and staging verification are outstanding. Classroom, report, payment and content workflows are tracked separately. Sample testimonials, figures, teaching examples and Arabic draft translations need editorial review.

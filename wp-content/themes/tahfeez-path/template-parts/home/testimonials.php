@@ -4,10 +4,10 @@
       <header class="step-header" style="margin-block-end: 0">
         <p class="section-eyebrow">
           <img src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>" alt="" width="16" height="16" />
-          <span data-i18n="stories.eyebrow"><?php esc_html_e( 'Sample testimonials', 'tahfeez-path' ); ?></span>
+          <span data-i18n="stories.eyebrow"><?php echo esc_html( \TahfeezPath\Theme\copy_text( 'testimonials_eyebrow' ) ); ?></span>
         </p>
         <h2 id="stories-heading" class="section-title" data-i18n="stories.title">
-          <?php esc_html_e( 'Voices Along the Path', 'tahfeez-path' ); ?>
+          <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'testimonials_heading' ) ); ?>
         </h2>
       </header>
 
@@ -19,6 +19,26 @@
 
   <div class="marquee-viewport" data-paused="false">
     <div class="marquee-track">
+      <?php $tp_stories = apply_filters( 'tp_home_stories', array() ); ?>
+      <?php if ( $tp_stories ) : ?>
+        <?php foreach ( array( false, true ) as $tp_duplicate ) : ?>
+          <div class="marquee-group"<?php echo $tp_duplicate ? ' aria-hidden="true"' : ''; ?>>
+            <?php foreach ( $tp_stories as $tp_story ) : ?>
+              <article class="testimonial-card">
+                <p class="testimonial-stars" aria-hidden="true">★★★★★</p>
+                <blockquote class="testimonial-quote"><?php echo esc_html( $tp_story['quote'] ); ?></blockquote>
+                <footer class="testimonial-author">
+                  <span class="author-crest" aria-hidden="true"><?php echo esc_html( wp_html_excerpt( $tp_story['name'], 1 ) ); ?></span>
+                  <div>
+                    <p class="author-name"><?php echo esc_html( $tp_story['name'] ); ?></p>
+                    <p class="author-meta"><?php echo esc_html( $tp_story['byline'] ); ?></p>
+                  </div>
+                </footer>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php endforeach; ?>
+      <?php else : ?>
       <div class="marquee-group">
         <article class="testimonial-card">
           <p class="testimonial-stars" aria-label="<?php esc_attr_e( '5 out of 5 stars', 'tahfeez-path' ); ?>">★★★★★</p>
@@ -135,6 +155,7 @@
           </footer>
         </article>
       </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>
