@@ -598,6 +598,7 @@ function handle_trial_submission(): void {
 		set_transient( $token_cache_key, $trial_id, 15 * MINUTE_IN_SECONDS );
 	}
 
+	measure_trial( 'trial_saved', $trial_id );
 	$admin_sent     = send_admin_trial_notification( $trial_id );
 	$applicant_sent = send_applicant_trial_acknowledgement( $trial_id );
 
@@ -726,6 +727,9 @@ function handle_admin_trial_update(): void {
 		trial_admin_redirect( 'update_failed', $filter_status, $paged );
 	}
 
+	if ( 'converted' === $next_status ) {
+		measure_trial( 'converted', $trial_id );
+	}
 	trial_admin_redirect( 'status_updated', $filter_status, $paged );
 }
 add_action( 'admin_post_tp_trial_admin_update', __NAMESPACE__ . '\\handle_admin_trial_update' );

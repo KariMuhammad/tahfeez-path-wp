@@ -505,7 +505,7 @@ function trial_enqueue_assets(): void {
 	wp_add_inline_script( 'tp-trials', 'window.tpTrialsConfig = ' . wp_json_encode( $config ) . ';', 'before' );
 	wp_enqueue_script( 'tp-trials' );
 }
-add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\trial_enqueue_assets' );
+// The modal and inline forms enqueue this footer script on first render.
 
 /**
  * Reads non-PII redirect result state and optional transient validation payload.
@@ -670,6 +670,9 @@ function trial_render_notice( array $state, bool $is_ar ): void {
  * @param string|array<string,mixed> $context Context name ('modal'|'page') or args array.
  */
 function render_trial_form( $context = 'page' ): void {
+	$options = is_array( $context ) ? $context : array();
+	$preview = ! empty( $options['preview'] );
+	$block = 'block' === ( $options['context'] ?? '' );
 	if ( is_array( $context ) ) {
 		$context = (string) ( $context['context'] ?? 'page' );
 	}
@@ -680,16 +683,19 @@ function render_trial_form( $context = 'page' ): void {
 	$is_ar       = arabic();
 	$is_modal    = ( 'modal' === $context );
 	$prefix      = $is_modal ? 'trial-' : 'tp-page-trial-';
+	if ( $block ) {
+		$prefix = 'tp-' . wp_generate_uuid4() . '-';
+	}
 	$track_id    = $prefix . 'track';
 	$teacher_id  = $prefix . 'teacher';
-	$contact_id  = $is_modal ? 'tp-trial-contact' : 'tp-page-trial-contact';
+	$contact_id  = $block ? $prefix . 'contact' : ( $is_modal ? 'tp-trial-contact' : 'tp-page-trial-contact' );
 	$heading_id  = $prefix . 'heading';
-	$state       = $is_modal ? array( 'result' => '', 'errors' => array(), 'values' => array(), 'meta' => array() ) : trial_read_redirect_state();
+	$state       = ( $is_modal || $block ) ? array( 'result' => '', 'errors' => array(), 'values' => array(), 'meta' => array() ) : trial_read_redirect_state();
 	$errors      = $state['errors'];
 	$values      = $state['values'];
 
 	$requested_program = absint( field( 'program', $_GET ) );
-	$pre_program       = trial_get_program( $requested_program );
+	$pre_program       = trial_get_program( $requested_program ) ?: trial_get_program( absint( $options['program'] ?? 0 ) );
 
 	$selected_track = $values['track'] ?? ( $is_modal && ! $pre_program ? 'Beginner' : '' );
 	if ( '' === $selected_track && $pre_program ) {
@@ -740,7 +746,8 @@ function render_trial_form( $context = 'page' ): void {
 		trial_render_notice( $state, $is_ar );
 	}
 	?>
-	<form
+	<?php if ( $preview ) : ?><div class="trial-form" inert>
+	<?php else : ?><form
 		class="trial-form"
 		method="post"
 		action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
@@ -748,6 +755,7 @@ function render_trial_form( $context = 'page' ): void {
 		data-tp-trial-form="<?php echo esc_attr( $context ); ?>"
 		data-tp-lang="<?php echo esc_attr( $is_ar ? 'ar' : 'en' ); ?>"
 	>
+	<?php endif; ?>
 		<h2 id="<?php echo esc_attr( $heading_id ); ?>"><?php echo esc_html( $trial_heading ); ?></h2>
 		<p class="tp-trial-lead">
 			<?php
@@ -761,12 +769,14 @@ function render_trial_form( $context = 'page' ): void {
 			?>
 		</p>
 
+		<?php if ( ! $preview ) : ?>
 		<input type="hidden" name="action" value="tp_trial_submit">
 		<input type="hidden" name="tp_trial_nonce" value="<?php echo esc_attr( wp_create_nonce( 'tp_trial_submit' ) ); ?>">
 		<input type="hidden" name="tp_lang" value="<?php echo esc_attr( $is_ar ? 'ar' : 'en' ); ?>">
 		<input type="hidden" name="tp_context" value="<?php echo esc_attr( $context ); ?>">
 		<input type="hidden" name="tp_request_token" value="<?php echo esc_attr( wp_generate_uuid4() ); ?>">
 
+		<?php endif; ?>
 		<div class="tp-hp" aria-hidden="true" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">
 			<label for="<?php echo esc_attr( $prefix . 'hp' ); ?>"><?php echo esc_html( trial_t( 'Leave this field empty', 'اترك هذا الحقل فارغًا', $is_ar ) ); ?></label>
 			<input type="text" id="<?php echo esc_attr( $prefix . 'hp' ); ?>" name="tp_website" value="" tabindex="-1" autocomplete="off">
@@ -1132,7 +1142,7 @@ function render_trial_form( $context = 'page' ): void {
 				<?php echo esc_html( trial_t( 'Or message us on WhatsApp with your selected track & teacher preference', 'أو راسلنا عبر واتساب بالمسار وتفضيل المعلم المختار', $is_ar ) ); ?>
 			</a>
 		</p>
-	</form>
+	<?php if ( $preview ) : ?></div><?php else : ?></form><?php endif; ?>
 	<?php
 }
 // Keep the theme contact fallback until both destinations exist for this language.

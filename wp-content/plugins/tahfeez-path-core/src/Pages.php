@@ -51,12 +51,30 @@ function alternate( $ar ) {
 	}
 	$key = is_front_page() ? 'home' : page_key();
 	if ( ! $key ) {
-		return '';
+		return is_page() ? paired_url( get_queried_object_id(), $ar ) : '';
 	}
 	$pages = get_option( 'tp_pages', array() );
 	$id = $pages[ $ar ? 'ar' : 'en' ][ $key ] ?? 0;
 	return ( 'home' === $key && ! $ar ) || ( $id && 'publish' === get_post_status( $id ) ) ? page_url( $key, $ar ) : '';
 }
+
+function paired_url( $id, $ar ) {
+	$peer = absint( meta( $id, 'pair' ) );
+	if ( ! $peer || 'page' !== get_post_type( $peer ) || 'publish' !== get_post_status( $peer )
+		|| get_post_field( 'post_password', $peer ) || absint( meta( $peer, 'pair' ) ) !== $id
+		|| meta( $peer, 'page' ) || get_post_field( 'post_password', $id ) || 'publish' !== get_post_status( $id )
+		|| ( 'ar' === meta( $peer, 'language' ) ) === ( 'ar' === meta( $id, 'language' ) ) ) {
+		return '';
+	}
+	return get_permalink( $ar === ( 'ar' === meta( $id, 'language' ) ) ? $id : $peer );
+}
+
+add_filter( 'tp_managed_page', static fn() => (bool) page_key() );
+add_filter( 'tp_policy_links', static fn() => array(
+	tr( 'Privacy', 'الخصوصية' ) => page_url( 'privacy-policy' ),
+	tr( 'Terms', 'الشروط' ) => page_url( 'terms' ),
+	tr( 'Refunds and rescheduling', 'الاسترداد وتغيير الموعد' ) => page_url( 'refund-reschedule' ),
+) );
 
 function routes() {
 	foreach ( array( 'programs' => 'tp_program', 'teachers' => 'tp_teacher' ) as $slug => $type ) {
@@ -108,12 +126,12 @@ add_filter( 'get_canonical_url', static function ( $url, $post ) {
 }, 10, 2 );
 
 add_action( 'wp_head', static function () {
-	if ( ( is_singular() && post_password_required() ) || ( ! is_front_page() && ! page_key() && ! is_singular( array( 'tp_program', 'tp_teacher' ) ) ) ) {
+	if ( ( is_singular() && post_password_required() ) || ( ! is_front_page() && ! is_page() && ! is_singular( array( 'tp_program', 'tp_teacher' ) ) ) ) {
 		return;
 	}
 	$en = alternate( false );
 	$ar = alternate( true );
-	if ( $en && $ar ) {
+	if ( $en && $ar && ( ! is_page() || ( ! meta( get_queried_object_id(), 'noindex' ) && ! meta( absint( meta( get_queried_object_id(), 'pair' ) ), 'noindex' ) ) ) ) {
 		foreach ( array( 'en' => $en, 'ar' => $ar, 'x-default' => $en ) as $lang => $url ) {
 			printf( '<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr( $lang ), esc_url( $url ) );
 		}
@@ -125,9 +143,13 @@ add_action( 'wp_head', static function () {
 		$description = apply_filters( 'tp_home_description', tr( 'Live one-to-one Quran, Tajweed and Arabic literacy classes. Book a free placement session.', 'تعليم القرآن والتجويد واللغة العربية في حصص فردية مباشرة. احجز جلسة مجانية لتحديد المستوى.' ) );
 	} else {
 		$p = get_queried_object();
-		$description = is_page() ? ( $p->post_excerpt ?: $p->post_content ) : translated( $p, 'body' );
+		$description = is_page() ? ( meta( $p->ID, 'description' ) ?: ( $p->post_excerpt ?: $p->post_content ) ) : translated( $p, 'body' );
 	}
-	printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_trim_words( wp_strip_all_tags( strip_shortcodes( $description ) ), 28 ) ) );
+	$description = trim( wp_strip_all_tags( strip_shortcodes( $description ) ) );
+	if ( ! $description && is_page() ) {
+		$description = get_the_title( get_queried_object_id() );
+	}
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( is_page() && meta( get_queried_object_id(), 'description' ) ? $description : wp_trim_words( $description, 28 ) ) );
 }, 4 );
 
 function excluded() {
@@ -135,7 +157,7 @@ function excluded() {
 }
 
 add_filter( 'wp_robots', static function ( $robots ) {
-	if ( in_array( page_key(), excluded(), true ) || isset( $_GET['tp_result'] ) || ( is_singular() && meta( get_queried_object_id(), 'demo' ) ) ) {
+	if ( ( is_page() && meta( get_queried_object_id(), 'noindex' ) ) || in_array( page_key(), excluded(), true ) || isset( $_GET['tp_result'] ) || ( is_singular() && meta( get_queried_object_id(), 'demo' ) ) ) {
 		unset( $robots['index'] );
 		$robots['noindex'] = true;
 	}
@@ -146,6 +168,7 @@ add_filter( 'wp_sitemaps_posts_query_args', static function ( $args, $type ) {
 	if ( in_array( $type, array( 'page', 'tp_program', 'tp_teacher' ), true ) ) {
 		$args['meta_query'][] = array( 'key' => '_tp_demo', 'compare' => 'NOT EXISTS' );
 		if ( 'page' === $type ) {
+			$args['meta_query'][] = array( 'key'=>'_tp_noindex', 'compare'=>'NOT EXISTS' );
 			$hidden = get_posts( array(
 				'post_type' => 'page', 'post_name__in' => excluded(), 'fields' => 'ids',
 				'numberposts' => -1, 'suppress_filters' => true,
@@ -176,7 +199,12 @@ function role_box( $post ) {
 		<option value="<?php echo esc_attr( $key ); ?>" <?php selected( meta( $post->ID, 'page' ), $key ); ?>><?php echo esc_html( $names[0] ); ?></option>
 	<?php endforeach; ?>
 	</select>
-	<p><label><input type="checkbox" name="tp_ar_page" value="1" <?php checked( meta( $post->ID, 'language' ), 'ar' ); ?>> Arabic (RTL)</label></p>
+	<p><label><input type="checkbox" id="tp_ar_page" name="tp_ar_page" value="1" <?php checked( meta( $post->ID, 'language' ), 'ar' ); ?>> Arabic (RTL)</label></p>
+	<p><label>Search description / وصف البحث
+	<textarea name="tp_description" class="widefat"><?php echo esc_textarea( meta( $post->ID, 'description' ) ); ?></textarea></label></p>
+	<p><label><input type="checkbox" name="tp_noindex" value="1" <?php checked( meta( $post->ID, 'noindex' ), '1' ); ?>> No indexing / منع الفهرسة</label></p>
+	<p><label>Other language / الترجمة
+	<?php wp_dropdown_pages( array( 'name'=>'tp_pair', 'exclude'=>$post->ID, 'selected'=>absint( meta( $post->ID, 'pair' ) ), 'show_option_none'=>'—', 'class'=>'widefat' ) ); ?></label> Select each standard page on its translation.</p>
 	<p>One page per language and role. Assigning a new page replaces the previous assignment. Set the front page under Settings → Reading.</p>
 	<?php
 }
@@ -185,6 +213,15 @@ add_action( 'save_post_page', static function ( $id ) {
 	if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_post', $id )
 		|| wp_is_post_autosave( $id ) || ! wp_verify_nonce( field( 'tp_role_nonce' ), 'tp_page_' . $id ) ) {
 		return;
+	}
+	if ( isset( $_POST['tp_description'] ) ) {
+		update_post_meta( $id, '_tp_description', sanitize_text_field( field( 'tp_description' ) ) );
+		update_post_meta( $id, '_tp_pair', absint( field( 'tp_pair' ) ) );
+		if ( field( 'tp_noindex' ) ) {
+			update_post_meta( $id, '_tp_noindex', '1' );
+		} else {
+			delete_post_meta( $id, '_tp_noindex' );
+		}
 	}
 	$role = sanitize_key( field( 'tp_role' ) );
 	$lang = field( 'tp_ar_page' ) ? 'ar' : 'en';
