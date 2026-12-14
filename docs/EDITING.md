@@ -2,6 +2,43 @@
 
 Sign in at [WordPress administration](http://localhost:8080/wp-admin/). The links here open the local development site. On another installation, use the same menus in WordPress.
 
+## Build a page visually
+
+1. Open [Pages → Add Page](http://localhost:8080/wp-admin/post-new.php?post_type=page). Give it a short, meaningful title. It becomes the public H1. Leave **Academy page → Display as** on **Standard page**. Changing a role can replace an existing academy page.
+2. Keep the default template for normal navigation. For a focused page, use **Page → Template → Campaign · حملة**. The compact header links to booking and the footer contains the three policy links. The campaign template omits the homepage movie, preloader and scroll sequence.
+3. Click **+** and select **Tahfeez Path**, or search for **Simple hero**. Hover to preview. For a complete starting page, open **Patterns → Tahfeez Path** and choose **Placement campaign** or **Academy overview**. **Admissions** and **Meet your teacher** are shorter combinations.
+4. Click a section, then open the **Block** sidebar. Fill in the English and Arabic fields. Leave a field empty for its default when one exists. Choose **Select Image** or **Replace Image** and add meaningful alt text to informative photos in the Media Library. The cinematic hero uses a still image with a tinted overlay.
+5. Open **Document Overview → List View**. Drag a row, or focus its **Move up** or **Move down** button and press Enter. Use the three-dot menu to duplicate or remove it. These changes affect page content only. Save a draft, reopen it and check the order.
+6. For an in-page booking link, add a native Heading above **Trial form**. Under **Advanced → HTML anchor**, enter `apply` once. Put `#apply` in the hero URL for each language. Assign a different anchor if you copy that native heading. The trial form itself needs no custom ID.
+7. Choose **Tone** for emerald, cream or gold. **Motion** gives a short entrance by default, a gentler fade on Reduced or no effect on Off. Device motion preferences take priority. For a static campaign choose Off on all sections.
+8. Check **Preview → View in new tab** before publishing. Preview links and forms inside the editor are inactive. The public trial form sends applicants to the existing booking page for results and corrections.
+
+### Choose where to edit
+
+| Section | How to change it |
+| --- | --- |
+| Simple hero, cinematic hero, text with image | Set heading, body, picture, button and link in the Block sidebar. |
+| Quick access, learning steps, statistics | Use **Add Item** and the arrows. Empty lists show defaults. Cards can have their own images and links. Default statistics follow the homepage figures. Replace or remove all sample claims before launch. |
+| Programs and Teachers | Select published records or leave the list unchecked for all. Choose menu order, title or the order you checked them. Compact hides images and summaries. Edit the original record to change every placement. |
+| FAQ and Testimonials | Manage entries under Tahfeez Path. Publish only approved copy. |
+| Pricing and Our guarantee | Edit shared wording in academy Settings. The block heading and introduction are local. |
+| WhatsApp and Book a free trial | Keep the default contact or booking destination, or enter a link for each language. |
+| Trial form | Optionally select a default program. A valid program link takes priority. Check allowed durations, consent and time zone. |
+| Golden divider | Select a tone to separate sections. |
+
+To use a message in several places, select its blocks and choose **⋮ → Create pattern**, give it a name and enable **Synced**. Insert it from **My patterns** on another page. Check all placements before saving a shared edit. To change just one placement, use **Detach** first. Supplied starting layouts insert independent copies. Detaching a pattern keeps its live program, pricing and guarantee sources.
+
+Change site colors under **Appearance → Customize → Homepage → Colors and layout**. The block palette follows these choices. The native Group block also offers emerald, cream and gold styles. For native text blocks use the typography and spacing presets. Check contrast after any palette change.
+
+### Preview both languages and publish
+
+- **EN / AR** in a section toolbar previews all branded sections. It does not translate native headings, change the page language or create a second URL.
+- Create one page per language with its own title, slug, native text and search description. For Arabic, check **Academy page → Arabic (RTL)**. Reuse the same bilingual pattern if useful. Review both sets of labels and links.
+- Use the editor device menu for desktop, tablet and mobile. Check long headings, image crops, card wrapping and how the form reads from top to bottom. Open each public preview and use Tab and Enter to check links, visible focus and the form. Test real submissions only in the local mail sandbox.
+- Under **Academy page** set **Search description**. Enable **No indexing** to exclude a page from the sitemap and request no indexing. This does not make the page private. Keep confidential material off public pages.
+- Once both pages are published, select each one under **Other language** on its counterpart, then save both. Confirm the language link works in both directions. Search alternates require both pages to be indexable. Local WordPress also discourages indexing site-wide.
+- Keep campaign URLs free of names, addresses, phone numbers and student details. No advertising pixels or accounts are active.
+
 ## Change the homepage
 
 1. Open the homepage while signed in as an administrator and select **Edit homepage design** in the top toolbar. You can also use [Appearance → Customize → Tahfeez Path · Homepage](http://localhost:8080/wp-admin/customize.php?autofocus%5Bpanel%5D=tp_home).

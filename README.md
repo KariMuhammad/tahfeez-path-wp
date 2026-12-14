@@ -1,6 +1,10 @@
 # Tahfeez Path
 
-Classic server-rendered WordPress theme and academy plugin. Start with the [WordPress editing guide](docs/EDITING.md). See [milestones and acceptance criteria](docs/ROADMAP.md), [M1 checks](docs/M1-CHECKS.md) and [M2 checks](docs/M2-CHECKS.md).
+Classic server-rendered WordPress theme and academy plugin. Start with the [WordPress editing guide](docs/EDITING.md). See [milestones and acceptance criteria](docs/ROADMAP.md), [M1 checks](docs/M1-CHECKS.md), [M2 checks](docs/M2-CHECKS.md) and [M2.5 checks](docs/M2.5-CHECKS.md).
+
+## Visual editor
+
+[Add a page](http://localhost:8080/wp-admin/post-new.php?post_type=page), leave the academy role on **Standard page**, then open **+ → Tahfeez Path** or **Patterns → Tahfeez Path**. For an ad landing page choose the **Campaign** template. See [Build a page visually](docs/EDITING.md#build-a-page-visually) for bilingual previews, shared patterns, media, controls and publication. The cinematic homepage remains in the Customizer.
 
 ## Local setup
 

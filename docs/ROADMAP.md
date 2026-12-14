@@ -2,7 +2,7 @@
 
 The website uses server-rendered WordPress PHP, a presentation theme and an independent academy plugin. Only one-to-one teaching is included. Payments stay off-site. Automated messaging, cohorts, a separate family portal and embedded video classrooms are deferred.
 
-This file records the approved scope. Follow the linked [GitHub issues](https://github.com/KariMuhammad/tahfeez-path-wp/issues?q=is%3Aissue) for live status. Estimates are working days for planning, subject to content and integration readiness. M1 is the initial implementation scope.
+This file records the approved scope. Follow the linked [GitHub issues](https://github.com/KariMuhammad/tahfeez-path-wp/issues?q=is%3Aissue) for live status. Estimates are working days for planning, subject to content and integration readiness. M1 is closed. M2 and M2.5 have been implemented and tested locally. M3–M5 remain pending.
 
 ## [M1 — WordPress foundation and Variant C](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/1)
 
@@ -86,7 +86,7 @@ Populate pages, menus, six or more mixed-gender profiles, programs, sample books
 
 ## [M2.5 — Visual editing and reusable components](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/6)
 
-Give editors a native WordPress block library for bilingual pages and lightweight campaign landing pages. Preserve the Variant C homepage choreography and PHP rendering. Planned after M2 and before M3. Estimated effort is 4–7 working days.
+Give editors a native WordPress block library for bilingual pages and lightweight campaign landing pages. Preserve the Variant C homepage choreography and PHP rendering. Local implementation and verification completed on 14 December 2026. See [M2.5 checks](M2.5-CHECKS.md) for evidence and release limits.
 
 ### [M2.5-01 · Integrate the native WordPress block editor](https://github.com/KariMuhammad/tahfeez-path-wp/issues/42)
 
