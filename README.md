@@ -20,11 +20,17 @@ docker compose ps
 ```
 
 - In [Setup and examples](http://localhost:8080/wp-admin/admin.php?page=tp-demo), choose pages only or the optional local demonstration. Check page assignments and replace the legal drafts before any public use.
-- [Local homepage](http://localhost:8080/), [Arabic homepage](http://localhost:8080/ar/) and [trial page](http://localhost:8080/book-free-trial/)
+- [English homepage](http://localhost:8080/en/), [Arabic homepage](http://localhost:8080/ar/) and [trial page](http://localhost:8080/en/book-free-trial/)
 - [Administration](http://localhost:8080/wp-admin/) uses tpadmin with ADMIN_PASSWORD in the generated, ignored .env file.
 - [Mailpit](http://localhost:8025/) catches WordPress mail through a local-only must-use plugin. Keep it out of production.
 
 Use `docker compose stop` to pause services and `docker compose up -d --wait` to resume them. Preserve the named volumes and .env. The initialization settings in .env do not reset an existing database. The setup script runs WP-CLI in the Compose tools profile.
+
+## Language URLs
+
+Use pretty permalinks and save Settings → Permalinks once after updating the core plugin. The root redirects to `/en/`. Academy pages use the roles assigned in WordPress, and paired standard pages retain their individual slugs under `/en/` and `/ar/`.
+
+On tahfeezpath.com, install `infrastructure/tp-language.php` in `wp-content/mu-plugins/` alongside the core plugin update. This lets the academy handle its own language routes while TranslatePress remains available on other pages. Keep the WordPress home URL at the domain root.
 
 ## Frontend
 

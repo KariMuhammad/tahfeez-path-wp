@@ -15,7 +15,8 @@ const p=await browser.newPage({viewport:{width:360,height:800}});
 for(const {url,lang} of campaigns){
  await p.goto(url);
  assert.equal(await p.locator('[hreflang]').count(),3);
- assert.equal(await p.locator('link[hreflang="'+lang+'"]').getAttribute('href'),url);
+ assert(new URL(p.url()).pathname.startsWith('/'+lang+'/'));
+ assert.equal(await p.locator('link[hreflang="'+lang+'"]').getAttribute('href'),p.url());
  assert.equal(await p.locator('footer.tp-bar a').count(),3);
  if(lang==='ar')assert.match(await p.locator('footer.tp-bar').innerText(),/الخصوصية/);
  await p.keyboard.press('Tab');assert.equal(await p.locator(':focus').getAttribute('href'),'#main-content');

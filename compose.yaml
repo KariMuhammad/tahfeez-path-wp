@@ -9,6 +9,9 @@ x-wp: &wp
     define('WP_DEBUG_LOG', true);
     define('WP_DEBUG_DISPLAY', false);
     define('DISALLOW_FILE_EDIT', true);
+    if (is_readable('/var/www/tp-config/quran-foundation.php')) {
+        require_once '/var/www/tp-config/quran-foundation.php';
+    }
   WORDPRESS_DEBUG: '1'
 x-mounts: &mounts
   - wordpress:/var/www/html
@@ -16,6 +19,7 @@ x-mounts: &mounts
   - ./wp-content/plugins/tahfeez-path-core:/var/www/html/wp-content/plugins/tahfeez-path-core:ro
   - ./infrastructure/local-mail.php:/var/www/html/wp-content/mu-plugins/local-mail.php:ro
   - private:/var/www/private
+  - ./.local/tp-config:/var/www/tp-config:ro
 
 services:
   db:

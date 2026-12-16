@@ -27,11 +27,16 @@ try {
     await a.close();
   }
   const p = await browser.newPage({ reducedMotion: 'reduce', timezoneId: 'Asia/Tokyo' });
+  for (const path of ['', 'contact/', 'programs/', 'book-free-trial/']) {
+    const response = await p.request.get(base + '/' + path + '?utm_source=test', {maxRedirects:0});
+    assert.equal(response.status(),301);
+    assert.equal(response.headers().location,base + '/en/' + path + '?utm_source=test');
+  }
   p.setDefaultTimeout(10000);
   p.on('pageerror', e => errors.push(e.message));
   p.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   for (const lang of ['en','ar']) {
-    const prefix = lang === 'ar' ? '/ar/' : '/';
+    const prefix = lang === 'ar' ? '/ar/' : '/en/';
     for (const slug of ['', 'library', 'mushaf', 'programs', 'teachers', 'faq', 'about', 'contact', 'pricing', 'privacy-policy', 'terms', 'refund-reschedule', 'book-free-trial']) {
       const url = base + prefix + (slug ? slug + '/' : '');
       const res = await p.goto(url);
@@ -42,7 +47,7 @@ try {
       else assert.equal(p.url(),url);
       assert.equal(await p.getAttribute('link[rel=canonical]','href'),p.url());
       assert.equal(await p.getAttribute('link[hreflang='+lang+']','href'),p.url());
-      assert.equal((await p.getAttribute('#lang-toggle','href')).replace(/privacy-policy-\d+/,'privacy-policy'),base + (lang === 'ar' ? '/' : '/ar/') + (slug ? slug + '/' : ''));
+      assert.equal((await p.getAttribute('#lang-toggle','href')).replace(/privacy-policy-\d+/,'privacy-policy'),base + (lang === 'ar' ? '/en/' : '/ar/') + (slug ? slug + '/' : ''));
       assert(await p.getAttribute('meta[name=description]','content'),url);
       assert.equal(await p.locator('main h1').count(),1,url);
       for (const width of [1280, 360]) {

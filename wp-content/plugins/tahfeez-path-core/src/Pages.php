@@ -3,6 +3,10 @@ namespace TahfeezPath\Core;
 defined( 'ABSPATH' ) || exit;
 
 function arabic() {
+	global $wp;
+	if ( isset( $wp->request ) && preg_match( '~^(en|ar)(/|$)~', $wp->request, $prefix ) ) {
+		return 'ar' === $prefix[1];
+	}
 	if ( 'ar' === field( 'tp_lang', $_GET ) || get_query_var( 'tp_ar' ) ) {
 		return true;
 	}
@@ -21,35 +25,104 @@ function page_key() {
 	return meta( $id, 'page' ) ?: ( in_array( get_post_field( 'post_name', $id ), excluded(), true ) ? get_post_field( 'post_name', $id ) : '' );
 }
 
+function academy_url( $lang, $path = '' ) {
+	return home_url( '/' . $lang . '/' . ( $path ? trim( $path, '/' ) . '/' : '' ) );
+}
+
 function page_url( $key, $ar = null ) {
-	$ar ??= arabic();
-	if ( 'home' === $key && ! $ar ) {
-		return home_url( '/' );
-	}
-	$pages = get_option( 'tp_pages', array() );
-	$id = $pages[ $ar ? 'ar' : 'en' ][ $key ] ?? 0;
-	if ( $id && 'publish' === get_post_status( $id ) ) {
-		return get_permalink( $id );
-	}
-	return home_url( ( $ar ? '/ar/' : '/' ) . ( 'home' === $key ? '' : $key . '/' ) );
+	$lang = ( $ar ?? arabic() ) ? 'ar' : 'en';
+	return academy_url( $lang, 'home' === $key ? '' : $key );
 }
 
 function local_url( $post, $ar ) {
-	$url = get_permalink( $post );
-	if ( ! $ar ) {
-		return $url;
-	}
-	if ( ! get_option( 'permalink_structure' ) ) {
-		return add_query_arg( 'tp_ar', 1, $url );
-	}
-	return home_url( '/ar/' . ( 'tp_program' === $post->post_type ? 'programs' : 'teachers' ) . '/' . $post->post_name . '/' );
+	return academy_url( $ar ? 'ar' : 'en', ( 'tp_program' === $post->post_type ? 'programs/' : 'teachers/' ) . $post->post_name );
 }
+
+// Resolve assigned pages by ID, including existing pages without role metadata.
+function academy_page_path( $id ) {
+	foreach ( get_option( 'tp_pages', array() ) as $lang => $map ) {
+		$key = array_search( (int) $id, array_map( 'intval', $map ), true );
+		if ( false !== $key ) {
+			return array( $lang, $key );
+		}
+	}
+	if ( meta( $id, 'pair' ) ) {
+		return array( 'ar' === meta( $id, 'language' ) ? 'ar' : 'en', preg_replace( '~^(en|ar)/~', '', get_page_uri( $id ) ) );
+	}
+	return null;
+}
+
+add_filter( 'page_link', static function ( $url, $id ) {
+	$route = academy_page_path( $id );
+	return $route && 'publish' === get_post_status( $id ) ? academy_url( $route[0], 'home' === $route[1] ? '' : $route[1] ) : $url;
+}, 10, 2 );
+
+add_filter( 'post_type_link', static function ( $url, $post ) {
+	return in_array( $post->post_type, array( 'tp_program', 'tp_teacher' ), true ) && 'publish' === $post->post_status ? local_url( $post, false ) : $url;
+}, 10, 2 );
+
+// Resolve only academy routes. Leave WooCommerce, WordPress endpoints and unrelated pages alone.
+add_filter( 'request', static function ( $vars ) {
+	global $wp;
+	if ( is_admin() || ! empty( $vars['preview'] ) || ! preg_match( '~^(en|ar)(?:/(.*))?$~D', $wp->request, $match ) ) {
+		return $vars;
+	}
+	$lang = $match[1];
+	$path = $match[2] ?? '';
+	$key = '' === $path ? 'home' : $path;
+	$id = get_option( 'tp_pages', array() )[ $lang ][ $key ] ?? 0;
+	if ( ! $id && $path ) {
+		foreach ( array( $wp->request, $path ) as $candidate ) {
+			$page = get_page_by_path( $candidate );
+			if ( $page && academy_page_path( $page->ID ) === array( $lang, $path ) ) {
+				$id = $page->ID;
+				break;
+			}
+		}
+	}
+	if ( $id && 'publish' !== get_post_status( $id ) ) {
+		return array( 'error' => '404' );
+	}
+	if ( $id ) {
+		unset( $vars['error'], $vars['pagename'], $vars['name'], $vars['p'], $vars['post_type'], $vars['attachment'], $vars['attachment_id'] );
+		$vars['page_id'] = $id;
+		$vars['tp_ar'] = 'ar' === $lang ? 1 : 0;
+	}
+	return $vars;
+} );
+
+add_action( 'template_redirect', static function () {
+	global $wp;
+	if ( is_preview() || is_customize_preview() || is_feed() || is_embed() || is_trackback() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+		return;
+	}
+	$url = '';
+	if ( is_page() && academy_page_path( get_queried_object_id() ) ) {
+		$url = get_permalink();
+	} elseif ( is_singular( array( 'tp_program', 'tp_teacher' ) ) ) {
+		$url = local_url( get_queried_object(), arabic() );
+	} elseif ( is_front_page() && '' === $wp->request ) {
+		$url = page_url( 'home', false );
+	}
+	if ( ! $url ) {
+		return;
+	}
+	remove_action( 'template_redirect', 'redirect_canonical' );
+	if ( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) !== wp_parse_url( $url, PHP_URL_PATH ) ) {
+		$query = wp_unslash( $_SERVER['QUERY_STRING'] ?? '' );
+		wp_safe_redirect( $url . ( $query ? '?' . $query : '' ), 301 );
+		exit;
+	}
+}, 2 );
 
 function alternate( $ar ) {
 	if ( is_singular( array( 'tp_program', 'tp_teacher' ) ) ) {
 		return local_url( get_queried_object(), $ar );
 	}
 	$key = is_front_page() ? 'home' : page_key();
+	if ( ! $key && is_page() && ! meta( get_queried_object_id(), 'pair' ) ) {
+		$key = academy_page_path( get_queried_object_id() )[1] ?? '';
+	}
 	if ( ! $key ) {
 		return is_page() ? paired_url( get_queried_object_id(), $ar ) : '';
 	}
@@ -70,27 +143,47 @@ function paired_url( $id, $ar ) {
 }
 
 add_filter( 'tp_managed_page', static fn() => (bool) page_key() && ! in_array( page_key(), array( 'library', 'mushaf' ), true ) );
-add_filter( 'tp_policy_links', static fn() => array(
-	tr( 'Privacy', 'الخصوصية' ) => page_url( 'privacy-policy' ),
-	tr( 'Terms', 'الشروط' ) => page_url( 'terms' ),
-	tr( 'Refunds and rescheduling', 'الاسترداد وتغيير الموعد' ) => page_url( 'refund-reschedule' ),
-) );
+add_filter( 'wp_nav_menu_objects', static function ( $items ) {
+	return array_filter( $items, static fn( $item ) => 'page' !== $item->object
+		|| ! academy_page_path( $item->object_id ) || 'publish' === get_post_status( $item->object_id ) );
+} );
+
+add_filter( 'tp_policy_links', static function () {
+	$pages = get_option( 'tp_pages', array() )[ arabic() ? 'ar' : 'en' ] ?? array();
+	$labels = array(
+		'privacy-policy' => tr( 'Privacy', 'الخصوصية' ),
+		'terms' => tr( 'Terms', 'الشروط' ),
+		'refund-reschedule' => tr( 'Refunds and rescheduling', 'الاسترداد وتغيير الموعد' ),
+	);
+	$links = array();
+	foreach ( $labels as $key => $label ) {
+		if ( ! empty( $pages[ $key ] ) && 'publish' === get_post_status( $pages[ $key ] ) ) {
+			$links[ $label ] = page_url( $key );
+		}
+	}
+	return $links;
+} );
 
 function routes() {
 	foreach ( array( 'programs' => 'tp_program', 'teachers' => 'tp_teacher' ) as $slug => $type ) {
+		add_rewrite_rule( '^en/' . $slug . '/([^/]+)/?$', 'index.php?post_type=' . $type . '&name=$matches[1]', 'top' );
 		add_rewrite_rule( '^ar/' . $slug . '/([^/]+)/?$', 'index.php?post_type=' . $type . '&name=$matches[1]&tp_ar=1', 'top' );
 	}
 }
 add_action( 'init', __NAMESPACE__ . '\\routes' );
 add_filter( 'query_vars', static fn( $vars ) => array_merge( $vars, array( 'tp_ar' ) ) );
 add_filter( 'redirect_canonical', static fn( $url ) => get_query_var( 'tp_ar' ) && is_singular( array( 'tp_teacher', 'tp_program' ) ) ? false : $url );
-add_filter( 'tp_is_arabic', static fn( $fallback ) => page_key() || is_singular( array( 'tp_program', 'tp_teacher' ) ) ? arabic() : ( arabic() || $fallback ) );
+add_filter( 'tp_is_arabic', static fn( $fallback ) => ( is_page() && academy_page_path( get_queried_object_id() ) ) || page_key() || is_singular( array( 'tp_program', 'tp_teacher' ) ) ? arabic() : ( arabic() || $fallback ) );
 add_filter( 'tp_home_view', static fn( $front ) => $front || 'home' === page_key() );
-add_filter( 'tp_language_link', static fn( $link ) => alternate( ! arabic() ) ?: $link );
+add_filter( 'tp_language_link', static function ( $link ) {
+	if ( is_page() && academy_page_path( get_queried_object_id() ) ) {
+		return alternate( ! arabic() ) ?: page_url( 'home', ! arabic() );
+	}
+	return alternate( ! arabic() ) ?: $link;
+} );
 add_filter( 'tp_home_url', static fn( $url ) => alternate_home() ?: $url );
 function alternate_home() {
-	$pages = get_option( 'tp_pages', array() );
-	return arabic() && ! empty( $pages['ar']['home'] ) ? page_url( 'home', true ) : '';
+	return page_url( 'home', arabic() );
 }
 add_filter( 'tp_booking_url', static function ( $fallback ) {
 	$pages = get_option( 'tp_pages', array() );
@@ -270,7 +363,7 @@ add_action( 'template_redirect', static function () {
 	if ( is_404() && 'privacy-policy' === trim( $wp->request, '/' ) ) {
 		$id = get_option( 'tp_pages', array() )['en']['privacy-policy'] ?? 0;
 		if ( $id && 'publish' === get_post_status( $id ) && 'privacy-policy' !== get_post_field( 'post_name', $id ) ) {
-			wp_safe_redirect( get_permalink( $id ) );
+			wp_safe_redirect( get_permalink( $id ), 301 );
 			exit;
 		}
 	}

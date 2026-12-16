@@ -81,8 +81,12 @@ try {
       await p.click('[data-prompt="ikhfa"]');
       await p.waitForFunction(()=>document.querySelector('.chat-bubble--ai')?.textContent.includes('Ghunnah'));
     }
+    assert.equal(await p.textContent('#lang-toggle'), 'AR');
+    assert.deepEqual(await p.locator('#site-menu a').evaluateAll(links => links.slice(0, 4).map(a => a.textContent.trim())), ['Path', 'Learn', 'Memorize', 'Grow']);
     await p.click('#lang-toggle');
     await p.waitForSelector('html[dir=rtl].tp-enhanced');
+    assert.equal(await p.textContent('#lang-toggle'), 'EN');
+    assert.equal(await p.textContent('#site-menu a[data-i18n="nav.path"]'), 'المسار');
     assert.match(await p.textContent('h1'),/القرآن/);
     await capture(p,'ar-'+w);
     await dimensions(p, 'ar '+w);

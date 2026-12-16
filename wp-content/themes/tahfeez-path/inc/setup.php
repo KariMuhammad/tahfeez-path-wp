@@ -49,12 +49,15 @@ add_action(
 	}
 );
 
-// Keep the language preview scoped to this theme, including on English-only installs.
+// Resolve theme strings after the page language is known, independently of the site locale.
 add_action(
 	'wp',
 	static function () {
 		if ( arabic() ) {
 			load_textdomain( 'tahfeez-path', get_template_directory() . '/languages/ar.mo', determine_locale() );
+		} else {
+			// WordPress can automatically load ar.mo again on Arabic-default sites.
+			add_filter( 'gettext_tahfeez-path', static fn( $translation, $source ) => $source, 10, 2 );
 		}
 	}
 );
