@@ -2,7 +2,7 @@
 
 The website uses server-rendered WordPress PHP, a presentation theme and an independent academy plugin. Only one-to-one teaching is included. Payments stay off-site. Automated messaging, cohorts, a separate family portal and embedded video classrooms are deferred.
 
-This file records the approved scope. Follow the linked [GitHub issues](https://github.com/KariMuhammad/tahfeez-path-wp/issues?q=is%3Aissue) for live status. Estimates are working days for planning, subject to content and integration readiness. M1 is closed. M2 and M2.5 have been implemented and tested locally. M3–M5 remain pending.
+This file records the approved scope. Follow the linked [GitHub issues](https://github.com/KariMuhammad/tahfeez-path-wp/issues?q=is%3Aissue) for live status. Estimates are working days for planning, subject to content and integration readiness. M1 is closed. M2 and M2.5 have been implemented and tested locally. M3 has a locally tested library and keyless reader. Production Content Sync and full-reader verification remain open. M4 and M5 are pending.
 
 ## [M1 — WordPress foundation and Variant C](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/1)
 
@@ -187,6 +187,8 @@ Record a baseline and compare the homepage, an ordinary content page and a campa
 ## [M3 · B — Educational library and Digital Mushaf](https://github.com/KariMuhammad/tahfeez-path-wp/milestone/3)
 
 Deliver permission-controlled materials and a verified, synchronized Uthmani reader. Estimated effort is 5–7 days.
+
+See [M3 checks](M3-CHECKS.md) for local evidence, source terms and the remaining production gates.
 
 ### [M3-01 · Book editor and library catalog](https://github.com/KariMuhammad/tahfeez-path-wp/issues/19)
 

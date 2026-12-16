@@ -79,3 +79,17 @@ The animation sequence and section order are part of the PHP theme. The Customiz
 4. Mark the follow-up status. Conversion records a staff decision only. Enrollment and class scheduling are a later milestone.
 
 The WhatsApp link opens an editable draft with the chosen track and teacher preference. Nothing is sent automatically. Local mail stays in [Mailpit](http://localhost:8025/).
+
+## Library and Digital Mushaf
+
+1. Open **Tahfeez Path → Setup and examples** and choose the pages-only action to create missing pages. Check both languages. Existing assignments are preserved. If a slug already exists, assign its language and role manually and insert the matching block.
+2. Use **Tahfeez Path → Books → Add Book**. Enter the English title and description in the main editor, then the Arabic title and content in Academy details. Set a portrait Featured image. Only the cover belongs in Media.
+3. Choose a book category and learning level. Use the category and level administration screens to add Arabic names. Levels are shared with Programs. Set **Order** in the attributes panel, with lower numbers first.
+4. In **Book access and documents**, upload a separately exported short preview and the complete PDF. Upload only documents you have rights to use. Never embed the original in the main description or upload it through Add Media. Leave a file picker blank to retain its existing file.
+5. Select **Public Preview & PDF** for both documents, **Public Preview Only** for the short preview, or **Enrolled Students Only** for verified students. Until enrollment is connected the last option blocks both files, including for a signed-in administrator. No preview appears if its own file is missing.
+6. Publish, check both languages in a signed-out window, and try the category and level together. To withdraw a book, return it to draft. An upload error calls for checking both files and reselecting access before publishing again. Ask your host for help if private storage is unavailable.
+7. On a page or campaign, use **+ → Tahfeez Path**. Choose **Library catalog** for visitor filters, **Selected books** for a hand-picked list, or **Book collection** for a fixed category and level. Choose Menu Order, Title or Selected Order. For the latter, check books in the desired sequence. The remaining blocks are **Explore the library**, **Digital Mushaf** and **Read the Quran**. Preview both languages from the toolbar. Document buttons are intentionally absent in editor previews.
+8. Use the default template for the assigned library and reader pages, or explicitly select **Academy · Library or Mushaf** on a standard page. A different template can supply its own layout. Keep the reader block or `[tahfeez_mushaf]` in the content of a template that displays page content. Use one interactive catalog and one reader per page since each uses page-wide URL parameters.
+9. Open **Tahfeez Path → Digital Mushaf** to see the source and last sync. A development label means only Al-Fatihah is available. When production credentials are configured, use **Synchronize now** and check the UTC time and version. If a warning persists, follow [M3 troubleshooting](M3-CHECKS.md). Never type or repair Quran text in the editor.
+
+The first and fourth homepage Quick Access cards link to the library and reader when assigned. Customizer destination overrides still take precedence. The footer includes both links in the tracks menu.

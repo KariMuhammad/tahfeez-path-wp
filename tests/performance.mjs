@@ -33,7 +33,7 @@ for (const slug of ['', 'sample-page', ...campaigns]) {
   const data=await p.evaluate(()=>({...metrics,trace:performance.getEntriesByType('resource').map(e=>[new URL(e.name).pathname,e.transferSize,Math.round(e.duration)])}));
   const bytes=re=>data.trace.reduce((sum,[name,size])=>sum+(re.test(name)?size:0),0);
   console.log(slug||'home',data.lcp,data.cls,data.event,bytes(/\.js$/),bytes(/\.(mp4|webm|webp|svg|avif|jpg|png)$/));
-  writeFileSync('test-results/'+(process.env.TP_RUN||'after')+'-'+(slug||'home')+'.json',JSON.stringify(data,null,2));
+  writeFileSync('test-results/'+(process.env.TP_RUN||'after')+'-'+(slug||'home').replaceAll('/','-')+'.json',JSON.stringify(data,null,2));
   await p.close();
 }
 await browser.close();

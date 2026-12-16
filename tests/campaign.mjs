@@ -32,6 +32,7 @@ for(const lang of ['en','ar']){
  const p=await browser.newPage({viewport:{width:360,height:800}});
  await p.goto(url);
  assert.equal(await p.locator('.tp-section').count(),16);
+ assert.equal(await p.locator('.tp-study').count(),6);
  assert.equal(await p.locator('.tp-bar').count(),2);
  assert.equal(await p.locator('meta[name=description]').getAttribute('content'),'Description '+lang);
  await p.close();

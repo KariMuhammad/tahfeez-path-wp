@@ -83,14 +83,14 @@ try {
   assert.equal(await fallback.locator('.testimonial-card:visible').count(),4);
   const target = await fallback.locator('.nav-actions [data-open-trial]').getAttribute('href');
   if (await fallback.locator('form[data-tp-trial-form]').count()) {
-    assert.equal(target, new URL('/book-free-trial/',fallback.url()).href);
+    assert.equal(target, new URL('/en/book-free-trial/',fallback.url()).href);
   } else {
     assert.match(target, /^https:\/\/wa\.me\//);
   }
   await fallback.close();
 
   for (const rtl of [false, true]) {
-    const p = await open(rtl ? '/?tp_lang=ar' : '/', { blockPlayback: rtl });
+    const p = await open(rtl ? '/ar/' : '/', { blockPlayback: rtl });
     await p.waitForSelector('.pin-spacer');
     await p.waitForSelector('#preloader', { state: 'hidden' });
     if (rtl) await p.waitForSelector('.tp-blocked + .hero__poster img');

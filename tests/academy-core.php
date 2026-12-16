@@ -14,7 +14,7 @@ global $wpdb;
 $table = TP\trials_table();
 $pages = get_option( 'tp_pages' );
 $check( TP\VERSION === get_option( 'tp_schema_version' ), 'Schema missing' );
-$check( count( $pages['en'] ) === 11 && count( $pages['ar'] ) === 11, 'Page assignments' );
+$check( count( $pages['en'] ) === 13 && count( $pages['ar'] ) === 13, 'Page assignments' );
 $check( 6 <= count( TP\records( 'tp_teacher' ) ), 'Teachers' );
 $check( 6 <= count( TP\records( 'tp_book' ) ), 'Books' );
 $check( 2 === count( array_unique( array_map( static fn( $post ) => TP\meta( $post->ID, 'gender' ), TP\records( 'tp_teacher' ) ) ) ), 'Gender variation' );

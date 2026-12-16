@@ -3,6 +3,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node tests/home.mjs && node tests/milestone-one.mjs",
+    "test:m3": "node tests/m3.mjs && node tests/m3-admin.mjs && node tests/m3-editor.mjs",
     "test:academy": "node tests/academy.mjs && node tests/editor.mjs && node tests/customizer.mjs && node tests/trials.mjs",
     "test:visual": "node tests/visual.mjs && node tests/campaign.mjs && node tests/interaction.mjs && node tests/responsive.mjs && node tests/palette.mjs && node tests/patterns.mjs && node tests/motions.mjs && node tests/booking.mjs"
   },
