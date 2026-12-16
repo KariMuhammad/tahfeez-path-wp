@@ -77,9 +77,13 @@ function core_snapshot( $json ) {
 			$n = $row['chapter_id'] ?? 0;
 			$v = $row['verse_number'] ?? 0;
 			$text = $row['text_uthmani'] ?? '';
+			// The production quran_core:1 record for 20:1 has no combining marks.
+			// Accept only the exact unmarked bytes verified at sequence 550879.
+			$unmarked = 20 === $n && 1 === $v && is_string( $text )
+				&& 'd870c52f0d17e60dd9a19be99d2eff54ff4049888fbd2ab5dd7829d68cbb4ef8' === hash( 'sha256', $text );
 			check_core( is_int( $n ) && is_int( $v ) && $v > 0 && $v <= ( AYAT[ $n - 1 ] ?? 0 )
 				&& ! isset( $data[ $n ]['verses'][ $v ] ) && ( $row['verse_key'] ?? '' ) === "$n:$v"
-				&& is_string( $text ) && preg_match( '/\p{Arabic}/u', $text ) && preg_match( '/\p{M}/u', $text )
+				&& is_string( $text ) && preg_match( '/\p{Arabic}/u', $text ) && ( $unmarked || preg_match( '/\p{M}/u', $text ) )
 				&& ! preg_match( '/[<>&\x00-\x1f\x{fffd}]/u', $text ) );
 			$data[ $n ]['verses'][ $v ] = $text;
 			$ids[ $n ][ $v ] = $row['id'];
@@ -149,6 +153,7 @@ function sync_core( $fetch, $old, $bootstrap = false ) {
 	$resume = ! $bootstrap && ! empty( $old['token'] );
 	$path = '/api/v4/resources/sync?resources=quran_core%3A1&' . ( $resume ? 'sync_token=' . rawurlencode( $old['token'] ) : 'bootstrap=true' );
 	$changed = false;
+	$required = $old['version'] ?? 0;
 	$pages = 0;
 	$snapshot = '/api/v4/resources/snapshots/quran_core/1';
 	do {
@@ -165,6 +170,9 @@ function sync_core( $fetch, $old, $bootstrap = false ) {
 		check_core( $until === $page['sync_until_sequence'] && $until >= ( $old['until'] ?? 0 ) );
 		foreach ( $page['mutations'] as $event ) {
 			check_core( 'quran_core' === ( $event['resource_group'] ?? '' ) && 1 === ( $event['resource_id'] ?? null ) );
+			// The feed ceiling can include later events for unrelated resources.
+			check_core( is_int( $event['sequence'] ?? null ) && $event['sequence'] >= 0 && $event['sequence'] <= $until );
+			$required = max( $required, $event['sequence'] );
 			if ( 'RESOURCE_DELETE' === ( $event['type'] ?? '' ) ) {
 				$deleted = true;
 				continue;
@@ -189,7 +197,7 @@ function sync_core( $fetch, $old, $bootstrap = false ) {
 		if ( 'withdrawn' === $e->getMessage() ) return array();
 		throw $e;
 	}
-	check_core( $copy['version'] >= ( $old['version'] ?? 0 ) && ( ! $changed || $copy['version'] >= $until ) );
+	check_core( $copy['version'] >= $required );
 	$copy['token'] = $page['next_sync_token'];
 	$copy['until'] = $until;
 	$copy['time'] = time();

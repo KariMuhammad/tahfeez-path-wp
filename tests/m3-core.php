@@ -35,8 +35,9 @@ foreach ( TP\AYAT as $i => $count ) {
 verify_m3( 6236 === $id, 'structure' );
 $resource = array( 'resource_group'=>'quran_core','resource_id'=>1 );
 $snapshot = $resource + array( 'schema_version'=>1,'sync_sequence'=>42,'records'=>$rows );
+$resource['sequence'] = 42;
 $event = $resource + array( 'type'=>'RESOURCE_CREATE','snapshot_url'=>'/api/v4/resources/snapshots/quran_core/1' );
-$page = array( 'sync'=>array( 'sync_until_sequence'=>42,'has_more'=>false,'mutations'=>array( $event ),'next_sync_token'=>'test-1' ) );
+$page = array( 'sync'=>array( 'sync_until_sequence'=>50,'has_more'=>false,'mutations'=>array( $event ),'next_sync_token'=>'test-1' ) );
 $fetch = static function ( $path ) use ( &$snapshot, &$page ) {
 	return json_encode( str_contains( $path, 'snapshots' ) ? $snapshot : $page, JSON_THROW_ON_ERROR );
 };
@@ -80,7 +81,7 @@ $snapshot['sync_sequence'] = 44;
 verify_m3( TP\sync_core( $reset, $copy )['version'] === 44, 'bootstrap recovery' );
 $paginated = static function ( $path ) use ( $fetch, $resource ) {
 	if ( ! str_contains( $path, 'sync_token' ) ) return $fetch( $path );
-	return json_encode( array( 'sync'=>array( 'sync_until_sequence'=>42,'has_more'=>true,'mutations'=>array( $resource + array( 'type'=>'RESOURCE_DELETE' ) ),'next_page_url'=>'/api/v4/resources/sync?cursor=test' ) ) );
+	return json_encode( array( 'sync'=>array( 'sync_until_sequence'=>50,'has_more'=>true,'mutations'=>array( $resource + array( 'type'=>'RESOURCE_DELETE' ) ),'next_page_url'=>'/api/v4/resources/sync?cursor=test' ) ) );
 };
 verify_m3( TP\sync_core( $paginated, $copy )['version'] === 44, 'delete and recreate across pages' );
 

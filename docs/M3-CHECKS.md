@@ -1,6 +1,17 @@
 # M3 · Educational library and Digital Mushaf
 
-Local verification on 16 December 2026. See [editor steps](EDITING.md#library-and-digital-mushaf). No live Quran Foundation dataset, deployment or real enrollment was used.
+Local verification on 16 December 2026. See [editor steps](EDITING.md#library-and-digital-mushaf). No deployment or real enrollment was used.
+
+## Production Content Sync follow-up
+
+After the initial keyless checks below, the local WordPress admin successfully ran a production bootstrap and a subsequent token sync. Snapshot 550879 covered the latest Quran Core event even though the feed checkpoint was 550887. The importer checks the latest applicable mutation and previous snapshot version. The unmarked 20:1 record is accepted by exact source digest. An independent comparison against the authenticated snapshot found zero differences across 6,236 stored and shortcode-rendered verses in 114 chapters. Chromium confirmed both languages, 114 options and navigation from 20 to 21. Religious and editorial approval remain outstanding.
+
+The initial browser suite expects sample mode. To run the isolated PHP fixtures with the production file installed, override the extra configuration only for the temporary CLI process.
+
+```powershell
+$OutputEncoding = [Text.UTF8Encoding]::new($false)
+Get-Content tests/m3-core.php -Raw -Encoding UTF8 | docker compose run --rm --no-deps -T -e "WORDPRESS_CONFIG_EXTRA=define('WP_ENVIRONMENT_TYPE','local');" cli eval-file -
+```
 
 ## Reproduce locally
 

@@ -15,7 +15,7 @@ function refresh_core() {
 	global $wpdb;
 	if ( ! qf_ready() ) return;
 	$lock = 'tp_qf_' . md5( DB_NAME . $wpdb->prefix );
-	if ( ! $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s,0)', $lock ) ) ) return;
+	if ( ! $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s,0)', $lock ) ) ) return 'busy';
 	$status = 'Update interrupted or running. Check again in one hour.';
 	try {
 		update_option( 'tp_qf_due', time() + 300 );
@@ -43,17 +43,21 @@ function refresh_core() {
 			429 => 'Rate limit reached. Automatic retry scheduled.',
 			default => 'Download or validation failed. Automatic retry scheduled.',
 		};
+		if ( $error instanceof \UnexpectedValueException ) {
+			$status = 'Source validation failed. No new text was activated. Check the Content Sync format before retrying.';
+		}
 	} finally {
 		update_option( 'tp_qf_status', $status );
 		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 	}
+	return 'Up to date.' === $status ? 'success' : 'error';
 }
 
 add_action( 'admin_post_tp_qf_sync', static function () {
 	if ( ! current_user_can( 'manage_options' ) || ! qf_ready() ) wp_die( 'Unavailable', '', 403 );
 	check_admin_referer( 'tp_qf_sync' );
-	refresh_core();
-	wp_safe_redirect( admin_url( 'admin.php?page=tp-mushaf' ) );
+	$result = refresh_core();
+	wp_safe_redirect( add_query_arg( 'sync_result', $result, admin_url( 'admin.php?page=tp-mushaf' ) ) );
 	exit;
 } );
 
@@ -61,6 +65,14 @@ add_action( 'admin_menu', static function () {
 	add_submenu_page( 'tp-academy', 'Digital Mushaf', 'Digital Mushaf', 'manage_options', 'tp-mushaf', static function () {
 		$copy = get_option( 'tp_qf_copy', array() );
 		echo '<div class="wrap"><h1>Digital Mushaf</h1>';
+		$result = field( 'sync_result', $_GET );
+		if ( 'busy' === $result ) {
+			echo '<div class="notice notice-warning"><p>Sync lock unavailable. A sync may already be running.</p></div>';
+		} elseif ( 'error' === $result ) {
+			echo '<div class="notice notice-error"><p>Synchronization failed. See the status below.</p></div>';
+		} elseif ( 'success' === $result && verified_copy( $copy ) ) {
+			echo '<div class="notice notice-success"><p>Synchronization complete. 114 Surahs and 6,236 verses available.</p></div>';
+		}
 		if ( ! qf_ready() ) {
 			echo sample_mode() && mushaf_data() ? '<p>Development sample only · Tanzil Project · Al-Fatihah (7 verses).</p>' : '<p>Reader unavailable.</p>';
 			echo '<p>Ask your host to configure TP_QF_CLIENT_ID and TP_QF_CLIENT_SECRET in wp-config.php. Use production Backend credentials with content.sync.read. Prelive cannot supply Quran Core.</p>';
