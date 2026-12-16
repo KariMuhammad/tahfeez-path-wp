@@ -2,6 +2,10 @@
 
 Classic server-rendered WordPress theme and academy plugin. Start with the [WordPress editing guide](docs/EDITING.md). See [milestones and acceptance criteria](docs/ROADMAP.md), [M1 checks](docs/M1-CHECKS.md), [M2 checks](docs/M2-CHECKS.md) and [M2.5 checks](docs/M2.5-CHECKS.md).
 
+## Library and Digital Mushaf
+
+Use **Tahfeez Path → Setup and examples** to add missing academy pages, then visit the [library](http://localhost:8080/en/library/) or the [reader](http://localhost:8080/en/mushaf/). See [editing instructions](docs/EDITING.md#library-and-digital-mushaf) and [storage, Content Sync and verification](docs/M3-CHECKS.md). Local keyless mode contains only the licensed Tanzil Al-Fatihah sample. Production needs its own server credentials and source review.
+
 ## Visual editor
 
 [Add a page](http://localhost:8080/wp-admin/post-new.php?post_type=page), leave the academy role on **Standard page**, then open **+ → Tahfeez Path** or **Patterns → Tahfeez Path**. For an ad landing page choose the **Campaign** template. See [Build a page visually](docs/EDITING.md#build-a-page-visually) for bilingual previews, shared patterns, media, controls and publication. The cinematic homepage remains in the Customizer.

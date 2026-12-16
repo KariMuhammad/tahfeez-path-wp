@@ -7,6 +7,8 @@ defined( 'ABSPATH' ) || exit;
 function page_list() {
 	return array(
 		'home' => array( 'Home', 'الرئيسية', '', '' ),
+		'library' => array( 'Educational Library', 'المكتبة التعليمية', '<!-- wp:tp/library /-->', '<!-- wp:tp/library /-->' ),
+		'mushaf' => array( 'Digital Mushaf', 'المصحف الرقمي', '<!-- wp:tp/mushaf /-->', '<!-- wp:tp/mushaf /-->' ),
 		'programs' => array( 'Programs', 'البرامج', 'Choose where to begin. Your teacher will help you set a goal at your free placement session.', 'اختر نقطة البداية. يساعدك معلمك في تحديد أهدافك خلال جلسة تحديد المستوى المجانية.' ),
 		'teachers' => array( 'Our teachers', 'المعلمون والمعلمات', 'Meet the people behind your one-to-one lessons. Tell us your teacher preference when you book.', 'تعرف إلى معلمك قبل الدرس الفردي وحدد تفضيلك عند الحجز.' ),
 		'about' => array( 'About the academy', 'عن الأكاديمية',

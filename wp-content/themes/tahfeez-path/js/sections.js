@@ -22,5 +22,5 @@
       active.clear();
     }
   });
-  document.querySelectorAll('.tp-section:not([data-motion="off"])').forEach(node => observer.observe(node));
+  document.querySelectorAll(':is(.tp-section,.tp-study):not([data-motion="off"])').forEach(node => observer.observe(node));
 })();

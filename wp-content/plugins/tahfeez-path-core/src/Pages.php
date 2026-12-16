@@ -69,7 +69,7 @@ function paired_url( $id, $ar ) {
 	return get_permalink( $ar === ( 'ar' === meta( $id, 'language' ) ) ? $id : $peer );
 }
 
-add_filter( 'tp_managed_page', static fn() => (bool) page_key() );
+add_filter( 'tp_managed_page', static fn() => (bool) page_key() && ! in_array( page_key(), array( 'library', 'mushaf' ), true ) );
 add_filter( 'tp_policy_links', static fn() => array(
 	tr( 'Privacy', 'الخصوصية' ) => page_url( 'privacy-policy' ),
 	tr( 'Terms', 'الشروط' ) => page_url( 'terms' ),
@@ -100,6 +100,9 @@ add_filter( 'tp_booking_url', static function ( $fallback ) {
 
 add_filter( 'template_include', static function ( $template ) {
 	$key = page_key();
+	if ( in_array( $key, array( 'library', 'mushaf' ), true ) && ! get_page_template_slug( get_queried_object_id() ) ) {
+		return locate_template( 'page-templates/study.php' ) ?: $template;
+	}
 	if ( ! $key ) {
 		return $template;
 	}
@@ -248,7 +251,9 @@ add_action( 'save_post_page', static function ( $id ) {
 
 add_filter( 'tp_card_destination', static function ( $url, $n ) {
 	$key = match ( $n ) {
-		1, 2, 3, 4 => 'programs',
+		1 => 'library',
+		4 => 'mushaf',
+		2, 3 => 'programs',
 		8 => 'teachers',
 		default => '',
 	};

@@ -65,6 +65,8 @@
 		booking: { copy: true, image: false, cta: true, items: false, itemMediaLinks: false, recordsKey: null, programSelect: false },
 		guarantee: { copy: true, image: false, cta: false, items: false, itemMediaLinks: false, recordsKey: null, programSelect: false },
 		divider: { copy: false, image: false, cta: false, items: false, itemMediaLinks: false, recordsKey: null, programSelect: false },
+		books: { copy: true, recordsKey: 'books' },
+		collection: { copy: true, recordsKey: 'books' },
 		programs: { copy: true, image: false, cta: false, items: false, itemMediaLinks: false, recordsKey: 'programs', programSelect: false },
 		teachers: { copy: true, image: false, cta: false, items: false, itemMediaLinks: false, recordsKey: 'teachers', programSelect: false },
 		trial: { copy: true, image: false, cta: false, items: false, itemMediaLinks: false, recordsKey: null, programSelect: true }
@@ -698,7 +700,7 @@
 			setAttributes({ ids: filtered });
 		}
 
-		var panelTitle =
+		var panelTitle = recordsKey === 'books' ? t(isAr, 'Books', 'الكتب') :
 			recordsKey === 'teachers'
 				? t(isAr, 'Teachers Selection', 'اختيار المعلمين')
 				: t(isAr, 'Programs Selection', 'اختيار البرامج');
@@ -708,7 +710,7 @@
 			initialOpen: true
 		},
 		el(BaseControl, {
-			label: recordsKey === 'teachers' ? t(isAr, 'Teachers', 'المعلمون') : t(isAr, 'Programs', 'البرامج'),
+			label: recordsKey === 'books' ? panelTitle : recordsKey === 'teachers' ? t(isAr, 'Teachers', 'المعلمون') : t(isAr, 'Programs', 'البرامج'),
 			help: t(isAr, 'Leave all unchecked to display default/all records.', 'اترك الجميع غير محدد لعرض الكل افتراضياً.')
 		},
 		recordsList.length === 0
@@ -909,7 +911,7 @@
 							}, 'AR')))
 					: null;
 
-			var recordsList =
+			var recordsList = features.recordsKey === 'books' ? records.books :
 				features.recordsKey === 'teachers'
 					? teacherRecords
 					: features.recordsKey === 'programs'
@@ -963,6 +965,17 @@
 							}
 						})
 						: null,
+					slug === 'collection' && el(PanelBody, { title: t(isAr,'Filters','التصفية') },
+						['category','level'].map(function (key) {
+							var terms = key === 'category' ? lib.categories : lib.levels;
+							return el(SelectControl, {
+								key: key, label: key === 'category' ? t(isAr,'Category','الفئة') : t(isAr,'Level','المستوى'),
+								value: String(attributes[key] || 0),
+								options: [{ value: '0', label: t(isAr,'All','الكل') }].concat(
+									Object.keys(terms).map(id => ({ value: id, label: terms[id] }))),
+								onChange: value => setAttributes({ [key]: Number(value) })
+							});
+						})),
 					features.recordsKey
 						? el(RecordsSelectionPanel, {
 							attributes: attributes,

@@ -19,6 +19,12 @@ function library() {
 		'divider' => array( 'Golden divider', 'فاصل ذهبي', 'minus' ),
 		'programs' => array( 'Programs', 'البرامج', 'welcome-learn-more' ),
 		'teachers' => array( 'Teachers', 'المعلمون', 'groups' ),
+		'library' => array( 'Library catalog', 'فهرس المكتبة', 'book' ),
+		'books' => array( 'Selected books', 'كتب مختارة', 'book-alt' ),
+		'collection' => array( 'Book collection', 'مجموعة كتب', 'category' ),
+		'library-link' => array( 'Explore the library', 'تصفح المكتبة', 'welcome-learn-more' ),
+		'mushaf' => array( 'Digital Mushaf', 'المصحف الرقمي', 'book-alt' ),
+		'mushaf-link' => array( 'Read the Quran', 'اقرأ القرآن', 'book' ),
 		'trial' => array( 'Trial form', 'نموذج الحجز', 'forms' ),
 	);
 	return array_map( static fn( $item ) => array_combine( array( 'en', 'ar', 'icon' ), $item ), $items );
@@ -34,7 +40,7 @@ add_action( 'init', static function () {
 	foreach ( explode( ' ', 'title titleAr body bodyAr label labelAr url urlAr tone motion order' ) as $key ) {
 		$attrs[ $key ] = array( 'type' => 'string' );
 	}
-	foreach ( array( 'image'=>'integer', 'program'=>'integer', 'items'=>'array', 'ids'=>'array', 'compact'=>'boolean' ) as $key => $type ) {
+	foreach ( array( 'category'=>'integer', 'level'=>'integer', 'image'=>'integer', 'program'=>'integer', 'items'=>'array', 'ids'=>'array', 'compact'=>'boolean' ) as $key => $type ) {
 		$attrs[ $key ] = array( 'type' => $type );
 	}
 	foreach ( library() as $slug => $info ) {
@@ -63,7 +69,7 @@ add_action( 'init', static function () {
 
 add_action( 'enqueue_block_editor_assets', static function () {
 	$choices = array();
-	foreach ( array( 'programs'=>'tp_program', 'teachers'=>'tp_teacher' ) as $key => $type ) {
+	foreach ( array( 'programs'=>'tp_program', 'teachers'=>'tp_teacher', 'books'=>'tp_book' ) as $key => $type ) {
 		$choices[ $key ] = array_map( static fn( $post ) => array(
 			'id' => $post->ID, 'title' => $post->post_title . ' ' . meta( $post->ID, 'ar_title' ),
 		), records( $type ) );
@@ -72,6 +78,8 @@ add_action( 'enqueue_block_editor_assets', static function () {
 		array( 'wp-blocks','wp-block-editor','wp-element','wp-components','wp-server-side-render','wp-data','wp-i18n' ),
 		filemtime( dirname( FILE ) . '/assets/blocks.js' ), true );
 	wp_localize_script( 'tp-editor', 'tpLibrary', array(
+		'categories'=>get_terms( array( 'taxonomy'=>'tp_book_category', 'hide_empty'=>false, 'fields'=>'id=>name' ) ),
+		'levels'=>get_terms( array( 'taxonomy'=>'tp_level', 'hide_empty'=>false, 'fields'=>'id=>name' ) ),
 		'blocks' => library(), 'records' => $choices, 'arabic' => 'ar' === meta( get_the_ID(), 'language' ),
 	) );
 } );
@@ -110,6 +118,9 @@ function section_html( $slug, $attrs ) {
 		'slug' => $slug, 'attrs' => $attrs, 'title' => block_text( $attrs, 'title', $title ),
 		'body' => block_text( $attrs, 'body' ), 'preview' => defined( 'REST_REQUEST' ) && REST_REQUEST,
 	);
+	if ( in_array( $slug, array( 'library','books','collection','mushaf','library-link','mushaf-link' ), true ) ) {
+		return study_section( $args );
+	}
 	if ( in_array( $slug, array( 'teachers', 'programs' ), true ) ) {
 		$args['profiles'] = directory_items( $slug, $attrs );
 	}

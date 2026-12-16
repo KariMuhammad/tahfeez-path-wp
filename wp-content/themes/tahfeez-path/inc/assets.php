@@ -43,6 +43,12 @@ add_action(
 	2
 );
 
+add_action( 'enqueue_block_assets', static function () {
+	if ( is_admin() || ( is_singular() && preg_match( '~wp:(tp/(library|books|collection|mushaf)|block )|\[tahfeez_mushaf~', get_post_field( 'post_content', get_queried_object_id() ) ) ) ) {
+		wp_enqueue_style( 'tp-study', get_theme_file_uri( 'css/study.css' ), array(), filemtime( get_theme_file_path( 'css/study.css' ) ) );
+	}
+} );
+
 function section_styles() {
 	wp_enqueue_style( 'tp-sections', get_theme_file_uri( 'css/sections.css' ), array(), filemtime( get_theme_file_path( 'css/sections.css' ) ) );
 }

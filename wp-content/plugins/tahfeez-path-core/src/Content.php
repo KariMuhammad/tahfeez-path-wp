@@ -19,6 +19,8 @@ function register_content() {
 		register_post_type( $type, array(
 			'labels'       => array( 'name' => $many, 'singular_name' => $one, 'add_new_item' => "Add $one", 'edit_item' => "Edit $one" ),
 			'public'       => $public,
+			'map_meta_cap' => true,
+			'capabilities' => 'tp_book' === $type ? array_fill_keys( array( 'edit_posts','edit_others_posts','publish_posts','delete_posts','edit_published_posts','delete_published_posts','delete_others_posts','edit_private_posts','delete_private_posts','read_private_posts' ), 'manage_options' ) : array(),
 			'show_ui'      => true,
 			'show_in_menu' => 'tp-academy',
 			'show_in_rest' => false,

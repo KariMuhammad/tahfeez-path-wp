@@ -1,0 +1,56 @@
+.tp-study,.tp-study * { box-sizing:border-box; min-inline-size:0; }
+.tp-study {
+  --paper:var(--cream-surface); --ink:var(--emerald-900); --line:var(--gold-500);
+  color:var(--ink); background:var(--paper); border-radius:1.25rem;
+  padding:clamp(1rem,3vw,2.25rem); overflow-wrap:anywhere; font:1rem/1.65 Manrope,Amiri,serif;
+}
+.tp-study[dir=rtl] { font:1.22rem/1.7 Amiri,serif; }
+.tp-study h2,.tp-study h3 { color:inherit; font:500 clamp(1.45rem,3vw,2rem)/1.35 Fraunces,Amiri,serif; }
+.tp-study a:not(.study-button) { text-decoration:underline; text-underline-offset:.24em; color:inherit; }
+.tp-study :focus-visible { outline:3px solid var(--gold-500); outline-offset:3px; }
+.study-lead { font-size:1.15em; max-width:60ch; }
+.study-tools,.study-tools form,.study-links,.study-turn,.tp-study-library-link,.tp-study-mushaf-link {
+  display:flex; flex-wrap:wrap; align-items:end; gap:1rem;
+}
+.study-tools { padding-block:1.25rem; margin-bottom:1rem; border-bottom:1px solid var(--line); }
+.study-tools form,.study-tools label { max-width:100%; min-width:0; }
+.study-tools label { display:grid; gap:.35rem; font-weight:700; }
+.study-tools label[hidden] { display:none; }
+.study-tools input { min-height:44px; accent-color:var(--emerald-500); }
+.study-tools select,.study-button,.tp-study a.study-button {
+  display:inline-flex; align-items:center; justify-content:center; font:inherit; color:var(--cream); background:var(--ink);
+  border:1px solid var(--ink); border-radius:2rem; padding:.5rem 1.15rem; cursor:pointer;
+  max-width:100%; min-height:46px; text-decoration:none; line-height:1.4;
+}
+.study-tools select { min-width:0; background:var(--paper); color:var(--ink); border-radius:.55rem; border-color:#998961; }
+.study-tools > a { padding:.6rem; }
+.study-button:hover,.tp-study a.study-button:hover { background:var(--gold-300); color:var(--ink); }
+.study-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr)); gap:1.5rem; margin-top:1.75rem; }
+.study-grid.is-compact { grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr)); }
+.study-book { border-radius:1rem; border:1px solid var(--cream-muted); overflow:hidden; display:flex; flex-direction:column; }
+.study-cover { background:radial-gradient(ellipse at top,var(--cream),var(--cream-muted)); display:grid; place-items:center; padding:1.75rem; }
+.study-cover>* { width:9.5rem; height:13.5rem; object-fit:contain; filter:drop-shadow(.4rem .6rem .5rem #04100c38); }
+.study-cover>div { background:var(--emerald-800) url(../assets/patterns/eight-point-star.svg) center 18%/3rem no-repeat;
+  color:var(--gold-300); display:grid; place-content:center; text-align:center; padding:4rem .75rem 0;
+  font:500 1.18rem/1.25 Fraunces,Amiri,serif; border-inline-start:6px double var(--gold-500);
+  outline:1px solid var(--gold-500); outline-offset:-.6rem; overflow:hidden; }
+.study-details { padding:1.2rem; flex:1; display:flex; flex-direction:column; gap:.5rem; }
+.study-details small,.study-details strong { color:var(--emerald-500); font-weight:700; }
+.study-details strong { margin-top:auto; padding-top:.5rem; }
+.study-links { gap:.5rem; font-size:.91em; }
+.tp-study-mushaf { max-width:62rem; margin-inline:auto; width:100%; }
+.study-size { margin-inline-start:auto; }
+.study-note { text-align:center; color:var(--emerald-500); }
+.study-sheet { border:4px double var(--line); border-radius:.85rem; padding:clamp(.7rem,4vw,3.2rem); text-align:center; }
+.study-sheet h3 { font:700 2.1rem/1.8 Amiri,serif; background:var(--cream); margin-bottom:1rem; }
+.study-sheet p { font:400 var(--reading-size,34px)/2.25 Amiri,serif; color:var(--emerald-950); letter-spacing:normal; }
+.study-sheet bdi { display:inline-grid; place-items:center; border:1px solid var(--line); border-radius:50%; width:2em; height:2em; vertical-align:middle; font:400 .56em/1 Amiri,serif; }
+.study-turn { justify-content:space-between; margin-block:1rem; }
+.study-turn:empty { display:none; }
+.tp-study-library-link,.tp-study-mushaf-link { align-items:center; border:1px solid var(--line); }
+.tp-study-library-link div,.tp-study-mushaf-link div { flex:1 1 16rem; }
+@media(max-width:540px) {
+  .study-tools label,.study-tools form,.study-tools select { width:100%; }
+  .study-sheet p { font-size:var(--reading-size,30px); }
+  .tp-study-mushaf { padding:.65rem; }
+}

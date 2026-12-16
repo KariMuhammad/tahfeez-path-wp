@@ -16,7 +16,7 @@ try {
       const pages = await a.locator('table a').count();
       const examples = await a.locator('input[type=checkbox][name="ids[]"]').evaluateAll(es => es.map(e=>e.value));
       console.log(operation, pages, 'pages,', examples.length, 'examples');
-      assert.equal(pages, 22);
+      assert.equal(pages, 26);
       if (operation === 'all') {
         assert(examples.length >= 26);
         if (ids) assert.deepEqual(examples, ids);
@@ -32,7 +32,7 @@ try {
   p.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   for (const lang of ['en','ar']) {
     const prefix = lang === 'ar' ? '/ar/' : '/';
-    for (const slug of ['', 'programs', 'teachers', 'faq', 'about', 'contact', 'pricing', 'privacy-policy', 'terms', 'refund-reschedule', 'book-free-trial']) {
+    for (const slug of ['', 'library', 'mushaf', 'programs', 'teachers', 'faq', 'about', 'contact', 'pricing', 'privacy-policy', 'terms', 'refund-reschedule', 'book-free-trial']) {
       const url = base + prefix + (slug ? slug + '/' : '');
       const res = await p.goto(url);
       assert.equal(res.status(),200,url);
