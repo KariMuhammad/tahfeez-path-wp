@@ -6,3 +6,5 @@
 *.jpg binary
 *.mp4 binary
 *.webm binary
+# Keep the original Tanzil records and license notice byte-for-byte.
+wp-content/plugins/tahfeez-path-core/resources/fatihah.txt -text whitespace=-blank-at-eol
