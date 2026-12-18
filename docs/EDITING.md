@@ -71,6 +71,15 @@ The animation sequence and fixed section order (Hero, Quick Access, Learn, Progr
 - For bilingual blog posts, open **Academy blog language** in the post sidebar and set **Language / اللغة** to **Unassigned (normal WordPress post)**, **English (EN)** or **Arabic (AR · RTL)**. Unassigned posts stay out of `/en/blog/`, `/ar/blog/` and the homepage **Articles** section. To link translations, select the opposite-language post under **Paired translation / المقال المقابل** and save. Saving updates the reciprocal pair automatically, and the language switch links directly between two published, non-password-protected paired posts (otherwise it links to the opposite-language blog archive).
 - **Books** currently holds catalog records. Restricted PDFs and the reader are M3. Keep restricted files out of the public Media Library.
 
+## Teachers and Programs directories
+
+- Open **Appearance → Customize → Tahfeez Path · Homepage → Faculty** while previewing Teachers. Edit the hero, lesson preview, highlight text and icons in English and Arabic. Keep `{prices}`, `{days}`, `{minutes}` and `{count}` where you want current plan ranges and the published teacher count to appear. Clear a text field to restore its default.
+
+- In **Tahfeez Path → Teachers**, open a profile and add a pro for each strength you want to show. Choose an icon and enter the English and Arabic text. Use the arrows to reorder rows, then update the profile. Pros appear on the directory card and the individual profile.
+- In **Tahfeez Path → Plans**, edit monthly USD prices, classes per month, days per week, lesson length and taglines. Mark a plan as featured for a dark card with a gold button. Keep at least one plan. **Load default plans** brings back the six starting rows in the editor. Click **Save plans** to publish. The Teachers page calculates the price per class and the ranges in the hero. Plan buttons open the free-trial form. The separate Pricing page still uses the pricing message in Settings.
+- In **Tahfeez Path → Programs**, add highlights, colored badges and a notice with an icon. The notice sits on the cover. An uploaded featured image takes priority over the patterned artwork. Use short Arabic and English art titles for programs without an image. The button label and caption are optional. The button opens the program details. When highlights are empty the card uses learning objectives.
+- Mark a program **Featured** to place it first in the wide card. If several are marked, the first in directory order wins. If none are marked, the first published program gets the wide card. Change **Order** to adjust the sequence.
+
 ## Handle a trial request
 
 [Settings](http://localhost:8080/wp-admin/admin.php?page=tp-academy) holds public contact details, staff inbox, placement heading, pricing message and both versions of the guarantee. Keep the free placement at 30 minutes. The duration field is for future regular lessons. Keep free rescheduling with at least 24 hours of notice and the 100% first-week satisfaction guarantee consistent in both languages.

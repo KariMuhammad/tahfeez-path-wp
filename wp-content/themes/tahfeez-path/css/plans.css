@@ -1,0 +1,27 @@
+#teachers-plans { background:#fbf8f3; color:#092334; padding:clamp(44px,6vw,90px) 0; text-align:center }
+#class-cost { font:700 clamp(2rem,3.5vw,3rem)/1.17 var(--font-display); max-width:760px; margin:auto; text-wrap:balance }
+#class-cost em { color:#28617c }
+[dir=ltr] #class-cost em { display:block }
+#class-cost + p { color:#476379; margin:22px auto 62px; max-width:720px; line-height:1.8; text-wrap:balance }
+#teachers-plans mark,.class-plan sup { background:#d9ac5126; color:#8a5200; padding:2px 6px; border-radius:5px }
+.class-plans { display:grid; gap:30px 24px; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:start }
+.class-plan { padding:clamp(20px,2.4vw,34px); background:white; border:1px solid #dbe7ee; border-radius:26px; display:flex; flex-direction:column; align-items:flex-start; overflow-wrap:anywhere }
+.class-plan h3 { font:700 1.65rem var(--font-display); color:inherit; margin:0 }
+.class-plan em { margin:10px 0 26px; color:#426178; font-size:.9rem }
+.class-plan small { opacity:.85; margin-top:auto }
+.class-plan strong { font:700 2rem var(--font-display); color:#28617c; margin-top:4px }
+.class-plan sup { font-size:.8rem; vertical-align:middle; color:inherit }
+.class-plan ul { width:100%; padding:22px 0 28px; margin:16px 0 0; border-top:1px solid #7b9baa55; display:grid; gap:13px }
+.class-plan li { display:flex; align-items:center; gap:8px; font-size:.94rem }
+.class-plan svg { color:#4ca28b; margin-inline-end:4px }
+.class-plan a { display:inline-block; text-decoration:none; border-radius:40px; padding:14px 28px; font-weight:700; font-size:.94rem; color:#245b78; border:1px solid currentColor }
+.class-plan.is-featured { color:white; background:linear-gradient(140deg,#0a202c,#204d60); border-color:transparent; box-shadow:0 20px 54px #102c3b33; transform:translateY(-12px) }
+.is-featured.class-plan strong { color:inherit }
+#teachers-plans .is-featured :is(em,mark) { color:#ffcf72 }
+.class-plan.is-featured a { background:linear-gradient(120deg,#d69c3a,#edc278); box-shadow:0 9px 24px #d69c3a44; color:#261d0d; border-color:transparent }
+.class-plan a:hover { color:white; background:#20526b; border-color:#96d5c7 }
+@media(max-width:960px){
+ .class-plans { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .class-plan.is-featured { transform:none }
+}
+@media(max-width:620px){ .class-plans { grid-template-columns:1fr } #class-cost + p { margin-bottom:28px } }

@@ -31,44 +31,48 @@ if ( $single ) {
 }
 ?>
 <main id="main-content" tabindex="-1" class="tp-academy tp-teachers-page <?php echo $single ? 'tp-teachers-page--detail' : 'tp-teachers-page--listing'; ?>">
-	<header class="tp-heading tp-heading--programs <?php echo $single ? 'tp-heading--teacher' : 'tp-heading--teachers'; ?>">
+	<?php if ( ! $single ) :
+		$plans = Academy\class_plans();
+		$range = static function ( $key, $prefix = '' ) use ( $plans ) {
+			$values = array_column( $plans, $key );
+			$low = min( $values );
+			$high = max( $values );
+			return $prefix . $low . ( $low != $high ? '–' . $prefix . $high : '' );
+		};
+		$info = array( 'plans' => $plans, 'count' => count( $items ), 'prices' => $range( 'price', '$' ), 'days' => $range( 'days' ), 'minutes' => $range( 'minutes' ) );
+		get_template_part( 'template-parts/academy/faculty', null, $info );
+	else : ?>
+	<header class="tp-heading tp-heading--programs tp-heading--teacher">
 		<div class="container">
 			<div class="tp-heading__content">
-				<?php if ( $single ) : ?>
-					<nav class="tp-breadcrumb" aria-label="<?php echo esc_attr( Academy\tr( 'Breadcrumb', 'مسار التصفح' ) ); ?>">
-						<ol>
-							<li><a href="<?php echo esc_url( home_link() ); ?>"><?php echo esc_html( Academy\tr( 'Home', 'الرئيسية' ) ); ?></a></li>
-							<li><a href="<?php echo esc_url( page_destination( 'teachers', 'learn' ) ); ?>"><?php echo esc_html( Academy\tr( 'Teachers', 'المعلمون' ) ); ?></a></li>
-							<li aria-current="page"><span><?php echo esc_html( $record['title'] ); ?></span></li>
-						</ol>
-					</nav>
-					<?php if ( ! empty( $record['demo'] ) || $header_meta ) : ?>
-						<div class="tp-heading__meta">
-							<?php if ( ! empty( $record['demo'] ) ) : ?>
-								<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
-							<?php endif; ?>
-							<?php if ( $header_meta ) : ?>
-								<p class="section-eyebrow section-eyebrow--light"><img width="16" height="16" alt="" src="<?php echo esc_url( $star ); ?>"><span><?php echo esc_html( $header_meta ); ?></span></p>
-							<?php endif; ?>
-						</div>
-					<?php endif; ?>
-					<h1><?php echo esc_html( $record['title'] ); ?></h1>
-					<?php if ( $record['credentials'] ) : ?><p class="tp-teacher-hero__cred"><?php echo esc_html( $record['credentials'] ); ?></p><?php endif; ?>
-				<?php else : ?>
-					<a class="section-eyebrow section-eyebrow--light" href="<?php echo esc_url( home_link() ); ?>"><img width="18" height="18" alt="" src="<?php echo esc_url( $star ); ?>"><span><?php echo esc_html( copy_text( 'brand_name' ) ); ?></span></a>
-					<h1><?php echo esc_html( get_the_title( $hero_id ) ); ?></h1>
-					<?php if ( has_excerpt( $hero_id ) ) : ?><p><?php echo esc_html( get_the_excerpt( $hero_id ) ); ?></p><?php endif; ?>
+				<nav class="tp-breadcrumb" aria-label="<?php echo esc_attr( Academy\tr( 'Breadcrumb', 'مسار التصفح' ) ); ?>">
+					<ol>
+						<li><a href="<?php echo esc_url( home_link() ); ?>"><?php echo esc_html( Academy\tr( 'Home', 'الرئيسية' ) ); ?></a></li>
+						<li><a href="<?php echo esc_url( page_destination( 'teachers', 'learn' ) ); ?>"><?php echo esc_html( Academy\tr( 'Teachers', 'المعلمون' ) ); ?></a></li>
+						<li aria-current="page"><span><?php echo esc_html( $record['title'] ); ?></span></li>
+					</ol>
+				</nav>
+				<?php if ( ! empty( $record['demo'] ) || $header_meta ) : ?>
+					<div class="tp-heading__meta">
+						<?php if ( ! empty( $record['demo'] ) ) : ?>
+							<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( $header_meta ) : ?>
+							<p class="section-eyebrow section-eyebrow--light"><img width="16" height="16" alt="" src="<?php echo esc_url( $star ); ?>"><span><?php echo esc_html( $header_meta ); ?></span></p>
+						<?php endif; ?>
+					</div>
 				<?php endif; ?>
+				<h1><?php echo esc_html( $record['title'] ); ?></h1>
+				<?php if ( $record['credentials'] ) : ?><p class="tp-teacher-hero__cred"><?php echo esc_html( $record['credentials'] ); ?></p><?php endif; ?>
 			</div>
 			<?php if ( has_post_thumbnail( $hero_id ) ) : ?>
 				<?php echo get_the_post_thumbnail( $hero_id, 'large', array( 'class' => 'tp-feature tp-teacher-portrait' ) ); ?>
-			<?php elseif ( $single ) : ?>
-				<img class="tp-feature tp-teacher-portrait tp-teacher-portrait--placeholder" width="1280" height="960" alt="" src="<?php echo esc_url( teacher_placeholder_uri( (int) $hero_id ) ); ?>">
 			<?php else : ?>
-				<img class="tp-arch" width="420" height="532" alt="" src="<?php echo esc_url( $arch ); ?>">
+				<img class="tp-feature tp-teacher-portrait tp-teacher-portrait--placeholder" width="1280" height="960" alt="" src="<?php echo esc_url( teacher_placeholder_uri( (int) $hero_id ) ); ?>">
 			<?php endif; ?>
 		</div>
 	</header>
+	<?php endif; ?>
 
 	<?php if ( $single ) : ?>
 		<section class="tp-support tp-support--cream tp-teachers-detail-band" aria-label="<?php echo esc_attr( $record['title'] ); ?>">
@@ -138,6 +142,7 @@ if ( $single ) {
 			</div>
 		</section>
 		<?php
+		get_template_part( 'template-parts/academy/class-plans', null, $info );
 		get_template_part( 'template-parts/academy/supporting', null, array( 'section' => 'steps', 'tone' => 'muted', 'id' => 'teachers-steps' ) );
 		if ( $has_reviews ) {
 			get_template_part( 'template-parts/academy/supporting', null, array( 'section' => 'reviews', 'tone' => 'cream', 'id' => 'teachers-reviews', 'limit' => 4 ) );

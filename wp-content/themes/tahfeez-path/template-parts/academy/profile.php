@@ -8,6 +8,16 @@ $detail  = ! empty( $args['detail'] );
 $teacher = ! empty( $args['teacher'] );
 
 if ( $teacher ) :
+	$pros = static function () use ( $item ) {
+		if ( empty( $item['pros'] ) ) {
+			return;
+		}
+		echo '<ul class="faculty-pros">';
+		foreach ( $item['pros'] as $pro ) {
+			echo '<li>' . directory_icon( $pro['icon'] ) . esc_html( $pro['text'] ) . '</li>';
+		}
+		echo '</ul>';
+	};
 	$is_ar  = arabic();
 	$meta   = implode( ' · ', array_filter( array( $item['gender'], $item['terms'] ) ) );
 	$gender = Academy\meta( $item['id'], 'gender' );
@@ -51,6 +61,7 @@ if ( $teacher ) :
 				<?php if ( $item['credentials'] ) : ?>
 					<p class="tp-teacher-card__cred"><?php echo esc_html( $item['credentials'] ); ?></p>
 				<?php endif; ?>
+				<?php $pros(); ?>
 				<?php if ( $item['body'] ) : ?>
 					<div class="tp-prose"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $item['body'] ), 25 ) ); ?></div>
 				<?php endif; ?>
@@ -89,6 +100,7 @@ if ( $teacher ) :
 						<span><?php echo esc_html( Academy\tr( 'Profile & biography', 'السيرة والتعريف' ) ); ?></span>
 					</p>
 					<h2 id="tp-teacher-bio-heading"><?php echo esc_html( sprintf( Academy\tr( 'About %s', 'نبذة عن %s' ), $item['title'] ) ); ?></h2>
+					<?php $pros(); ?>
 					<?php if ( $item['body'] ) : ?>
 						<div class="tp-prose"><?php echo wp_kses_post( wpautop( $item['body'] ) ); ?></div>
 					<?php else : ?>
@@ -139,37 +151,7 @@ endif;
 $is_ar = arabic();
 
 if ( ! $detail ) :
-	$eyebrow = implode( ' · ', array_filter( array( $item['terms'], $item['minutes'] ) ) );
-	?>
-	<article class="tp-card tp-program-card">
-		<?php if ( has_post_thumbnail( $item['id'] ) ) : ?>
-			<?php echo get_the_post_thumbnail( $item['id'], 'medium_large', array( 'class' => 'tp-cover', 'loading' => 'lazy' ) ); ?>
-		<?php else : ?>
-			<img src="<?php echo esc_url( program_placeholder_uri() ); ?>" alt="" width="1408" height="792" loading="lazy" class="tp-cover tp-cover--placeholder">
-		<?php endif; ?>
-		<div class="tp-program-card__meta">
-			<?php if ( ! empty( $item['demo'] ) ) : ?>
-				<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
-			<?php endif; ?>
-			<?php if ( $eyebrow ) : ?>
-				<p class="section-eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
-			<?php endif; ?>
-		</div>
-		<h2><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h2>
-		<div class="tp-prose"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $item['body'] ), 25 ) ); ?></div>
-		<?php if ( ! empty( $item['objectives'] ) ) : ?>
-			<ul class="tp-program-card__objectives">
-				<?php foreach ( array_slice( $item['objectives'], 0, 2 ) as $objective ) : ?>
-					<li><?php echo esc_html( $objective ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		<?php endif; ?>
-		<div class="tp-actions">
-			<a class="tp-more" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View program', 'تفاصيل البرنامج' ) ); ?></a>
-			<a class="btn btn--emerald btn--sm" href="<?php echo esc_url( $item['trial'] ); ?>" aria-label="<?php echo esc_attr( copy_text( 'brand_nav_button' ) . ' · ' . $item['title'] ); ?>"><?php echo esc_html( copy_text( 'brand_nav_button' ) ); ?></a>
-		</div>
-	</article>
-	<?php
+	get_template_part( 'template-parts/academy/program-card', null, $args );
 	return;
 endif;
 

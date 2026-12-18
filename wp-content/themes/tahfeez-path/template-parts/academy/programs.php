@@ -511,8 +511,17 @@ $has_reviews = (bool) apply_filters( 'tp_home_stories', array() );
 			</header>
 
 			<div class="tp-cards tp-programs-grid">
-				<?php foreach ( $items as $item ) : ?>
-					<?php get_template_part( 'template-parts/academy/profile', null, array( 'item' => Academy\profile( $item ), 'teacher' => false, 'detail' => false ) ); ?>
+				<?php
+				$profiles = array_map( 'TahfeezPath\\Core\\profile', $items );
+				foreach ( $profiles as $index => $profile ) {
+					if ( $profile['featured'] ) {
+						array_splice( $profiles, $index, 1 );
+						array_unshift( $profiles, $profile );
+						break;
+					}
+				}
+				foreach ( $profiles as $index => $profile ) : ?>
+					<?php get_template_part( 'template-parts/academy/profile', null, array( 'item' => $profile, 'index' => $index ) ); ?>
 				<?php endforeach; ?>
 				<?php if ( ! $items ) : ?>
 					<p class="tp-support-empty"><?php echo esc_html( Academy\tr( 'Contact admissions to ask about current availability.', 'تواصل مع القبول لمعرفة المواعيد المتاحة.' ) ); ?></p>

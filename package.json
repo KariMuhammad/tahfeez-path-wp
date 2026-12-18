@@ -5,6 +5,7 @@
     "test": "node tests/home.mjs && node tests/milestone-one.mjs",
     "test:m3": "node tests/m3.mjs && node tests/m3-admin.mjs && node tests/m3-editor.mjs",
     "test:academy": "node tests/academy.mjs && node tests/editor.mjs && node tests/customizer.mjs && node tests/trials.mjs",
+    "test:directories": "node tests/directories.mjs && node tests/directories-admin.mjs",
     "test:visual": "node tests/visual.mjs && node tests/campaign.mjs && node tests/interaction.mjs && node tests/responsive.mjs && node tests/palette.mjs && node tests/patterns.mjs && node tests/motions.mjs && node tests/booking.mjs"
   },
   "dependencies": {
