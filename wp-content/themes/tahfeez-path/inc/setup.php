@@ -416,12 +416,14 @@ function footer_buckets() {
 		$reviews_url    = ( homepage() ? '' : home_link() ) . '#' . $reviews_anchor;
 	}
 	$faq_url       = page_destination( 'faq', 'memorize' );
+	$blog_url      = apply_filters( 'tp_articles_url', '', arabic() ? 'ar' : 'en' ) ?: home_link();
 
 	$resources_items = array(
 		normalize_nav_url( $library_url ) => $link_li( $library_url, text( 'Educational Library', 'المكتبة التعليمية' ) ),
 		normalize_nav_url( $mushaf_url )  => $link_li( $mushaf_url, text( 'Digital Mushaf', 'المصحف الرقمي' ) ),
 		normalize_nav_url( $reviews_url ) => $link_li( $reviews_url, text( 'Reviews', 'آراء الطلاب' ) ),
 		normalize_nav_url( $faq_url )     => $link_li( $faq_url, text( 'FAQ', 'الأسئلة الشائعة' ) ),
+		normalize_nav_url( $blog_url )    => $link_li( $blog_url, text( 'Blog', 'المدونة' ) ),
 	);
 
 	$policy_links   = (array) apply_filters( 'tp_policy_links', array() );

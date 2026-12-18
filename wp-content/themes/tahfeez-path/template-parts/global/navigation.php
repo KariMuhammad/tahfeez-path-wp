@@ -107,8 +107,13 @@
             </a>
           </li>
           <?php
-          $resources_current = \TahfeezPath\Theme\is_current_role( 'library' ) || \TahfeezPath\Theme\is_current_role( 'mushaf' ) || \TahfeezPath\Theme\is_current_role( 'faq' );
+          $academy_view      = apply_filters( 'tp_academy_view', '' );
+          $is_blog           = in_array( $academy_view, array( 'blog', 'blog-single' ), true );
+          $is_reviews        = 'reviews' === $academy_view;
+          $resources_current = \TahfeezPath\Theme\is_current_role( 'library' ) || \TahfeezPath\Theme\is_current_role( 'mushaf' ) || \TahfeezPath\Theme\is_current_role( 'faq' ) || $is_blog || $is_reviews;
           $mushaf_anchor     = get_theme_mod( 'tp_show_grow', true ) ? 'grow' : 'quick-access';
+          $blog_url          = apply_filters( 'tp_articles_url', '', \TahfeezPath\Theme\arabic() ? 'ar' : 'en' ) ?: \TahfeezPath\Theme\home_link();
+          $reviews_url       = apply_filters( 'tp_reviews_url', '' ) ?: \TahfeezPath\Theme\home_link();
           ?>
           <li class="nav-item nav-item--has-children">
             <details class="nav-disclosure<?php echo $resources_current ? ' is-current' : ''; ?>" name="tp-nav-menu">
@@ -132,6 +137,16 @@
                 <li>
                   <a class="nav-submenu__link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'faq', 'memorize' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'faq' ) ? ' aria-current="page"' : ''; ?>>
                     <?php echo esc_html( \TahfeezPath\Theme\text( 'FAQ', 'الأسئلة الشائعة' ) ); ?>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( $blog_url ); ?>"<?php echo 'blog' === $academy_view ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'Blog', 'المدونة' ) ); ?>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( $reviews_url ); ?>"<?php echo $is_reviews ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'Reviews', 'آراء الطلاب' ) ); ?>
                   </a>
                 </li>
               </ul>

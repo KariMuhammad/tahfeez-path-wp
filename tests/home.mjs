@@ -233,7 +233,7 @@ try {
     );
     assert.deepEqual(
       await p.locator('#site-menu .site-menu__list > li').nth(5).locator('.nav-submenu a').evaluateAll(els => els.map(el => el.textContent.trim())),
-      ['Educational Library', 'Digital Mushaf', 'FAQ']
+      ['Educational Library', 'Digital Mushaf', 'FAQ', 'Blog', 'Reviews']
     );
     await p.click('#lang-toggle');
     await p.waitForSelector('html[dir=rtl].tp-enhanced');
@@ -248,7 +248,7 @@ try {
     );
     assert.deepEqual(
       await p.locator('#site-menu .site-menu__list > li').nth(5).locator('.nav-submenu a').evaluateAll(els => els.map(el => el.textContent.trim())),
-      ['المكتبة التعليمية', 'المصحف الرقمي', 'الأسئلة الشائعة']
+      ['المكتبة التعليمية', 'المصحف الرقمي', 'الأسئلة الشائعة', 'المدونة', 'آراء الطلاب']
     );
     assert.match(await p.textContent('h1'),/القرآن/);
     await capture(p,'ar-'+w);

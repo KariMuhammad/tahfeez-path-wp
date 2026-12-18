@@ -3,6 +3,7 @@ namespace TahfeezPath\Core;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/Reviews.php';
+require_once __DIR__ . '/Blog.php';
 
 function arabic() {
 	global $wp;
@@ -120,6 +121,9 @@ add_action( 'template_redirect', static function () {
 function alternate( $ar ) {
 	if ( is_reviews_route() ) {
 		return reviews_url( $ar );
+	}
+	if ( is_blog_route() ) {
+		return blog_alternate_url( $ar );
 	}
 	if ( is_singular( array( 'tp_program', 'tp_teacher' ) ) ) {
 		return local_url( get_queried_object(), $ar );
