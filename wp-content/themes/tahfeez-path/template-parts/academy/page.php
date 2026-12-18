@@ -15,6 +15,11 @@ if ( in_array( $view, array( 'programs', 'program' ), true ) ) {
 	get_footer();
 	return;
 }
+if ( in_array( $view, array( 'teachers', 'teacher' ), true ) ) {
+	get_template_part( 'template-parts/academy/teachers', null, array( 'view' => $view ) );
+	get_footer();
+	return;
+}
 if ( 'pricing' === $view ) {
 	get_template_part( 'template-parts/academy/pricing', null, array( 'view' => $view ) );
 	get_footer();

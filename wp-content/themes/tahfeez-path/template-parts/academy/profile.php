@@ -8,36 +8,129 @@ $detail  = ! empty( $args['detail'] );
 $teacher = ! empty( $args['teacher'] );
 
 if ( $teacher ) :
-	?>
-	<article class="<?php echo $detail ? 'tp-detail' : 'tp-card'; ?>">
-		<?php if ( ! $detail && has_post_thumbnail( $item['id'] ) ) : ?>
-			<?php echo get_the_post_thumbnail( $item['id'], 'medium_large', array( 'class' => 'tp-cover' ) ); ?>
-		<?php endif; ?>
-		<p class="section-eyebrow">
-			<?php echo esc_html( implode( ' · ', array_filter( array(
-				$item['demo'] ? Academy\tr( 'Demo', 'مثال' ) : '',
-				$item['gender'],
-				$item['terms'],
-			) ) ) ); ?>
-		</p>
-		<?php if ( ! $detail ) : ?>
-			<h2><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h2>
-		<?php endif; ?>
-		<?php if ( $item['credentials'] ) : ?><strong><?php echo esc_html( $item['credentials'] ); ?></strong><?php endif; ?>
-		<div class="tp-prose"><?php echo $detail ? wp_kses_post( wpautop( $item['body'] ) ) : esc_html( wp_trim_words( wp_strip_all_tags( $item['body'] ), 25 ) ); ?></div>
-		<?php if ( $item['intro'] ) : ?>
-			<?php $ext = strtolower( pathinfo( (string) wp_parse_url( $item['intro'], PHP_URL_PATH ), PATHINFO_EXTENSION ) ); ?>
-			<?php if ( in_array( $ext, array( 'mp3', 'm4a', 'ogg', 'wav' ), true ) ) : ?>
-				<audio controls preload="none" src="<?php echo esc_url( $item['intro'] ); ?>"></audio>
-			<?php elseif ( in_array( $ext, array( 'mp4', 'webm' ), true ) ) : ?>
-				<video controls playsinline preload="none" src="<?php echo esc_url( $item['intro'] ); ?>"></video>
-			<?php else : ?>
-				<a class="tp-more" href="<?php echo esc_url( $item['intro'] ); ?>"><?php echo esc_html( Academy\tr( 'Meet your teacher', 'تعرّف إلى معلمك' ) ); ?></a>
+	$is_ar  = arabic();
+	$meta   = implode( ' · ', array_filter( array( $item['gender'], $item['terms'] ) ) );
+	$gender = Academy\meta( $item['id'], 'gender' );
+	$pref   = 'Female' === $gender ? 'female' : ( 'Male' === $gender ? 'male' : 'any' );
+	$media  = static function () use ( $item ) {
+		if ( ! $item['intro'] ) {
+			return;
+		}
+		$ext   = strtolower( pathinfo( (string) wp_parse_url( $item['intro'], PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+		$label = sprintf( Academy\tr( 'Introduction from %s', 'مقطع تعريفي من %s' ), $item['title'] );
+		if ( in_array( $ext, array( 'mp3', 'm4a', 'ogg', 'wav' ), true ) ) {
+			printf( '<audio controls preload="none" aria-label="%s" src="%s"></audio>', esc_attr( $label ), esc_url( $item['intro'] ) );
+		} elseif ( in_array( $ext, array( 'mp4', 'webm' ), true ) ) {
+			printf( '<video controls playsinline preload="none" aria-label="%s" src="%s"></video>', esc_attr( $label ), esc_url( $item['intro'] ) );
+		} else {
+			printf( '<a class="tp-more" href="%s">%s</a>', esc_url( $item['intro'] ), esc_html( Academy\tr( 'Meet your teacher', 'تعرّف إلى معلمك' ) ) );
+		}
+	};
+
+	if ( ! $detail ) :
+		?>
+		<article class="tp-card tp-teacher-card">
+			<div class="tp-teacher-card__head">
+				<?php if ( has_post_thumbnail( $item['id'] ) ) : ?>
+					<?php echo get_the_post_thumbnail( $item['id'], 'thumbnail', array( 'class' => 'tp-teacher-mini__avatar tp-teacher-card__avatar', 'loading' => 'lazy' ) ); ?>
+				<?php else : ?>
+					<span class="author-crest tp-teacher-mini__crest" aria-hidden="true"><?php echo esc_html( wp_html_excerpt( $item['title'], 1 ) ); ?></span>
+				<?php endif; ?>
+				<div class="tp-teacher-card__id">
+					<?php if ( ! empty( $item['demo'] ) || $meta ) : ?>
+						<div class="tp-program-card__meta">
+							<?php if ( ! empty( $item['demo'] ) ) : ?>
+								<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
+							<?php endif; ?>
+							<?php if ( $meta ) : ?>
+								<p class="section-eyebrow"><?php echo esc_html( $meta ); ?></p>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
+					<h2><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h2>
+				</div>
+			</div>
+			<?php if ( $item['credentials'] ) : ?>
+				<p class="tp-teacher-card__cred"><?php echo esc_html( $item['credentials'] ); ?></p>
 			<?php endif; ?>
-		<?php endif; ?>
-		<div class="tp-actions">
-			<?php if ( ! $detail ) : ?><a class="tp-more" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a><?php endif; ?>
-			<a class="btn btn--emerald btn--sm" href="<?php echo esc_url( $item['trial'] ); ?>"><?php echo esc_html( copy_text( 'brand_nav_button' ) ); ?></a>
+			<?php if ( $item['body'] ) : ?>
+				<div class="tp-prose"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $item['body'] ), 25 ) ); ?></div>
+			<?php endif; ?>
+			<?php $media(); ?>
+			<div class="tp-actions">
+				<a class="tp-more" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>
+				<a class="btn btn--emerald btn--sm" href="<?php echo esc_url( $item['trial'] ); ?>" aria-label="<?php echo esc_attr( copy_text( 'brand_nav_button' ) . ' · ' . $item['title'] ); ?>"><?php echo esc_html( copy_text( 'brand_nav_button' ) ); ?></a>
+			</div>
+		</article>
+		<?php
+		return;
+	endif;
+
+	$wa_url = function_exists( 'TahfeezPath\\Core\\trial_whatsapp_url' )
+		? Academy\trial_whatsapp_url( '', $pref, $is_ar )
+		: contact_url();
+	$specs  = array_filter(
+		array(
+			array( Academy\tr( 'Gender', 'الصفة' ), $item['gender'] ),
+			array( Academy\tr( 'Languages', 'اللغات' ), $item['terms'] ),
+			array( Academy\tr( 'Credentials', 'المؤهلات' ), $item['credentials'] ),
+			array( Academy\tr( 'Placement session', 'جلسة تحديد المستوى' ), Academy\setting( $is_ar ? 'trial_ar' : 'trial_title' ) ),
+			array( Academy\tr( 'Request mechanics', 'آلية الطلب والتأكيد' ), Academy\tr( 'By request with your teacher preference (male, female, or any) and time zone. Staff coordinate availability and confirm by email.', 'عند الطلب مع تحديد تفضيل المعلم (معلم، معلمة، أو أيّ منهما) ومنطقتك الزمنية؛ وينسّق الفريق الموعد ويؤكده عبر البريد الإلكتروني.' ) ),
+			array( Academy\tr( 'Reschedule & refund', 'تغيير الموعد والاسترداد' ), Academy\setting( $is_ar ? 'guarantee_ar' : 'guarantee' ) ),
+		),
+		static fn( $row ) => '' !== (string) $row[1]
+	);
+	?>
+	<article class="tp-detail tp-teacher-detail">
+		<div class="tp-program-detail__grid">
+			<div class="tp-program-detail__main">
+				<section class="tp-program-panel" aria-labelledby="tp-teacher-bio-heading">
+					<p class="section-eyebrow">
+						<img width="16" height="16" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>">
+						<span><?php echo esc_html( Academy\tr( 'Profile & biography', 'السيرة والتعريف' ) ); ?></span>
+					</p>
+					<h2 id="tp-teacher-bio-heading"><?php echo esc_html( sprintf( Academy\tr( 'About %s', 'نبذة عن %s' ), $item['title'] ) ); ?></h2>
+					<?php if ( $item['body'] ) : ?>
+						<div class="tp-prose"><?php echo wp_kses_post( wpautop( $item['body'] ) ); ?></div>
+					<?php else : ?>
+						<p class="tp-prose"><?php echo esc_html( Academy\tr( 'Ask admissions about availability for one-to-one lessons.', 'تواصل مع القبول لمعرفة المواعيد المتاحة للدروس الفردية.' ) ); ?></p>
+					<?php endif; ?>
+				</section>
+				<?php if ( $item['intro'] ) : ?>
+					<section class="tp-program-panel" aria-labelledby="tp-teacher-media-heading">
+						<p class="section-eyebrow">
+							<img width="16" height="16" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>">
+							<span><?php echo esc_html( Academy\tr( 'Voice & lesson preview', 'مقطع تعريفي' ) ); ?></span>
+						</p>
+						<h2 id="tp-teacher-media-heading"><?php echo esc_html( Academy\tr( 'Meet your teacher', 'تعرّف إلى معلمك' ) ); ?></h2>
+						<?php $media(); ?>
+					</section>
+				<?php endif; ?>
+			</div>
+
+			<aside class="tp-program-detail__aside" aria-labelledby="tp-teacher-summary-heading">
+				<div class="tp-program-summary">
+					<div class="tp-program-summary__top">
+						<?php if ( ! empty( $item['demo'] ) ) : ?>
+							<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
+						<?php endif; ?>
+						<p class="section-eyebrow" id="tp-teacher-summary-heading"><?php echo esc_html( Academy\tr( 'Profile & placement', 'البيانات وحجز الجلسة' ) ); ?></p>
+					</div>
+					<dl class="tp-program-specs">
+						<?php foreach ( $specs as [ $dt, $dd ] ) : ?>
+							<div class="tp-program-spec">
+								<dt><?php echo esc_html( $dt ); ?></dt>
+								<dd><?php echo esc_html( $dd ); ?></dd>
+							</div>
+						<?php endforeach; ?>
+					</dl>
+					<div class="tp-actions tp-teacher-summary__actions">
+						<a class="btn btn--gold" href="<?php echo esc_url( $item['trial'] ); ?>" aria-label="<?php echo esc_attr( copy_text( 'brand_nav_button' ) . ' · ' . $item['title'] ); ?>"><?php echo esc_html( copy_text( 'brand_nav_button' ) ); ?></a>
+						<a class="tp-more" href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( copy_text( 'placement_whatsapp' ) ); ?></a>
+						<a class="tp-more" href="<?php echo esc_url( page_destination( 'refund-reschedule', 'pricing' ) ); ?>"><?php echo esc_html( copy_text( 'pricing_guarantee_link' ) ); ?></a>
+					</div>
+				</div>
+			</aside>
 		</div>
 	</article>
 	<?php
