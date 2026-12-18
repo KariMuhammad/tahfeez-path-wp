@@ -70,10 +70,44 @@ export class SiteUI {
     const nav = document.querySelector('.nav');
     const inner = document.querySelector('.nav-inner');
     const menu = document.getElementById('site-menu');
+    const menuButton = document.querySelector('.menu-button');
     if (!nav || !inner || !menu) return;
 
+    const disclosures = Array.from(menu.querySelectorAll('.nav-disclosure'));
+    const closeDisclosures = (except = null) => {
+      disclosures.forEach((details) => {
+        if (details !== except && details.open) {
+          details.open = false;
+        }
+      });
+    };
+
+    const alignSubmenu = (details) => {
+      const submenu = details.querySelector('.nav-submenu');
+      if (!submenu) return;
+      submenu.classList.remove('is-align-end');
+      if (!details.open || !nav.classList.contains('is-wide')) return;
+      const rect = submenu.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      if (rect.right > viewportWidth - 8 || rect.left < 8) {
+        submenu.classList.add('is-align-end');
+      }
+    };
+
+    const isPopoverOpen = () => {
+      try {
+        return menu.matches(':popover-open') || menu.classList.contains(':popover-open');
+      } catch {
+        return menu.classList.contains(':popover-open');
+      }
+    };
+    const syncMenuState = () => {
+      if (!menuButton) return;
+      const isWide = nav.classList.contains('is-wide');
+      menuButton.setAttribute('aria-expanded', String(!isWide && isPopoverOpen()));
+    };
+
     let lastCollapsedWidth = 0;
-    document.fonts.ready.then(() => { lastCollapsedWidth = 0; measure(); });
 
     const measure = () => {
       const wasWide = nav.classList.contains('is-wide');
@@ -82,22 +116,29 @@ export class SiteUI {
         return;
       }
 
-      const wasOpen = !wasWide && menu.matches(':popover-open');
+      const wasOpen = !wasWide && isPopoverOpen();
       nav.classList.add('is-measuring', 'is-wide');
       const fits = inner.scrollWidth <= inner.clientWidth + 1;
       if (fits) {
+        if (wasOpen && typeof menu.hidePopover === 'function') {
+          menu.hidePopover();
+        }
         menu.removeAttribute('popover');
         lastCollapsedWidth = 0;
       } else {
+        closeDisclosures();
         nav.classList.remove('is-wide');
         menu.setAttribute('popover', 'auto');
         lastCollapsedWidth = currentWidth;
-        if (wasOpen && typeof menu.showPopover === 'function') {
+        if (wasOpen && !isPopoverOpen() && typeof menu.showPopover === 'function') {
           menu.showPopover();
         }
       }
+      syncMenuState();
       requestAnimationFrame(() => nav.classList.remove('is-measuring'));
     };
+
+    document.fonts.ready.then(() => { lastCollapsedWidth = 0; measure(); });
 
     if ('ResizeObserver' in window) {
       this.navObserver = new ResizeObserver(measure);
@@ -106,11 +147,82 @@ export class SiteUI {
     }
     measure();
 
+    menu.addEventListener(
+      'toggle',
+      (event) => {
+        if (event.target !== menu) return;
+        const isOpen = event.newState ? event.newState === 'open' : isPopoverOpen();
+        if (menuButton) {
+          menuButton.setAttribute('aria-expanded', String(!nav.classList.contains('is-wide') && isOpen));
+        }
+        if (!isOpen) {
+          closeDisclosures();
+        }
+      },
+      { signal }
+    );
+
+    disclosures.forEach((details) => {
+      details.addEventListener(
+        'toggle',
+        () => {
+          if (details.open) {
+            closeDisclosures(details);
+            alignSubmenu(details);
+          } else {
+            details.querySelector('.nav-submenu')?.classList.remove('is-align-end');
+          }
+        },
+        { signal }
+      );
+
+      details.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Escape' && details.open && nav.classList.contains('is-wide')) {
+            event.preventDefault();
+            event.stopPropagation();
+            details.open = false;
+            details.querySelector('summary')?.focus();
+          }
+        },
+        { signal }
+      );
+    });
+
+    document.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (!nav.classList.contains('is-wide')) return;
+        const target = /** @type {Node | null} */ (event.target);
+        if (target && !menu.contains(target)) {
+          closeDisclosures();
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'focusin',
+      (event) => {
+        if (!nav.classList.contains('is-wide')) return;
+        const target = /** @type {Node | null} */ (event.target);
+        if (!target) return;
+        disclosures.forEach((details) => {
+          if (details.open && !details.contains(target)) {
+            details.open = false;
+          }
+        });
+      },
+      { signal }
+    );
+
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener(
         'click',
         () => {
-          if (!nav.classList.contains('is-wide') && menu.matches(':popover-open') && typeof menu.hidePopover === 'function') {
+          closeDisclosures();
+          if (!nav.classList.contains('is-wide') && isPopoverOpen() && typeof menu.hidePopover === 'function') {
             menu.hidePopover();
           }
         },
@@ -144,8 +256,16 @@ export class SiteUI {
     const utility = document.querySelector('.utility-bar');
     const journey = document.querySelector('.journey');
     const stats = document.querySelector('#impact');
+    if (!nav) return;
     if (!journey) {
       nav.classList.add('is-scrolled');
+      const paintInner = () => {
+        if (utility) {
+          utility.hidden = window.scrollY > 48;
+        }
+      };
+      window.addEventListener('scroll', paintInner, { passive: true, signal });
+      paintInner();
       return;
     }
     let frame;
@@ -158,7 +278,9 @@ export class SiteUI {
       const dark = path.bottom <= offset || Boolean(band && band.top <= offset && band.bottom > offset);
       nav.classList.toggle('is-scrolled', dark);
       nav.classList.toggle('is-cream-scrolled', !dark && !atTop);
-      utility.hidden = !atTop;
+      if (utility) {
+        utility.hidden = !atTop;
+      }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
     window.addEventListener('scroll', schedule, { passive: true, signal });

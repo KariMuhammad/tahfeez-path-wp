@@ -1,6 +1,6 @@
 <header class="nav">
   <div class="container nav-inner">
-    <a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'top' ) ); ?>" class="brand" aria-label="<?php echo esc_attr( \TahfeezPath\Theme\copy_text( 'brand_name' ) . ' — ' . \TahfeezPath\Theme\copy_text( 'brand_tagline' ) ); ?>">
+    <a href="<?php echo esc_url( \TahfeezPath\Theme\homepage() ? '#top' : \TahfeezPath\Theme\home_link() ); ?>" class="brand" aria-label="<?php echo esc_attr( \TahfeezPath\Theme\copy_text( 'brand_name' ) . ' — ' . \TahfeezPath\Theme\copy_text( 'brand_tagline' ) ); ?>">
       <?php if ( has_custom_logo() ) : ?>
       <?php echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'thumbnail', false, array( 'class' => 'brand__emblem' ) ); ?>
       <?php else : ?>
@@ -30,6 +30,7 @@
         popovertarget="site-menu"
         popovertargetaction="toggle"
         aria-controls="site-menu"
+        aria-expanded="false"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
@@ -37,29 +38,120 @@
         <span><?php esc_html_e( 'Menu', 'tahfeez-path' ); ?></span>
       </button>
 
-      <ul id="site-menu" class="site-menu" popover="auto">
-<?php if ( has_nav_menu( \TahfeezPath\Theme\location( 'primary' ) ) ) : ?>
+      <div id="site-menu" class="site-menu" popover="auto">
+        <div class="site-menu__header">
+          <span class="site-menu__title"><?php echo esc_html( \TahfeezPath\Theme\copy_text( 'brand_name' ) ); ?></span>
+          <button
+            type="button"
+            class="site-menu__close"
+            popovertarget="site-menu"
+            popovertargetaction="hide"
+            aria-label="<?php echo esc_attr( \TahfeezPath\Theme\text( 'Close navigation menu', 'إغلاق قائمة التنقل' ) ); ?>"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="site-menu__list">
+<?php if ( \TahfeezPath\Theme\has_custom_primary_menu() ) : ?>
 	<?php \TahfeezPath\Theme\menu( 'primary' ); ?>
 <?php else : ?>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'quick-access' ) ); ?>" data-i18n="nav.path"><?php esc_html_e( 'Path', 'tahfeez-path' ); ?></a></li>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'learn' ) ); ?>" data-i18n="nav.learn"><?php esc_html_e( 'Learn', 'tahfeez-path' ); ?></a></li>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'memorize' ) ); ?>" data-i18n="nav.memorize"><?php esc_html_e( 'Memorize', 'tahfeez-path' ); ?></a></li>
-<?php if ( get_theme_mod( 'tp_show_grow', true ) ) : ?>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'grow' ) ); ?>" data-i18n="nav.grow"><?php esc_html_e( 'Grow', 'tahfeez-path' ); ?></a></li>
+          <li>
+            <a class="nav-link" href="<?php echo esc_url( \TahfeezPath\Theme\home_link() ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'home' ) ? ' aria-current="page"' : ''; ?>>
+              <?php echo esc_html( \TahfeezPath\Theme\text( 'Home', 'الرئيسية' ) ); ?>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'about', 'learn' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'about' ) ? ' aria-current="page"' : ''; ?>>
+              <?php echo esc_html( \TahfeezPath\Theme\text( 'About', 'عن الأكاديمية' ) ); ?>
+            </a>
+          </li>
+          <?php
+          $programs         = \TahfeezPath\Theme\program_links();
+          $programs_current = \TahfeezPath\Theme\is_current_role( 'programs' ) || is_singular( 'tp_program' );
+          ?>
+          <li class="nav-item nav-item--has-children">
+            <details class="nav-disclosure<?php echo $programs_current ? ' is-current' : ''; ?>" name="tp-nav-menu">
+              <summary class="nav-disclosure__trigger">
+                <span><?php echo esc_html( \TahfeezPath\Theme\text( 'Programs', 'البرامج' ) ); ?></span>
+                <svg class="nav-disclosure__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <ul class="nav-submenu">
+                <li class="nav-submenu__overview">
+                  <a class="nav-submenu__link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'programs', 'quick-access' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'programs' ) ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'All Programs', 'جميع البرامج' ) ); ?>
+                  </a>
+                </li>
+                <?php foreach ( $programs as $program ) : ?>
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( $program['url'] ); ?>"<?php echo $program['current'] ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( $program['title'] ); ?>
+                  </a>
+                </li>
+                <?php endforeach; ?>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <a class="nav-link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'teachers', 'learn' ) ); ?>"<?php echo ( \TahfeezPath\Theme\is_current_role( 'teachers' ) || is_singular( 'tp_teacher' ) ) ? ' aria-current="page"' : ''; ?>>
+              <?php echo esc_html( \TahfeezPath\Theme\text( 'Teachers', 'المعلمون' ) ); ?>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'pricing', 'quick-access' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'pricing' ) ? ' aria-current="page"' : ''; ?>>
+              <?php echo esc_html( \TahfeezPath\Theme\text( 'Pricing', 'الأسعار' ) ); ?>
+            </a>
+          </li>
+          <?php
+          $resources_current = \TahfeezPath\Theme\is_current_role( 'library' ) || \TahfeezPath\Theme\is_current_role( 'mushaf' ) || \TahfeezPath\Theme\is_current_role( 'faq' );
+          $mushaf_anchor     = get_theme_mod( 'tp_show_grow', true ) ? 'grow' : 'quick-access';
+          ?>
+          <li class="nav-item nav-item--has-children">
+            <details class="nav-disclosure<?php echo $resources_current ? ' is-current' : ''; ?>" name="tp-nav-menu">
+              <summary class="nav-disclosure__trigger">
+                <span><?php echo esc_html( \TahfeezPath\Theme\text( 'Resources', 'المصادر' ) ); ?></span>
+                <svg class="nav-disclosure__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <ul class="nav-submenu">
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'library', 'quick-access' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'library' ) ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'Educational Library', 'المكتبة التعليمية' ) ); ?>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'mushaf', $mushaf_anchor ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'mushaf' ) ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'Digital Mushaf', 'المصحف الرقمي' ) ); ?>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-submenu__link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'faq', 'memorize' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'faq' ) ? ' aria-current="page"' : ''; ?>>
+                    <?php echo esc_html( \TahfeezPath\Theme\text( 'FAQ', 'الأسئلة الشائعة' ) ); ?>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <a class="nav-link" href="<?php echo esc_url( \TahfeezPath\Theme\page_destination( 'contact', 'footer-contact' ) ); ?>"<?php echo \TahfeezPath\Theme\is_current_role( 'contact' ) ? ' aria-current="page"' : ''; ?>>
+              <?php echo esc_html( \TahfeezPath\Theme\text( 'Contact', 'تواصل معنا' ) ); ?>
+            </a>
+          </li>
 <?php endif; ?>
-<?php if ( get_theme_mod( 'tp_show_milestones', true ) ) : ?>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'impact' ) ); ?>" data-i18n="nav.impact"><?php esc_html_e( 'Impact', 'tahfeez-path' ); ?></a></li>
-<?php endif; ?>
-<?php if ( get_theme_mod( 'tp_show_testimonials', true ) ) : ?>
-        <li><a href="<?php echo esc_url( \TahfeezPath\Theme\anchor( 'stories' ) ); ?>" data-i18n="nav.stories"><?php esc_html_e( 'Stories', 'tahfeez-path' ); ?></a></li>
-<?php endif; ?>
-      <?php endif; ?>
-</ul>
+        </ul>
+
+        <p class="site-menu__footer"><?php echo esc_html( \TahfeezPath\Theme\copy_text( 'brand_timezone' ) ); ?></p>
+      </div>
     </nav>
 
     <div class="nav-actions">
       <a href="<?php echo esc_url( \TahfeezPath\Theme\language_link() ); ?>" id="lang-toggle" class="lang-toggle" aria-label="<?php esc_attr_e( 'Switch to Arabic (RTL)', 'tahfeez-path' ); ?>"><?php esc_html_e( 'AR', 'tahfeez-path' ); ?></a>
-      <a href="<?php echo esc_url( \TahfeezPath\Theme\booking_url() ); ?>" class="btn btn--gold btn--sm" data-open-trial data-i18n="nav.cta">
+      <a href="<?php echo esc_url( \TahfeezPath\Theme\booking_url() ); ?>" class="btn btn--gold btn--sm nav-cta" data-open-trial data-i18n="nav.cta">
         <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'brand_nav_button' ) ); ?>
       </a>
     </div>
