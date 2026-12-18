@@ -13,6 +13,13 @@ add_action(
 			wp_enqueue_style( "tp-$file", get_theme_file_uri( $path ), $prev, filemtime( get_theme_file_path( $path ) ) );
 			$prev = array( "tp-$file" );
 		}
+		if ( \TahfeezPath\Theme\homepage() ) {
+			$home_css = 'css/home.css';
+			if ( is_file( get_theme_file_path( $home_css ) ) ) {
+				wp_enqueue_style( 'tp-home', get_theme_file_uri( $home_css ), $prev, filemtime( get_theme_file_path( $home_css ) ) );
+				$prev = array( 'tp-home' );
+			}
+		}
 		if ( $campaign || ( is_singular() && preg_match( '/<!-- wp:(tp\/|block |group)/', get_post_field( 'post_content', get_queried_object_id() ) ) ) ) {
 			section_styles();
 		}

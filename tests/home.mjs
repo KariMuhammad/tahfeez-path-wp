@@ -35,14 +35,29 @@ async function capture(page, name) {
   await page.evaluate(() => document.fonts.ready);
   return page.screenshot({ path: folder + '/' + name + '.png', animations: 'disabled' });
 }
-function difference(a, b, skipTop = 0) {
+function difference(a, b, skipTop = 0, excludeBox = null) {
   const leftPng = PNG.sync.read(a), rightPng = PNG.sync.read(b);
   const left = leftPng.data, right = rightPng.data;
-  const start = Math.min(left.length, Math.max(0, skipTop) * leftPng.width * 4);
+  const width = leftPng.width;
+  const height = leftPng.height;
+  const startY = Math.max(0, skipTop);
+  const ex = excludeBox ? {
+    left: Math.max(0, Math.floor(excludeBox.x)),
+    top: Math.max(0, Math.floor(excludeBox.y)),
+    right: Math.min(width, Math.ceil(excludeBox.x + excludeBox.width)),
+    bottom: Math.min(height, Math.ceil(excludeBox.y + excludeBox.height)),
+  } : null;
   let n = 0;
-  for (let i = start; i < left.length; i += 4) if (Math.abs(left[i]-right[i])+Math.abs(left[i+1]-right[i+1])+Math.abs(left[i+2]-right[i+2]) > 45) n++;
-  const compared = left.length - start;
-  return compared > 0 ? (400*n/compared).toFixed(2) : '0.00';
+  let pixels = 0;
+  for (let y = startY; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (ex && x >= ex.left && x < ex.right && y >= ex.top && y < ex.bottom) continue;
+      const i = (y * width + x) * 4;
+      pixels++;
+      if (Math.abs(left[i] - right[i]) + Math.abs(left[i + 1] - right[i + 1]) + Math.abs(left[i + 2] - right[i + 2]) > 45) n++;
+    }
+  }
+  return pixels > 0 ? (100 * n / pixels).toFixed(2) : '0.00';
 }
 async function headerGeometry(page, label) {
   const info = await page.evaluate(() => {
@@ -65,9 +80,78 @@ async function headerGeometry(page, label) {
   check(info.height > 0 && info.height <= 130, label + ' header height ' + info.height);
   check(info.utilityNavGap >= -1 && info.heroGap >= 0 && !info.navOverlap, label + ' header overlap ' + JSON.stringify(info));
 }
+async function heroLayout(page, width, rtl, label) {
+  const info = await page.evaluate(() => {
+    const shell = document.querySelector('.nav-shell').getBoundingClientRect();
+    const main = document.querySelector('.hero__main').getBoundingClientRect();
+    const cta = document.querySelector('.hero__cta').getBoundingClientRect();
+    const panelEl = document.querySelector('.hero__panel');
+    const panel = panelEl ? panelEl.getBoundingClientRect() : null;
+    const hint = document.querySelector('.hero__scroll-hint').getBoundingClientRect();
+    const panelForms = panelEl ? panelEl.querySelectorAll('form').length : 0;
+    const panelCta = panelEl ? panelEl.querySelector('[data-open-trial]')?.getAttribute('href') || '' : '';
+    return { shell, main, cta, panel, hint, panelForms, panelCta };
+  });
+  check(info.cta.bottom <= info.hint.top, label + ' scroll hint overlaps CTA');
+  check(Boolean(info.panel && info.panel.width > 180 && info.panel.height > 120), label + ' missing hero panel');
+  check(info.panelForms === 0, label + ' duplicate form in hero panel');
+  check(Boolean(info.panelCta), label + ' missing hero panel booking link');
+  if (!info.panel) return;
+  check(info.panel.left >= -1 && info.panel.right <= width + 1, label + ' hero panel overflow');
+  check(info.panel.top >= info.shell.bottom - 1, label + ' hero panel overlaps header');
+  if (width >= 1024) {
+    const sideOk = rtl
+      ? info.panel.right <= info.main.left + 1
+      : info.panel.left >= info.main.right - 1;
+    check(sideOk, label + ' desktop hero panel not side-by-side: ' + JSON.stringify({ main: info.main, panel: info.panel }));
+    const hintDisjoint = info.panel.bottom <= info.hint.top + 1 || info.panel.left >= info.hint.right - 1 || info.panel.right <= info.hint.left + 1;
+    check(hintDisjoint, label + ' desktop hero panel overlaps scroll hint');
+  } else {
+    check(info.panel.top >= info.main.bottom - 1, label + ' mobile hero panel does not stack cleanly');
+    check(info.panel.bottom <= info.hint.top + 1, label + ' mobile hero panel overlaps scroll hint');
+  }
+}
+async function sectionCadence(page, label) {
+  const info = await page.evaluate(() => {
+    const sections = [];
+    const main = document.getElementById('main-content');
+    if (!main) return { keys: [], rects: [], overflow: [], hasAbout: false, placementForms: 0 };
+    for (const child of main.children) {
+      if (child.classList.contains('journey')) {
+        for (const inner of child.children) {
+          if (inner.classList.contains('journey-spine')) continue;
+          sections.push(inner);
+        }
+      } else if (!child.classList.contains('tp-editor-content')) {
+        sections.push(child);
+      }
+    }
+    const keys = sections.map(el => el.id || (el.classList.contains('hero') ? 'hero' : (el.classList.contains('final-cta') ? 'final-cta' : el.className)));
+    const rects = sections.map(el => {
+      const r = el.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+    });
+    const overflow = sections.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.id || el.className);
+    const hasAbout = Boolean(document.querySelector('#learn .tp-about-link')?.getAttribute('href'));
+    const placementForms = document.querySelectorAll('#placement form').length;
+    return { keys, rects, overflow, hasAbout, placementForms };
+  });
+  const hasArticles = info.keys.includes('articles');
+  const expected = ['hero', 'quick-access', 'learn', 'programs', 'memorize', 'onboarding', 'teachers', 'grow', 'impact', 'stories', ...(hasArticles ? ['articles'] : []), 'pricing', 'placement', 'faq', 'final-cta'];
+  assert.deepEqual(info.keys, expected, label + ' section cadence mismatch');
+  check(info.hasAbout, label + ' Learn missing About link');
+  check(info.placementForms === 0, label + ' duplicate form in placement section');
+  check(info.overflow.length === 0, label + ' section overflow ' + JSON.stringify(info.overflow));
+  for (let i = 0; i < info.rects.length; i++) {
+    check(info.rects[i].height > 0 && info.rects[i].width > 0, label + ' invisible section ' + info.keys[i]);
+    if (i > 0) {
+      check(info.rects[i].top > info.rects[i - 1].top, label + ' non-monotonic section order at ' + info.keys[i]);
+    }
+  }
+}
 async function dimensions(page, label) {
   const result = await page.evaluate(() => {
-    const bad = [...document.querySelectorAll('.nav-inner > *, .quick-card, .memorize-card, .widget-card, .stats-grid > *, .marquee-group:first-child .testimonial-card')].filter(el => {
+    const bad = [...document.querySelectorAll('.nav-inner > *, .hero__main, .hero__panel, .quick-card, .tp-home-card, .tp-home-step, .tp-home-benefit, .memorize-card, .widget-card, .stats-grid > *, .marquee-group:first-child .testimonial-card, .tp-home-plan, .tp-home-guarantee, .tp-home-placement__card, .tp-home-faq')].filter(el => {
       const b = el.getBoundingClientRect();
       return b.width && (b.left < -1 || b.right > innerWidth+1);
     });
@@ -83,11 +167,16 @@ try {
     await p.goto(base);
     await p.waitForSelector('html.tp-enhanced');
     const img = await capture(p, 'wp-'+w);
-    const delta = difference(ref, img, 130);
-    console.log(w, 'hero difference %', delta);
-    if (w >= 768) check(Number(delta)<1, 'Unexpected hero difference at '+w);
+    if (w >= 1024) {
+      const box = await p.locator('.hero__panel').boundingBox();
+      const mask = box ? { x: box.x - 12, y: box.y - 12, width: box.width + 24, height: box.height + 24 } : null;
+      const delta = difference(ref, img, 130, mask);
+      console.log(w, 'hero difference % (excluding placement panel)', delta);
+      check(Number(delta)<1, 'Unexpected hero difference at '+w);
+    }
     await headerGeometry(p, 'en '+w);
-    check(await p.evaluate(()=>document.querySelector('.hero__cta').getBoundingClientRect().bottom <= document.querySelector('.hero__scroll-hint').getBoundingClientRect().top), 'Scroll hint overlaps at '+w);
+    await heroLayout(p, w, false, 'en '+w);
+    await sectionCadence(p, 'en '+w);
     await dimensions(p, 'en '+w);
     for (const [selector, count] of [['.quick-card',8],['.memorize-card',4],['.widget-card',4],['.stat-value',4],['#journey-svg',1],['#traveler',1]]) assert.equal(await p.locator(selector).count(), count);
     if (w===390) {
@@ -107,6 +196,12 @@ try {
       await p.locator('.menu-button[aria-expanded="false"]').waitFor();
       assert.equal(await p.getAttribute('.menu-button', 'aria-expanded'), 'false');
       await p.click('[data-track="Tajweed"]');
+      assert.equal(await p.textContent('#hero-selected-track'), 'Tajweed');
+      await p.click('.hero__panel [data-open-trial]');
+      await p.waitForSelector('#trial-dialog[open]');
+      assert.equal(await p.inputValue('#trial-track'), 'Tajweed');
+      await p.keyboard.press('Escape');
+      check(await p.locator('.hero__panel [data-open-trial]').evaluate(e => e === document.activeElement), 'hero panel dialog focus');
       await p.click('.nav-actions [data-open-trial]');
       assert.equal(await p.inputValue('#trial-track'),'Tajweed');
       await p.selectOption('#trial-teacher','female');
@@ -158,12 +253,21 @@ try {
     assert.match(await p.textContent('h1'),/القرآن/);
     await capture(p,'ar-'+w);
     await headerGeometry(p, 'ar ' + w);
+    await heroLayout(p, w, true, 'ar ' + w);
+    await sectionCadence(p, 'ar ' + w);
     await dimensions(p, 'ar '+w);
     await p.close();
   }
   const fallback = await pageFor(1366,768,'no-preference',false);
   await fallback.goto(base);
   check(!(await fallback.isVisible('#preloader')) && await fallback.isVisible('h1'),'no JS fallback');
+  check(await fallback.isVisible('.hero__panel'), 'no JS hero panel visible');
+  const panelHref = await fallback.locator('.hero__panel [data-open-trial]').getAttribute('href');
+  if (await fallback.locator('form[data-tp-trial-form]').count()) {
+    assert.equal(panelHref, new URL('/en/book-free-trial/', fallback.url()).href);
+  } else {
+    assert.match(panelHref, /^https:\/\/wa\.me\//);
+  }
   await fallback.close();
   const motion = await pageFor(1440,900,'no-preference');
   await motion.goto(base);
@@ -178,7 +282,7 @@ try {
   await motion.evaluate(()=>window.scrollTo(0,0));
   await motion.waitForTimeout(1500);
   await capture(motion,'cinematic');
-  for (const [id,cls] of [['learn','is-cream-scrolled'],['impact','is-scrolled'],['stories','is-cream-scrolled']]) {
+  for (const [id,cls] of [['learn','is-cream-scrolled'],['impact','is-scrolled'],['stories','is-cream-scrolled'],['pricing','is-cream-scrolled'],['placement','is-scrolled'],['faq','is-cream-scrolled']]) {
     await motion.evaluate(id=>document.getElementById(id).scrollIntoView(),id);
     await motion.waitForTimeout(1250);
     check(await motion.isVisible('.nav.'+cls),id+' nav theme');

@@ -107,7 +107,7 @@ add_action( 'customize_register', static function ( $manager ) {
 		$manager->add_setting( $id, array( 'sanitize_callback' => 'sanitize_hex_color', 'default' => $hex ) );
 		$manager->add_control( new \WP_Customize_Color_Control( $manager, $id, array( 'section' => 'tp_style', 'label' => ucfirst( str_replace( '-', ' ', $key ) ) ) ) );
 	}
-	foreach ( array( 'milestones', 'testimonials', 'grow', 'final-cta' ) as $key ) {
+	foreach ( array( 'programs', 'onboarding', 'teachers', 'grow', 'milestones', 'testimonials', 'articles', 'pricing', 'placement', 'faq', 'final-cta' ) as $key ) {
 		$id = 'tp_show_' . $key;
 		$manager->add_setting( $id, array( 'default' => true, 'sanitize_callback' => 'wp_validate_boolean' ) );
 		$manager->add_control( $id, array( 'section' => 'tp_style', 'label' => 'Show ' . str_replace( '-', ' ', $key ), 'type' => 'checkbox' ) );

@@ -234,6 +234,7 @@ export class SiteUI {
   initChips(signal) {
     const chips = document.querySelectorAll('.hero__chips .chip');
     const select = /** @type {HTMLSelectElement | null} */ (document.getElementById('trial-track'));
+    const selectedReadout = document.getElementById('hero-selected-track');
     chips.forEach((btn) => {
       btn.addEventListener(
         'click',
@@ -241,6 +242,9 @@ export class SiteUI {
           chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
           btn.setAttribute('aria-pressed', 'true');
           this.selectedTrack = btn.getAttribute('data-track') || 'Beginner';
+          if (selectedReadout) {
+            selectedReadout.textContent = btn.textContent.trim();
+          }
           if (select) {
             select.value = this.selectedTrack;
             select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -255,7 +259,8 @@ export class SiteUI {
     const nav = document.querySelector('.nav');
     const utility = document.querySelector('.utility-bar');
     const journey = document.querySelector('.journey');
-    const stats = document.querySelector('#impact');
+    const darkBands = Array.from(document.querySelectorAll('#impact, [data-nav-surface="dark"]'));
+    const creamBands = Array.from(document.querySelectorAll('[data-nav-surface="cream"]'));
     if (!nav) return;
     if (!journey) {
       nav.classList.add('is-scrolled');
@@ -273,9 +278,12 @@ export class SiteUI {
       frame = null;
       const offset = nav.parentElement.getBoundingClientRect().top + 90;
       const path = journey.getBoundingClientRect();
-      const band = stats?.getBoundingClientRect();
       const atTop = path.top > offset;
-      const dark = path.bottom <= offset || Boolean(band && band.top <= offset && band.bottom > offset);
+      const isInBand = (el) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top <= offset && r.bottom > offset;
+      };
+      const dark = !atTop && (darkBands.some(isInBand) || (path.bottom <= offset && !creamBands.some(isInBand)));
       nav.classList.toggle('is-scrolled', dark);
       nav.classList.toggle('is-cream-scrolled', !dark && !atTop);
       if (utility) {

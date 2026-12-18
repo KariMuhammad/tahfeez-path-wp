@@ -70,10 +70,18 @@
         </li>
       </ul>
 
-      <?php $tp_button_link = get_theme_mod( 'tp_button_url_learn_' . ( \TahfeezPath\Theme\arabic() ? 'ar' : 'en' ) ); ?>
-      <a href="<?php echo esc_url( $tp_button_link ?: \TahfeezPath\Theme\booking_url() ); ?>" class="btn btn--emerald magnetic"<?php if ( ! $tp_button_link ) : ?> data-open-trial<?php endif; ?>>
-        <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'learn_button' ) ); ?>
-      </a>
+      <?php
+      $tp_button_link = get_theme_mod( 'tp_button_url_learn_' . ( \TahfeezPath\Theme\arabic() ? 'ar' : 'en' ) );
+      $tp_about_url   = \TahfeezPath\Theme\page_destination( 'about', 'learn' );
+      ?>
+      <div class="learn-actions">
+        <a href="<?php echo esc_url( $tp_button_link ?: \TahfeezPath\Theme\booking_url() ); ?>" class="btn btn--emerald magnetic"<?php if ( ! $tp_button_link ) : ?> data-open-trial<?php endif; ?>>
+          <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'learn_button' ) ); ?>
+        </a>
+        <a href="<?php echo esc_url( $tp_about_url ); ?>" class="tp-about-link">
+          <?php echo esc_html( \TahfeezPath\Theme\copy_text( 'learn_about_link' ) ); ?>
+        </a>
+      </div>
     </div>
   </div>
 </section>

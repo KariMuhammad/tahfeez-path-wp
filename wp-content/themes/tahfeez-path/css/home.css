@@ -1,0 +1,672 @@
+@layer reset, tokens, base, layout, components, motion, wordpress;
+
+@layer wordpress {
+  /* -----------------------------------------------------------------------
+   * 1. Hero Side Placement Panel + Responsive Stacking
+   * --------------------------------------------------------------------- */
+  .hero__content {
+    max-inline-size: 100%;
+    inline-size: 100%;
+    margin-inline-end: 0;
+    justify-items: start;
+    gap: clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .hero__main {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1rem, 2.2vh, 1.65rem);
+    max-inline-size: 46rem;
+    min-inline-size: 0;
+  }
+
+  .hero__panel {
+    display: grid;
+    gap: 0.72rem;
+    inline-size: min(100%, 30rem);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: clamp(1.05rem, 2vw, 1.45rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(232, 204, 132, 0.42);
+    background: linear-gradient(165deg, rgba(7, 22, 17, 0.84) 0%, rgba(4, 16, 12, 0.92) 100%);
+    color: var(--ink-light);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    box-shadow: 0 22px 48px -18px rgba(4, 16, 12, 0.78);
+  }
+
+  .hero-panel__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-300);
+  }
+
+  .hero-panel__eyebrow img {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .hero-panel__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+    line-height: 1.25;
+    color: var(--cream);
+  }
+
+  .hero-panel__points {
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--text-xs);
+    line-height: 1.48;
+    color: rgba(246, 240, 222, 0.88);
+  }
+
+  .hero-panel__points li {
+    position: relative;
+    padding-inline-start: 0.95rem;
+  }
+
+  .hero-panel__points li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.45em;
+    inline-size: 0.36rem;
+    block-size: 0.36rem;
+    border-radius: 50%;
+    background-color: var(--gold-500);
+  }
+
+  .hero-panel__selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.5rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(232, 204, 132, 0.3);
+    background-color: rgba(201, 162, 74, 0.12);
+    font-size: var(--text-xs);
+  }
+
+  .hero-panel__selection-label {
+    color: rgba(246, 240, 222, 0.8);
+  }
+
+  .hero-panel__selection-value {
+    color: var(--gold-300);
+    font-weight: 700;
+  }
+
+  .hero-panel__btn {
+    inline-size: 100%;
+    text-align: center;
+  }
+
+  .hero-panel__note {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: rgba(246, 240, 222, 0.78);
+    text-align: center;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__content {
+      grid-template-columns: minmax(0, 46rem) clamp(15.5rem, 20vw, 21rem);
+      justify-content: space-between;
+      align-items: end;
+      gap: clamp(1rem, 2.2vw, 2.75rem);
+    }
+
+    .hero__panel {
+      inline-size: 100%;
+      justify-self: end;
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .hero {
+      padding-block-end: clamp(6rem, 11vh, 7rem);
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+   * 2. Learn About Action + Dark Bands Inside Journey
+   * --------------------------------------------------------------------- */
+  .learn-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.15rem;
+  }
+
+  .tp-about-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.85rem;
+    padding-block: 0.65rem;
+    padding-inline: 1.35rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid rgba(27, 94, 69, 0.36);
+    background-color: var(--cream-surface);
+    color: var(--ink-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tp-about-link:hover {
+    border-color: var(--emerald-500);
+    background-color: rgba(27, 94, 69, 0.08);
+    color: var(--emerald-900);
+  }
+
+  .stats-band,
+  .tp-home-band--dark {
+    z-index: var(--z-content);
+  }
+
+  .stats-band__ornament {
+    inset-inline-end: 0;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 3. Shared Homepage Grids, Cards & Section CTAs
+   * --------------------------------------------------------------------- */
+  .tp-home-grid {
+    display: grid;
+    gap: clamp(1rem, 2.2vi, 1.5rem);
+  }
+
+  .tp-home-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tp-home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: clamp(1.25rem, 2.4vi, 1.7rem);
+    border-radius: var(--radius-md);
+    background-color: var(--cream-surface);
+    border: 1px solid var(--border-cream);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tp-home-card:hover {
+    border-color: var(--gold-500);
+    box-shadow: 0 22px 46px -18px rgba(7, 22, 17, 0.2);
+  }
+
+  .tp-home-card__media {
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .tp-home-card__eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--emerald-500);
+    line-height: 1.45;
+  }
+
+  .tp-home-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.28;
+    color: var(--ink-dark);
+    overflow-wrap: anywhere;
+  }
+
+  .tp-home-card__title a {
+    text-decoration: none;
+  }
+
+  .tp-home-card__title a:hover {
+    color: var(--emerald-500);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .tp-home-card__excerpt {
+    font-size: var(--text-sm);
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .tp-home-card__actions {
+    margin-block-start: auto;
+    padding-block-start: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .tp-home-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--emerald-500);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+  }
+
+  .tp-home-link:hover {
+    color: var(--ink-dark);
+  }
+
+  .tp-home-link--light {
+    color: var(--gold-300);
+  }
+
+  .tp-home-link--light:hover {
+    color: var(--gold-glow);
+  }
+
+  .tp-home-section-cta {
+    display: flex;
+    justify-content: center;
+    margin-block-start: clamp(1.75rem, 3.5vi, 2.75rem);
+  }
+
+  .tp-home-empty {
+    max-inline-size: 38rem;
+    margin-inline: auto;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-cream);
+    background-color: var(--cream-surface);
+    text-align: center;
+    color: var(--ink-body);
+  }
+
+  /* -----------------------------------------------------------------------
+   * 4. Onboarding Steps & Benefits
+   * --------------------------------------------------------------------- */
+  .tp-home-step {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: clamp(1.35rem, 2.6vi, 1.85rem);
+    border-radius: var(--radius-md);
+    background-color: var(--cream-surface);
+    border: 1px solid var(--border-cream);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tp-home-step__num {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--emerald-900);
+    color: var(--gold-300);
+    border: 1.5px solid var(--gold-500);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .tp-home-step__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--ink-dark);
+  }
+
+  .tp-home-step__summary {
+    font-size: var(--text-sm);
+    color: var(--ink-body);
+    line-height: 1.62;
+  }
+
+  .tp-home-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.8vi, 1.15rem);
+    margin-block-start: clamp(1.25rem, 2.5vi, 1.85rem);
+  }
+
+  .tp-home-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-inline-size: 0;
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-surface);
+    border: 1px solid var(--border-gold);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-dark);
+  }
+
+  .tp-home-benefit svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    color: var(--emerald-500);
+    flex-shrink: 0;
+    margin-block-start: 0.18rem;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 5. Faculty Preview
+   * --------------------------------------------------------------------- */
+  .tp-home-teacher__head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .tp-home-teacher__avatar {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold-500);
+    flex-shrink: 0;
+  }
+
+  .tp-home-teacher__crest {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    font-size: 1.15rem;
+  }
+
+  .tp-home-teacher__identity {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+
+  .tp-home-teacher__cred {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--emerald-500);
+  }
+
+  .tp-home-teacher__intro {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 6. Pricing & Guarantee
+   * --------------------------------------------------------------------- */
+  .tp-home-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.15rem, 2.5vi, 1.85rem);
+    align-items: stretch;
+  }
+
+  .tp-home-plan,
+  .tp-home-guarantee {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tp-home-plan {
+    background-color: var(--cream-surface);
+    border: 1px solid var(--border-gold);
+  }
+
+  .tp-home-plan__price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--ink-dark);
+  }
+
+  .tp-home-durations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .tp-home-duration {
+    padding-block: 0.38rem;
+    padding-inline: 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--cream);
+    border: 1px solid var(--border-cream);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink-dark);
+  }
+
+  .tp-home-plan__note {
+    font-size: var(--text-sm);
+    color: var(--ink-body);
+    line-height: 1.65;
+  }
+
+  .tp-home-guarantee {
+    background: linear-gradient(160deg, var(--emerald-800) 0%, var(--emerald-950) 100%);
+    color: var(--cream);
+    border: 1px solid var(--border-gold);
+  }
+
+  .tp-home-guarantee__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--gold-300);
+  }
+
+  .tp-home-guarantee__copy {
+    font-size: var(--text-base);
+    color: rgba(246, 240, 222, 0.9);
+    line-height: 1.7;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 7. Placement Invitation (Dark Contrast Band)
+   * --------------------------------------------------------------------- */
+  .tp-home-band--dark {
+    position: relative;
+    overflow: clip;
+    background: radial-gradient(ellipse at 85% 20%, rgba(27, 94, 69, 0.28), transparent 60%), var(--emerald-900);
+    color: var(--ink-light);
+  }
+
+  .tp-home-placement__ornament {
+    position: absolute;
+    inset-block-end: -12%;
+    inset-inline-start: -6%;
+    inline-size: clamp(15rem, 28vw, 24rem);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .tp-home-placement__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4.5vi, 4rem);
+  }
+
+  .tp-home-placement__copy {
+    display: grid;
+    justify-items: start;
+    gap: 0.95rem;
+  }
+
+  .tp-home-placement__card {
+    display: grid;
+    gap: 1.25rem;
+    min-inline-size: 0;
+    padding: clamp(1.35rem, 3vw, 2.1rem);
+    border-radius: var(--radius-lg);
+    background: rgba(4, 16, 12, 0.62);
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 22px 48px -18px rgba(4, 16, 12, 0.68);
+  }
+
+  .tp-home-placement__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tp-home-placement__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: var(--text-sm);
+    color: var(--cream);
+  }
+
+  .tp-home-placement__list svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    color: var(--gold-300);
+    flex-shrink: 0;
+    margin-block-start: 0.2rem;
+  }
+
+  .tp-home-placement__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 8. FAQ Accordion
+   * --------------------------------------------------------------------- */
+  .tp-home-faqs {
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tp-home-faq {
+    border-radius: var(--radius-md);
+    background-color: var(--cream-surface);
+    border: 1px solid var(--border-cream);
+    padding-inline: clamp(1.1rem, 2.5vw, 1.5rem);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tp-home-faq[open] {
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tp-home-faq__summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--ink-dark);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .tp-home-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tp-home-faq__chevron {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    color: var(--emerald-500);
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+  }
+
+  .tp-home-faq[open] .tp-home-faq__chevron {
+    transform: rotate(180deg);
+  }
+
+  .tp-home-faq__body {
+    padding-block-end: 1.25rem;
+    color: var(--ink-body);
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .tp-home-faq__body > * + * {
+    margin-block-start: 0.75rem;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 9. RTL Typography & Responsive Breakpoints
+   * --------------------------------------------------------------------- */
+  :root[dir="rtl"] :is(.hero-panel__eyebrow, .tp-home-card__eyebrow) {
+    letter-spacing: normal;
+  }
+
+  @media (max-width: 64rem) {
+    .tp-home-grid--three,
+    .tp-home-benefits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tp-home-placement__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .tp-home-pricing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .tp-home-grid--three,
+    .tp-home-benefits {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-home-faq[open] .tp-home-faq__chevron {
+      transform: rotate(180deg);
+    }
+
+    .tp-home-card,
+    .tp-about-link,
+    .tp-home-faq,
+    .tp-home-faq__chevron {
+      transition: none;
+    }
+  }
+}
