@@ -1076,3 +1076,84 @@
     }
   }
 }
+
+@layer academy {
+  /* ---------------------------------------------------------------------
+   * Scoped Variant C Legal Pages (Privacy, Terms, Refund & Reschedule)
+   * ------------------------------------------------------------------- */
+  .tp-legal-band__inner {
+    display: grid;
+    gap: clamp(1.35rem, 3vw, 2.15rem);
+  }
+  .tp-legal-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+  }
+  .tp-legal-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding: .42rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--cream-surface);
+    border: 1px solid var(--border-gold);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink-dark);
+    overflow-wrap: anywhere;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .tp-legal-nav__link:hover {
+    border-color: var(--emerald-500);
+    background: var(--cream-muted);
+  }
+  .tp-legal-nav__link[aria-current="page"] {
+    background: var(--emerald-900);
+    border-color: var(--gold-500);
+    color: var(--gold-300);
+  }
+  .tp-legal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+    align-items: start;
+  }
+  .tp-legal-main,
+  .tp-legal-aside {
+    display: grid;
+    gap: clamp(1.25rem, 2.8vw, 1.85rem);
+    min-inline-size: 0;
+  }
+  .tp-legal-panel {
+    gap: .95rem;
+  }
+  .tp-legal-panel .tp-prose > p {
+    max-inline-size: 65ch;
+  }
+  .tp-legal-contact-card {
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-soft);
+  }
+  .tp-legal-contact-card__cta {
+    inline-size: 100%;
+  }
+  :root[dir="rtl"] .tp-legal-page .section-eyebrow {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  @media (min-width: 60rem) {
+    .tp-legal-grid:not(:has(.tp-section, .tp-study, .wp-block-group, .wp-block-columns)) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    }
+    .tp-legal-aside {
+      position: sticky;
+      inset-block-start: 7rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-legal-nav__link {
+      transition: none;
+    }
+  }
+}
