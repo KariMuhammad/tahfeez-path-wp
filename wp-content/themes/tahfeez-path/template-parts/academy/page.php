@@ -9,7 +9,7 @@ if ( post_password_required() || ! defined( 'TahfeezPath\\Core\\VERSION' ) ) {
 }
 
 get_header();
-$view = $args['view'];
+$view = apply_filters( 'tp_academy_view', $args['view'] ?? '' );
 if ( in_array( $view, array( 'programs', 'program' ), true ) ) {
 	get_template_part( 'template-parts/academy/programs', null, array( 'view' => $view ) );
 	get_footer();
@@ -22,6 +22,11 @@ if ( in_array( $view, array( 'teachers', 'teacher' ), true ) ) {
 }
 if ( 'pricing' === $view ) {
 	get_template_part( 'template-parts/academy/pricing', null, array( 'view' => $view ) );
+	get_footer();
+	return;
+}
+if ( in_array( $view, array( 'about', 'faq', 'reviews' ), true ) ) {
+	get_template_part( 'template-parts/academy/trust', null, array( 'view' => $view ) );
 	get_footer();
 	return;
 }

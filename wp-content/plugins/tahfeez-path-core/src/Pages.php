@@ -2,6 +2,8 @@
 namespace TahfeezPath\Core;
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/Reviews.php';
+
 function arabic() {
 	global $wp;
 	if ( isset( $wp->request ) && preg_match( '~^(en|ar)(/|$)~', $wp->request, $prefix ) ) {
@@ -116,6 +118,9 @@ add_action( 'template_redirect', static function () {
 }, 2 );
 
 function alternate( $ar ) {
+	if ( is_reviews_route() ) {
+		return reviews_url( $ar );
+	}
 	if ( is_singular( array( 'tp_program', 'tp_teacher' ) ) ) {
 		return local_url( get_queried_object(), $ar );
 	}

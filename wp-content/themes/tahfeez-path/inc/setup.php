@@ -410,11 +410,17 @@ function footer_buckets() {
 	$mushaf_anchor = get_theme_mod( 'tp_show_grow', true ) ? 'grow' : 'quick-access';
 	$library_url   = page_destination( 'library', 'quick-access' );
 	$mushaf_url    = page_destination( 'mushaf', $mushaf_anchor );
+	$reviews_url   = apply_filters( 'tp_reviews_url', '' );
+	if ( ! $reviews_url ) {
+		$reviews_anchor = get_theme_mod( 'tp_show_testimonials', true ) ? 'stories' : 'quick-access';
+		$reviews_url    = ( homepage() ? '' : home_link() ) . '#' . $reviews_anchor;
+	}
 	$faq_url       = page_destination( 'faq', 'memorize' );
 
 	$resources_items = array(
 		normalize_nav_url( $library_url ) => $link_li( $library_url, text( 'Educational Library', 'المكتبة التعليمية' ) ),
 		normalize_nav_url( $mushaf_url )  => $link_li( $mushaf_url, text( 'Digital Mushaf', 'المصحف الرقمي' ) ),
+		normalize_nav_url( $reviews_url ) => $link_li( $reviews_url, text( 'Reviews', 'آراء الطلاب' ) ),
 		normalize_nav_url( $faq_url )     => $link_li( $faq_url, text( 'FAQ', 'الأسئلة الشائعة' ) ),
 	);
 
