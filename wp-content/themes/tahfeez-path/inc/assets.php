@@ -20,6 +20,28 @@ add_action(
 				$prev = array( 'tp-home' );
 			}
 		}
+		$is_blog_archive     = function_exists( 'TahfeezPath\\Core\\is_blog_archive' ) && \TahfeezPath\Core\is_blog_archive();
+		$is_blog_single      = is_singular() && ! post_password_required() && function_exists( 'TahfeezPath\\Core\\is_blog_single' ) && \TahfeezPath\Core\is_blog_single();
+		$is_study            = is_page_template( 'page-templates/study.php' )
+			|| ( function_exists( 'TahfeezPath\\Core\\page_key' ) && in_array( \TahfeezPath\Core\page_key(), array( 'library', 'mushaf' ), true ) && ! get_page_template_slug( get_queried_object_id() ) );
+		$is_specialized_page = defined( 'TahfeezPath\\Core\\VERSION' ) && is_page() && (
+			apply_filters( 'tp_managed_page', false )
+			|| ( get_page_template_slug( get_queried_object_id() ) && ! $campaign )
+		);
+		$is_specialized_cpt  = is_singular( array( 'tp_program', 'tp_teacher' ) ) && ! post_password_required() && defined( 'TahfeezPath\\Core\\VERSION' );
+		$is_pages_template   = ! \TahfeezPath\Theme\homepage() && (
+			is_404()
+			|| $campaign
+			|| ( is_singular() && post_password_required() && ! $is_study )
+			|| ( ! $is_blog_archive && ! $is_blog_single && ! $is_study && ! $is_specialized_page && ! $is_specialized_cpt )
+		);
+		if ( $is_pages_template ) {
+			$pages_css = 'css/pages.css';
+			if ( is_file( get_theme_file_path( $pages_css ) ) ) {
+				wp_enqueue_style( 'tp-pages', get_theme_file_uri( $pages_css ), $prev, filemtime( get_theme_file_path( $pages_css ) ) );
+				$prev = array( 'tp-pages' );
+			}
+		}
 		if ( $campaign || ( is_singular() && preg_match( '/<!-- wp:(tp\/|block |group)/', get_post_field( 'post_content', get_queried_object_id() ) ) ) ) {
 			section_styles();
 		}
