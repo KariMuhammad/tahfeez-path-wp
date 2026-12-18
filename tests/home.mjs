@@ -111,6 +111,44 @@ async function heroLayout(page, width, rtl, label) {
     check(info.panel.bottom <= info.hint.top + 1, label + ' mobile hero panel overlaps scroll hint');
   }
 }
+async function heroSubCheck(page, rtl, label) {
+  const visible = await page.locator('.hero__sub').isVisible();
+  const info = await page.evaluate(() => {
+    const shell = document.querySelector('.nav-shell')?.getBoundingClientRect();
+    const title = document.querySelector('.hero__title')?.getBoundingClientRect();
+    const subEl = document.querySelector('.hero__sub');
+    const sub = subEl ? subEl.getBoundingClientRect() : null;
+    const chips = (document.querySelector('.hero__chips-wrap') || document.querySelector('.hero__chips'))?.getBoundingClientRect();
+    const style = subEl ? getComputedStyle(subEl) : null;
+    return {
+      shell,
+      title,
+      sub,
+      chips,
+      viewportWidth: innerWidth,
+      text: (subEl?.textContent || '').trim(),
+      visibility: style?.visibility || '',
+      opacity: style ? parseFloat(style.opacity) : 0,
+    };
+  });
+  check(visible && info.visibility === 'visible' && info.opacity > 0 && Boolean(info.sub && info.sub.width > 0 && info.sub.height > 0), label + ' hero sub not visible');
+  check(Boolean(info.sub && info.sub.left >= -1 && info.sub.right <= info.viewportWidth + 1), label + ' hero sub overflow');
+  check(info.text.length >= 20, label + ' hero sub text too short: ' + info.text);
+  if (rtl) {
+    check(/[\u0600-\u06FF]{3,}/.test(info.text), label + ' hero sub missing Arabic text: ' + info.text);
+    check(!/(مجازين|مجازون|مجاز|الأزهر|موثوق|معتمد|إجازة|سند)/.test(info.text), label + ' hero sub contains vetting claim: ' + info.text);
+  } else {
+    check(/[A-Za-z]{4,}/.test(info.text) && !/[\u0600-\u06FF]/.test(info.text), label + ' hero sub not English text: ' + info.text);
+    check(!/\b(vetted|scholar|scholars|certified|azhar|ijazah|sanad|verified|accredited)\b/i.test(info.text), label + ' hero sub contains vetting claim: ' + info.text);
+  }
+  if (info.sub && info.shell && info.title && info.chips) {
+    check(info.sub.top >= info.shell.bottom - 1, label + ' hero sub overlaps header');
+    check(info.sub.top >= info.title.bottom - 1, label + ' hero sub overlaps heading');
+    check(info.sub.bottom <= info.chips.top + 1, label + ' hero sub overlaps chips');
+  } else {
+    check(false, label + ' missing hero sub layout elements');
+  }
+}
 async function sectionCadence(page, label) {
   const info = await page.evaluate(() => {
     const sections = [];
@@ -162,12 +200,15 @@ async function dimensions(page, label) {
 try {
   for (const [w,h] of sizes) {
     const p = await pageFor(w,h);
+    const hideHeroSubStyle = '.hero__sub { visibility: hidden !important; }';
     await p.goto('https://reference.test/');
-    const ref = await capture(p, 'ref-'+w);
+    await capture(p, 'ref-'+w);
+    const ref = w >= 1024 ? await p.screenshot({ animations: 'disabled', style: hideHeroSubStyle }) : null;
     await p.goto(base);
     await p.waitForSelector('html.tp-enhanced');
-    const img = await capture(p, 'wp-'+w);
+    await capture(p, 'wp-'+w);
     if (w >= 1024) {
+      const img = await p.screenshot({ animations: 'disabled', style: hideHeroSubStyle });
       const box = await p.locator('.hero__panel').boundingBox();
       const mask = box ? { x: box.x - 12, y: box.y - 12, width: box.width + 24, height: box.height + 24 } : null;
       const delta = difference(ref, img, 130, mask);
@@ -176,6 +217,7 @@ try {
     }
     await headerGeometry(p, 'en '+w);
     await heroLayout(p, w, false, 'en '+w);
+    await heroSubCheck(p, false, 'en '+w);
     await sectionCadence(p, 'en '+w);
     await dimensions(p, 'en '+w);
     for (const [selector, count] of [['.quick-card',8],['.memorize-card',4],['.widget-card',4],['.stat-value',4],['#journey-svg',1],['#traveler',1]]) assert.equal(await p.locator(selector).count(), count);
@@ -254,6 +296,7 @@ try {
     await capture(p,'ar-'+w);
     await headerGeometry(p, 'ar ' + w);
     await heroLayout(p, w, true, 'ar ' + w);
+    await heroSubCheck(p, true, 'ar ' + w);
     await sectionCadence(p, 'ar ' + w);
     await dimensions(p, 'ar '+w);
     await p.close();

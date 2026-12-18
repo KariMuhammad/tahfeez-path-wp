@@ -7,6 +7,10 @@ function arabic() {
 	if ( function_exists( 'pll_current_language' ) ) {
 		return 'ar' === pll_current_language();
 	}
+	global $wp;
+	if ( is_404() && isset( $wp->request ) && is_string( $wp->request ) && preg_match( '~^(en|ar)(?:/|$)~', $wp->request, $prefix ) ) {
+		return apply_filters( 'tp_is_arabic', 'ar' === $prefix[1] );
+	}
 	// Read-only language preview until translated pages are available.
 	return apply_filters( 'tp_is_arabic', isset( $_GET['tp_lang'] ) ? 'ar' === $_GET['tp_lang'] : 'ar' === substr( get_locale(), 0, 2 ) );
 }
@@ -19,6 +23,12 @@ function language_link() {
 				return $lang['url'];
 			}
 		}
+	}
+	if ( is_404() ) {
+		$fallback = function_exists( 'TahfeezPath\\Core\\page_url' )
+			? \TahfeezPath\Core\page_url( 'home', 'ar' === $target )
+			: add_query_arg( 'tp_lang', $target, home_url( '/' ) );
+		return apply_filters( 'tp_language_link', $fallback );
 	}
 	return apply_filters( 'tp_language_link', add_query_arg( 'tp_lang', $target ) );
 }
