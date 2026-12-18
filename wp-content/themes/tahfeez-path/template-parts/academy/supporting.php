@@ -23,6 +23,7 @@ $args = wp_parse_args(
 		'cta_label'       => '',
 		'secondary_url'   => '',
 		'secondary_label' => '',
+		'banner_image'    => '',
 	)
 );
 
@@ -135,6 +136,13 @@ $section_classes = array(
 				$body    = $args['body'] ?: Academy\tr( 'Choose a reading or writing workbook, or find extra practice for your next lesson.', 'اختر كتابًا للقراءة أو الكتابة أو ابحث عن تدريبات إضافية لدرسك القادم.' );
 				$render_head( $eyebrow, $title, $body );
 				$books = $render_books( (array) $args['level_ids'], $args['limit'] > 0 ? (int) $args['limit'] : 3 );
+				if ( ! empty( $args['banner_image'] ) ) :
+					?>
+					<figure class="tp-resources-banner">
+						<img src="<?php echo esc_url( $args['banner_image'] ); ?>" alt="" width="1408" height="792" loading="lazy" class="tp-resources-banner__img">
+					</figure>
+					<?php
+				endif;
 				?>
 				<div class="tp-support-grid tp-support-grid--two">
 					<article class="tp-support-card tp-resource-card">
@@ -194,34 +202,36 @@ $section_classes = array(
 					<div class="tp-support-grid tp-support-grid--three">
 						<?php foreach ( $teachers as $t_post ) :
 							$teacher = Academy\profile( $t_post );
-							$meta    = implode( ' · ', array_filter( array( $teacher['gender'], $teacher['terms'] ) ) );
 							?>
 							<article class="tp-support-card tp-teacher-mini">
-								<div class="tp-teacher-mini__head">
+								<div class="tp-teacher-mini__media">
 									<?php if ( has_post_thumbnail( $teacher['id'] ) ) : ?>
-										<?php echo get_the_post_thumbnail( $teacher['id'], 'thumbnail', array( 'class' => 'tp-teacher-mini__avatar', 'loading' => 'lazy' ) ); ?>
+										<?php echo get_the_post_thumbnail( $teacher['id'], 'medium_large', array( 'class' => 'tp-teacher-mini__photo', 'loading' => 'lazy' ) ); ?>
 									<?php else : ?>
-										<span class="author-crest tp-teacher-mini__crest" aria-hidden="true"><?php echo esc_html( wp_html_excerpt( $teacher['title'], 1 ) ); ?></span>
+										<img src="<?php echo esc_url( teacher_placeholder_uri( (int) $teacher['id'] ) ); ?>" alt="" width="1280" height="960" loading="lazy" class="tp-teacher-mini__photo tp-teacher-mini__photo--placeholder">
 									<?php endif; ?>
-									<div class="tp-teacher-mini__id">
-										<div class="tp-teacher-mini__tags">
-											<?php if ( ! empty( $teacher['demo'] ) ) : ?>
-												<span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
-											<?php endif; ?>
-											<?php if ( $meta ) : ?>
-												<span class="tp-teacher-mini__meta"><?php echo esc_html( $meta ); ?></span>
-											<?php endif; ?>
-										</div>
-										<h3><a href="<?php echo esc_url( $teacher['url'] ); ?>"><?php echo esc_html( $teacher['title'] ); ?></a></h3>
+									<?php if ( ! empty( $teacher['demo'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
+									<?php endif; ?>
+									<?php if ( ! empty( $teacher['gender'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--gender"><?php echo esc_html( $teacher['gender'] ); ?></span>
+									<?php endif; ?>
+									<?php if ( ! empty( $teacher['terms'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--langs"><?php echo esc_html( $teacher['terms'] ); ?></span>
+									<?php endif; ?>
+								</div>
+								<div class="tp-teacher-mini__body">
+									<h3><a href="<?php echo esc_url( $teacher['url'] ); ?>"><?php echo esc_html( $teacher['title'] ); ?></a></h3>
+									<?php if ( ! empty( $teacher['credentials'] ) ) : ?>
+										<p class="tp-teacher-mini__cred"><?php echo esc_html( $teacher['credentials'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( ! $args['compact'] && ! empty( $teacher['body'] ) ) : ?>
+										<p class="tp-teacher-mini__bio"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $teacher['body'] ), 18 ) ); ?></p>
+									<?php endif; ?>
+									<div class="tp-teacher-mini__foot">
+										<a class="tp-more" href="<?php echo esc_url( $teacher['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>
 									</div>
 								</div>
-								<?php if ( ! empty( $teacher['credentials'] ) ) : ?>
-									<p class="tp-teacher-mini__cred"><?php echo esc_html( $teacher['credentials'] ); ?></p>
-								<?php endif; ?>
-								<?php if ( ! $args['compact'] && ! empty( $teacher['body'] ) ) : ?>
-									<p class="tp-teacher-mini__bio"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $teacher['body'] ), 18 ) ); ?></p>
-								<?php endif; ?>
-								<a class="tp-more" href="<?php echo esc_url( $teacher['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>
 							</article>
 						<?php endforeach; ?>
 					</div>

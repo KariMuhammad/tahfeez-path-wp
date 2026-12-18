@@ -40,6 +40,8 @@ if ( $tp_records && function_exists( 'TahfeezPath\\Core\\profile' ) ) {
           <article class="tp-home-card" data-reveal>
             <?php if ( has_post_thumbnail( $tp_item['id'] ) ) : ?>
               <?php echo get_the_post_thumbnail( $tp_item['id'], 'medium_large', array( 'class' => 'tp-home-card__media', 'loading' => 'lazy' ) ); ?>
+            <?php else : ?>
+              <img src="<?php echo esc_url( \TahfeezPath\Theme\program_placeholder_uri() ); ?>" alt="" width="1408" height="792" loading="lazy" class="tp-home-card__media tp-home-card__media--placeholder" />
             <?php endif; ?>
             <?php if ( $tp_meta ) : ?>
               <p class="tp-home-card__eyebrow"><?php echo esc_html( $tp_meta ); ?></p>

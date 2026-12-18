@@ -92,6 +92,16 @@ function text( $english, $arabic ) {
 	return arabic() ? $arabic : $english;
 }
 
+function teacher_placeholder_uri( int $post_id ): string {
+	$gender = function_exists( 'TahfeezPath\\Core\\meta' ) ? (string) \TahfeezPath\Core\meta( $post_id, 'gender' ) : '';
+	$file   = ( 'Female' === $gender ) ? 'assets/images/teacher-placeholder-female.png' : 'assets/images/teacher-placeholder-male.png';
+	return get_theme_file_uri( $file );
+}
+
+function program_placeholder_uri(): string {
+	return get_theme_file_uri( 'assets/images/program-placeholder.png' );
+}
+
 function home_link() {
 	$lang  = arabic() ? 'ar' : 'en';
 	$pages = get_option( 'tp_pages', array() );

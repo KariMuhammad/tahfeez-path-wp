@@ -62,11 +62,10 @@ if ( $single ) {
 			</div>
 			<?php if ( has_post_thumbnail( $hero_id ) ) : ?>
 				<?php echo get_the_post_thumbnail( $hero_id, 'large', array( 'class' => 'tp-feature tp-teacher-portrait' ) ); ?>
+			<?php elseif ( $single ) : ?>
+				<img class="tp-feature tp-teacher-portrait tp-teacher-portrait--placeholder" width="1280" height="960" alt="" src="<?php echo esc_url( teacher_placeholder_uri( (int) $hero_id ) ); ?>">
 			<?php else : ?>
 				<img class="tp-arch" width="420" height="532" alt="" src="<?php echo esc_url( $arch ); ?>">
-				<?php if ( $single ) : ?>
-					<div class="tp-teacher-hero-crest" aria-hidden="true"><span class="author-crest tp-teacher-hero-crest__badge"><?php echo esc_html( wp_html_excerpt( $record['title'], 1 ) ); ?></span></div>
-				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</header>
@@ -85,29 +84,33 @@ if ( $single ) {
 					</header>
 					<div class="tp-support-grid tp-support-grid--three">
 						<?php foreach ( $others as $other_post ) :
-							$other      = Academy\profile( $other_post );
-							$other_meta = implode( ' · ', array_filter( array( $other['gender'], $other['terms'] ) ) );
+							$other = Academy\profile( $other_post );
 							?>
 							<article class="tp-support-card tp-teacher-mini">
-								<div class="tp-teacher-mini__head">
+								<div class="tp-teacher-mini__media">
 									<?php if ( has_post_thumbnail( $other['id'] ) ) : ?>
-										<?php echo get_the_post_thumbnail( $other['id'], 'thumbnail', array( 'class' => 'tp-teacher-mini__avatar', 'loading' => 'lazy' ) ); ?>
+										<?php echo get_the_post_thumbnail( $other['id'], 'medium_large', array( 'class' => 'tp-teacher-mini__photo', 'loading' => 'lazy' ) ); ?>
 									<?php else : ?>
-										<span class="author-crest tp-teacher-mini__crest" aria-hidden="true"><?php echo esc_html( wp_html_excerpt( $other['title'], 1 ) ); ?></span>
+										<img src="<?php echo esc_url( teacher_placeholder_uri( (int) $other['id'] ) ); ?>" alt="" width="1280" height="960" loading="lazy" class="tp-teacher-mini__photo tp-teacher-mini__photo--placeholder">
 									<?php endif; ?>
-									<div class="tp-teacher-mini__id">
-										<?php if ( ! empty( $other['demo'] ) || $other_meta ) : ?>
-											<div class="tp-teacher-mini__tags">
-												<?php if ( ! empty( $other['demo'] ) ) : ?><span class="tp-support-badge tp-support-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span><?php endif; ?>
-												<?php if ( $other_meta ) : ?><span class="tp-teacher-mini__meta"><?php echo esc_html( $other_meta ); ?></span><?php endif; ?>
-											</div>
-										<?php endif; ?>
-										<h3><a href="<?php echo esc_url( $other['url'] ); ?>"><?php echo esc_html( $other['title'] ); ?></a></h3>
+									<?php if ( ! empty( $other['demo'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
+									<?php endif; ?>
+									<?php if ( ! empty( $other['gender'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--gender"><?php echo esc_html( $other['gender'] ); ?></span>
+									<?php endif; ?>
+									<?php if ( ! empty( $other['terms'] ) ) : ?>
+										<span class="tp-teacher-badge tp-teacher-badge--langs"><?php echo esc_html( $other['terms'] ); ?></span>
+									<?php endif; ?>
+								</div>
+								<div class="tp-teacher-mini__body">
+									<h3><a href="<?php echo esc_url( $other['url'] ); ?>"><?php echo esc_html( $other['title'] ); ?></a></h3>
+									<?php if ( $other['credentials'] ) : ?><p class="tp-teacher-mini__cred"><?php echo esc_html( $other['credentials'] ); ?></p><?php endif; ?>
+									<?php if ( $other['body'] ) : ?><p class="tp-teacher-mini__bio"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $other['body'] ), 18 ) ); ?></p><?php endif; ?>
+									<div class="tp-teacher-mini__foot">
+										<a class="tp-more" href="<?php echo esc_url( $other['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>
 									</div>
 								</div>
-								<?php if ( $other['credentials'] ) : ?><p class="tp-teacher-mini__cred"><?php echo esc_html( $other['credentials'] ); ?></p><?php endif; ?>
-								<?php if ( $other['body'] ) : ?><p class="tp-teacher-mini__bio"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $other['body'] ), 18 ) ); ?></p><?php endif; ?>
-								<a class="tp-more" href="<?php echo esc_url( $other['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>
 							</article>
 						<?php endforeach; ?>
 					</div>
