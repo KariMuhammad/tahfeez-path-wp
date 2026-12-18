@@ -10,6 +10,11 @@ if ( post_password_required() || ! defined( 'TahfeezPath\\Core\\VERSION' ) ) {
 
 get_header();
 $view = $args['view'];
+if ( in_array( $view, array( 'programs', 'program' ), true ) ) {
+	get_template_part( 'template-parts/academy/programs', null, array( 'view' => $view ) );
+	get_footer();
+	return;
+}
 $single = in_array( $view, array( 'teacher', 'program' ), true );
 $record = $single ? Academy\profile( get_queried_object() ) : null;
 $heading = $single ? $record['title'] : get_the_title( get_queried_object_id() );
