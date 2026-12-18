@@ -30,6 +30,11 @@ if ( in_array( $view, array( 'about', 'faq', 'reviews' ), true ) ) {
 	get_footer();
 	return;
 }
+if ( in_array( $view, array( 'book-free-trial', 'contact' ), true ) ) {
+	get_template_part( 'template-parts/academy/admissions', null, array( 'view' => $view ) );
+	get_footer();
+	return;
+}
 $single = in_array( $view, array( 'teacher', 'program' ), true );
 $record = $single ? Academy\profile( get_queried_object() ) : null;
 $heading = $single ? $record['title'] : get_the_title( get_queried_object_id() );
