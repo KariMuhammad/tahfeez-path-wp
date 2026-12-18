@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
- <g fill="none" stroke="#fff" stroke-opacity=".1">
-  <path d="M20 20H60V60H20Z M40 12 68 40 40 68 12 40Z M0 12 12 0M68 0 80 12M0 68 12 80M68 80 80 68M0 20H20V0M60 0V20H80M0 60H20V80M60 80V60H80"/>
-  <circle cx="40" cy="40" r="9"/><circle r="12"/><circle cx="80" r="12"/><circle cy="80" r="12"/><circle cx="80" cy="80" r="12"/>
- </g>
-</svg>

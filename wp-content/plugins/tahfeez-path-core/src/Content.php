@@ -25,12 +25,19 @@ function icon_choices(): array {
 	);
 }
 
+function program_illustrations(): array {
+	return array(
+		'recite' => 'Open Quran', 'noorani-qaida' => 'Primer', 'plan' => 'Notebook',
+		'tajweed' => 'Recitation', 'revision' => 'Review', 'hifz-plan' => 'Compass', 'ijazah' => 'Scroll',
+	);
+}
+
 function tone_choices(): array {
 	return array(
-		'teal' => 'Teal',
-		'blue' => 'Blue',
+		'teal' => 'Emerald',
+		'blue' => 'Ink',
 		'gold' => 'Gold',
-		'mint' => 'Mint',
+		'mint' => 'Sage',
 	);
 }
 
@@ -89,6 +96,7 @@ function fields( $type ) {
 			'ar_button_caption' => 'Arabic button caption',
 			'art_en'            => 'Card artwork title (English)',
 			'art_ar'            => 'Card artwork title (Arabic)',
+			'illustration'      => 'Directory card artwork',
 			'art_tone'          => 'Art color tone',
 		),
 		'tp_teacher' => array(
@@ -305,6 +313,12 @@ function details( $post ) {
 			echo '<br>Leave all unchecked to offer all three lengths.';
 		} elseif ( 'featured' === $key ) {
 			printf( '<label><input type="checkbox" name="tp_featured" value="1" %s> Highlight as featured program</label>', checked( (bool) $v, true, false ) );
+		} elseif ( 'illustration' === $key ) {
+			echo '<select aria-label="Card illustration" name="tp_illustration">';
+			foreach ( array( '' => 'Featured image (default)' ) + program_illustrations() as $icon => $name ) {
+				printf( '<option value="%s" %s>%s</option>', esc_attr( $icon ), selected( $v, $icon, false ), esc_html( $name ) );
+			}
+			echo '</select>';
 		} elseif ( 'art_tone' === $key ) {
 			$tone = safe_tone( is_string( $v ) ? $v : '', 'teal' );
 			echo '<select aria-label="Art color tone" name="tp_art_tone">';
@@ -423,6 +437,9 @@ add_action( 'save_post', static function ( $id, $post ) {
 				continue 2;
 			case 'featured':
 				$v = in_array( strtolower( $v ), array( '1', 'true', 'yes', 'on' ), true ) ? '1' : '';
+				break;
+			case 'illustration':
+				$v = isset( program_illustrations()[ $v ] ) ? $v : '';
 				break;
 			case 'art_tone':
 				$v = safe_tone( $v, 'teal' );
@@ -612,6 +629,7 @@ function profile( $post ) {
 		'button_caption' => $program ? (string) translated( $post, 'button_caption' ) : '',
 		'featured' => $program && (bool) meta( $id, 'featured' ),
 		'art_en' => $program ? (string) meta( $id, 'art_en' ) : '',
+		'illustration' => $program && isset( program_illustrations()[ meta( $id, 'illustration' ) ] ) ? meta( $id, 'illustration' ) : '',
 		'art_ar' => $program ? (string) meta( $id, 'art_ar' ) : '',
 		'art_tone' => $program ? safe_tone( (string) meta( $id, 'art_tone' ), 'teal' ) : '',
 	);

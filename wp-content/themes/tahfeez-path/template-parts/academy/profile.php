@@ -46,25 +46,22 @@ if ( $teacher ) :
 				<?php else : ?>
 					<img src="<?php echo esc_url( teacher_placeholder_uri( (int) $item['id'] ) ); ?>" alt="" width="1280" height="960" loading="lazy" class="tp-teacher-card__photo tp-teacher-card__photo--placeholder">
 				<?php endif; ?>
-				<?php if ( ! empty( $item['demo'] ) ) : ?>
-					<span class="tp-teacher-badge tp-teacher-badge--demo"><?php echo esc_html( Academy\tr( 'Demo', 'مثال' ) ); ?></span>
-				<?php endif; ?>
-				<?php if ( ! empty( $item['gender'] ) ) : ?>
-					<span class="tp-teacher-badge tp-teacher-badge--gender"><?php echo esc_html( $item['gender'] ); ?></span>
-				<?php endif; ?>
-				<?php if ( ! empty( $item['terms'] ) ) : ?>
-					<span class="tp-teacher-badge tp-teacher-badge--langs"><?php echo esc_html( $item['terms'] ); ?></span>
-				<?php endif; ?>
+				<div class="faculty-name">
+					<?php if ( ! empty( $item['demo'] ) ) : ?>
+						<small><?php echo esc_html( Academy\tr( 'Demo profile', 'ملف تجريبي' ) ); ?></small>
+					<?php endif; ?>
+					<h2><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h2>
+					<?php if ( $meta ) : ?><p><?php echo esc_html( $meta ); ?></p><?php endif; ?>
+				</div>
 			</div>
 			<div class="tp-teacher-card__body">
-				<h2><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h2>
 				<?php if ( $item['credentials'] ) : ?>
 					<p class="tp-teacher-card__cred"><?php echo esc_html( $item['credentials'] ); ?></p>
 				<?php endif; ?>
-				<?php $pros(); ?>
 				<?php if ( $item['body'] ) : ?>
 					<div class="tp-prose"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $item['body'] ), 25 ) ); ?></div>
 				<?php endif; ?>
+				<?php $pros(); ?>
 				<?php $media(); ?>
 				<div class="tp-actions">
 					<a class="tp-more" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( Academy\tr( 'View profile', 'الملف الشخصي' ) ); ?></a>

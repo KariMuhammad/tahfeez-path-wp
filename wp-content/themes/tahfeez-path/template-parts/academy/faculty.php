@@ -4,7 +4,7 @@ use TahfeezPath\Core as Academy;
 defined( 'ABSPATH' ) || exit;
 
 $tokens = array(
-	'{minutes}' => $args['minutes'],
+	'{minutes}' => "\u{2066}" . $args['minutes'] . "\u{2069}",
 	'{prices}'  => "\u{2066}" . $args['prices'] . "\u{2069}",
 	'{days}'    => "\u{2066}" . $args['days'] . "\u{2069}",
 	'{count}'   => $args['count'],
@@ -13,39 +13,38 @@ $copy = static fn( $key ) => esc_html( strtr( copy_text( 'faculty_' . $key ), $t
 ?>
 <header class="faculty-hero">
 	<div class="container">
-		<div>
-			<nav aria-label="<?php echo esc_attr( Academy\tr( 'Breadcrumb', 'مسار التصفح' ) ); ?>">
-				<a href="<?php echo esc_url( home_link() ); ?>"><?php echo esc_html( Academy\tr( 'Home', 'الرئيسية' ) ); ?></a>
-				<span>/</span> <?php echo esc_html( Academy\tr( 'Teachers', 'المعلمون' ) ); ?> <span>/</span>
-				<span aria-current="page"><?php echo $copy( 'breadcrumb' ); ?></span>
-			</nav>
-			<h1><?php echo $copy( 'heading' ); ?> <em><?php echo $copy( 'gold' ); ?></em> <span><?php echo $copy( 'mint' ); ?></span> <?php echo $copy( 'before_brand' ); ?> <b><?php echo esc_html( copy_text( 'brand_name' ) ); ?></b></h1>
-			<p><?php echo $copy( 'description' ); ?></p>
-			<a class="faculty-book" href="<?php echo esc_url( page_destination( 'book-free-trial' ) ); ?>"><?php echo $copy( 'button' ) . directory_icon( 'arrow' ); ?></a>
+		<div class="faculty-intro">
+			<p class="section-eyebrow section-eyebrow--light">
+				<img src="<?php echo esc_url( get_theme_file_uri( 'assets/patterns/eight-point-star.svg' ) ); ?>" alt="" width="17" height="17">
+				<?php echo $copy( 'eyebrow' ); ?>
+			</p>
+			<h1><?php echo $copy( 'heading' ); ?> <span><?php echo $copy( 'focus' ); ?></span></h1>
+			<p class="faculty-lead"><?php echo $copy( 'description' ); ?></p>
+			<div class="tp-actions">
+				<a class="btn btn--gold" href="#teachers-directory"><?php echo $copy( 'directory' ); ?></a>
+				<a class="btn btn--ghost" href="<?php echo esc_url( page_destination( 'book-free-trial' ) ); ?>"><?php echo $copy( 'button' ); ?></a>
+			</div>
+			<a class="faculty-fees" href="#teachers-plans"><?php echo $copy( 'price' ) . directory_icon( 'arrow' ); ?></a>
 		</div>
-		<div class="faculty-preview">
-			<div class="faculty-summary"><strong><?php echo $copy( 'preview' ); ?></strong><span><?php echo $copy( 'live' ); ?></span></div>
-			<?php foreach ( array( 'quran' => 'القرآن', 'tajweed' => 'التجويد', 'arabic' => 'العربية' ) as $key => $ar ) : ?>
-				<div class="faculty-topic">
-					<span><?php echo $copy( $key ); ?></span>
-					<div><strong><?php echo $copy( $key . '_title' ); ?></strong><small><?php echo $copy( $key . '_description' ); ?></small></div>
-					<?php if ( ! arabic() ) : ?><bdi lang="ar"><?php echo esc_html( $ar ); ?></bdi><?php endif; ?>
-				</div>
-			<?php endforeach; ?>
-			<div class="faculty-rate"><?php echo $copy( 'price' ); ?><strong><?php echo $copy( 'frequency' ); ?></strong></div>
-			<?php foreach ( array( 'experience' => 'award', 'free' => 'gift' ) as $key => $icon ) : ?>
-				<div class="faculty-float faculty-<?php echo esc_attr( $key ); ?>">
-					<?php echo directory_icon( $icon ); ?>
-					<div><strong><?php echo $copy( $key ); ?></strong><small><?php echo $copy( $key . '_note' ); ?></small></div>
-				</div>
+		<div class="faculty-scene" aria-hidden="true" dir="ltr">
+			<img class="faculty-arch" src="<?php echo esc_url( media_url( 'learn_arch', 'assets/characters/learn-arch-bg.webp' ) ); ?>" fetchpriority="high" width="1600" height="900" alt="">
+			<?php foreach ( array( 'teacher', 'student' ) as $figure ) : ?>
+				<img class="faculty-<?php echo esc_attr( $figure ); ?>" src="<?php echo esc_url( media_url( 'learn_' . $figure, "assets/characters/learn-$figure.webp" ) ); ?>" width="760" height="760" alt="">
 			<?php endforeach; ?>
 		</div>
 	</div>
 </header>
 <section id="teachers-highlights" aria-label="<?php echo esc_attr( Academy\tr( 'Teaching highlights', 'مزايا الدراسة' ) ); ?>">
 	<div class="container">
-		<?php foreach ( array( 'qualification' => 'award', 'years' => 'clock', 'individual' => 'user', 'trial' => 'gift' ) as $key => $default ) : ?>
-			<div><?php echo directory_icon( get_theme_mod( 'faculty_icon_' . $key, $default ) ); ?>
+		<?php foreach ( faculty_highlights() as $key => $default ) :
+			$icon = get_theme_mod( 'faculty_icon_' . $key, $default );
+			?>
+			<div>
+				<?php if ( in_array( $icon, faculty_highlights(), true ) ) : ?>
+					<img width="66" height="66" src="<?php echo esc_url( get_theme_file_uri( "assets/icons-3d/$icon.webp" ) ); ?>" alt="">
+				<?php else : ?>
+					<?php echo directory_icon( $icon ); ?>
+				<?php endif; ?>
 				<div><strong><?php echo $copy( $key ); ?></strong><p><?php echo $copy( $key . '_note' ); ?></p></div>
 			</div>
 		<?php endforeach; ?>

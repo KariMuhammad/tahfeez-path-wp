@@ -3,6 +3,10 @@ namespace TahfeezPath\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
+function faculty_highlights() {
+	return array( 'qualification' => 'ijazah', 'years' => 'progress', 'individual' => 'live-halaqah', 'trial' => 'hifz-plan' );
+}
+
 function directory_icon( $key ) {
 	static $paths = array(
 		'award' => 'M18 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM8 13l-1 9 5-3 5 3-1-9',

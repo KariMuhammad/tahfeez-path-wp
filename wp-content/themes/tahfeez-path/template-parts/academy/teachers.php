@@ -125,12 +125,14 @@ if ( $single ) {
 	<?php else : ?>
 		<section id="teachers-directory" class="tp-support tp-support--cream tp-teachers-directory" aria-labelledby="teachers-directory-heading">
 			<div class="container">
-				<div class="tp-prose tp-programs-intro"><?php while ( have_posts() ) : the_post(); the_content(); endwhile; ?></div>
 				<header class="tp-support-head tp-support-head--centered">
 					<p class="section-eyebrow"><img src="<?php echo esc_url( $star ); ?>" alt="" width="16" height="16"><span><?php echo esc_html( copy_text( 'teachers_eyebrow' ) ); ?></span></p>
 					<h2 id="teachers-directory-heading" class="section-title"><?php echo esc_html( copy_text( 'teachers_heading' ) ); ?></h2>
 					<?php if ( ! $has_intro ) : ?><p class="section-lead"><?php echo esc_html( copy_text( 'teachers_description' ) ); ?></p><?php endif; ?>
 				</header>
+				<?php if ( $has_intro ) : ?>
+					<div class="tp-prose tp-programs-intro"><?php while ( have_posts() ) : the_post(); the_content(); endwhile; ?></div>
+				<?php endif; ?>
 				<div class="tp-cards tp-teachers-grid">
 					<?php foreach ( $items as $item ) : ?>
 						<?php get_template_part( 'template-parts/academy/profile', null, array( 'item' => Academy\profile( $item ), 'teacher' => true, 'detail' => false ) ); ?>

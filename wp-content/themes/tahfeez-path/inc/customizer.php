@@ -71,12 +71,13 @@ add_action( 'customize_register', static function ( $manager ) {
 		}
 	}
 	if ( function_exists( 'TahfeezPath\\Core\\icon_choices' ) ) {
-		foreach ( array( 'qualification' => 'award', 'years' => 'clock', 'individual' => 'user', 'trial' => 'gift' ) as $key => $default ) {
+		$art = array( 'ijazah' => 'Diploma', 'progress' => 'Steps', 'live-halaqah' => 'Lantern', 'hifz-plan' => 'Compass' );
+		foreach ( faculty_highlights() as $key => $default ) {
 			$id = 'faculty_icon_' . $key;
 			$manager->add_setting( $id, array( 'default' => $default, 'sanitize_callback' => 'sanitize_key' ) );
 			$manager->add_control( $id, array(
 				'section' => 'tp_faculty', 'label' => ucfirst( $key ) . ' icon',
-				'type' => 'select', 'choices' => \TahfeezPath\Core\icon_choices(),
+				'type' => 'select', 'choices' => $art + \TahfeezPath\Core\icon_choices(),
 			) );
 		}
 	}

@@ -496,12 +496,6 @@ $has_reviews = (bool) apply_filters( 'tp_home_stories', array() );
 
 	<section id="programs-catalog" class="tp-support tp-support--cream tp-programs-catalog" aria-labelledby="programs-catalog-heading">
 		<div class="container">
-			<div class="tp-prose tp-programs-intro">
-				<?php while ( have_posts() ) : the_post(); ?>
-					<?php the_content(); ?>
-				<?php endwhile; ?>
-			</div>
-
 			<header class="tp-support-head tp-support-head--centered">
 				<p class="section-eyebrow">
 					<img src="<?php echo esc_url( $star ); ?>" alt="" width="16" height="16">
@@ -510,6 +504,11 @@ $has_reviews = (bool) apply_filters( 'tp_home_stories', array() );
 				<h2 id="programs-catalog-heading" class="section-title"><?php echo esc_html( copy_text( 'programs_heading' ) ); ?></h2>
 			</header>
 
+			<div class="tp-prose tp-programs-intro">
+				<?php while ( have_posts() ) : the_post(); ?>
+					<?php the_content(); ?>
+				<?php endwhile; ?>
+			</div>
 			<div class="tp-cards tp-programs-grid">
 				<?php
 				$profiles = array_map( 'TahfeezPath\\Core\\profile', $items );
