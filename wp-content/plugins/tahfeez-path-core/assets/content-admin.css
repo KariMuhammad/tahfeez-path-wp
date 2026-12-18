@@ -1,0 +1,134 @@
+.tp-repeater,
+.tp-structured-group {
+  margin-block: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  background: #f6f7f7;
+}
+
+.tp-repeater legend,
+.tp-structured-group legend {
+  padding-inline: 0.35rem;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.tp-repeater__hint {
+  margin-block: 0.5rem;
+  color: #50575e;
+  font-style: italic;
+}
+
+.tp-repeater__rows {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+}
+
+.tp-repeater__row {
+  padding: 0.75rem;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.tp-repeater__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.65rem;
+  padding-block-end: 0.45rem;
+  border-block-end: 1px solid #f0f0f1;
+}
+
+.tp-repeater__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tp-repeater__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.tp-repeater__fields--plans {
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+
+.tp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.tp-field--wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 782px) {
+  .tp-field--wide {
+    grid-column: span 1;
+  }
+}
+
+.tp-field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  align-self: end;
+  min-block-size: 30px;
+  gap: 0.4rem;
+}
+
+.tp-field label {
+  font-weight: 500;
+  color: #1d2327;
+}
+
+.tp-field input[type="text"],
+.tp-field input[type="number"],
+.tp-field select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.tp-field :is(:user-invalid, .tp-user-invalid) {
+  border-color: #d63638;
+  box-shadow: 0 0 0 1px #d63638;
+}
+
+.tp-field-error {
+  display: none;
+  color: #b32d2e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tp-field :is(:user-invalid, .tp-user-invalid) ~ .tp-field-error {
+  display: block;
+}
+
+.tp-repeater__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.tp-repeater .visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 const FILE = __FILE__;
 const VERSION = '0.3.0';
 
-foreach ( array( 'Settings', 'Content', 'Pages', 'Trials', 'Admissions', 'Seeder', 'Blocks', 'Measurement', 'Quran', 'Study', 'Books', 'Documents' ) as $module ) {
+foreach ( array( 'Settings', 'Plans', 'Content', 'Pages', 'Trials', 'Admissions', 'Seeder', 'Blocks', 'Measurement', 'Quran', 'Study', 'Books', 'Documents' ) as $module ) {
 	require_once __DIR__ . '/src/' . $module . '.php';
 }
 
